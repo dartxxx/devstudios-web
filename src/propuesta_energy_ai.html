@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DEV STUDIOS · Propuesta de Automatización Agéntica</title>
+<style>
+:root{
+  --ink:#16202e; --muted:#5b6b80; --line:#dbe3ec; --soft:#f4f7fb;
+  --accent:#0ea5e9; --accent-dark:#0369a1; --accent-soft:#e6f4fb;
+  --amber:#b45309; --amber-soft:#fdf4e3;
+  --green:#047857; --green-soft:#e8f6ef;
+  --dark:#0b1220;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:10.5pt/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,h4{margin:0;letter-spacing:-.01em}
+p{margin:0}
+ul{margin:0;padding-left:1.1em}
+li{margin:2px 0}
+strong{font-weight:700}
+.page{page-break-after:always;padding-bottom:6mm}
+.page:last-child{page-break-after:auto}
+.foot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);margin-top:8mm;padding-top:2mm;font-size:7.5pt;color:#8b98a8;letter-spacing:.02em}
+
+/* Portada */
+.cover{background:var(--dark);color:#e8eef7;border-radius:4mm;padding:16mm 14mm;min-height:245mm;display:flex;flex-direction:column}
+.cover .brand{display:flex;align-items:center;gap:3mm;font-weight:700;letter-spacing:.12em;font-size:9pt;color:#bae6fd}
+.cover .mark{width:9mm;height:9mm;border-radius:2mm;background:var(--accent);color:#04121f;display:grid;place-items:center;font-family:Consolas,monospace;font-weight:700;font-size:13pt}
+.cover h1{margin-top:30mm;font-size:29pt;line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:150mm}
+.cover .hook{margin-top:8mm;font-size:15pt;line-height:1.35;color:#7dd3fc;font-weight:600;max-width:150mm}
+.cover .sub{margin-top:6mm;font-size:11pt;line-height:1.55;color:#a7b6c8;max-width:150mm}
+.cover .badges{margin-top:10mm;display:flex;gap:2.5mm;flex-wrap:wrap}
+.cover .badge{border:1px solid #2a3b52;border-radius:99px;padding:1.6mm 3.6mm;font-size:8pt;color:#cfe3f5;letter-spacing:.03em}
+.cover .meta{margin-top:auto;border-top:1px solid #2a3b52;padding-top:6mm;display:grid;grid-template-columns:1fr 1fr;gap:3mm 6mm;font-size:8.5pt;color:#a7b6c8}
+.cover .meta b{display:block;color:#e8eef7;font-size:9pt}
+.cover .meta .accent{color:#7dd3fc}
+
+/* Encabezados de sección */
+.kicker{font-size:7.5pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-dark)}
+h2{font-size:16pt;line-height:1.2;margin-top:1.5mm}
+.lead{margin-top:2.5mm;color:var(--muted);font-size:10.5pt;max-width:165mm}
+.sec{margin-top:6mm}
+h3{font-size:11pt;margin-top:5mm}
+h3 .n{color:var(--accent);font-family:Consolas,monospace;margin-right:2mm}
+h4{font-size:9.5pt;margin:0 0 1mm}
+
+/* Cajas */
+.box{border:1px solid var(--line);border-radius:2.5mm;padding:4mm;background:#fff}
+.soft{background:var(--soft);border:1px solid var(--line);border-radius:2.5mm;padding:4mm}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 2mm 2mm 0;padding:3.5mm 4mm}
+.callout.amber{border-left-color:var(--amber);background:var(--amber-soft)}
+.callout.green{border-left-color:var(--green);background:var(--green-soft)}
+.callout .t{font-weight:700;font-size:9.5pt;margin-bottom:1mm}
+.small{font-size:8.5pt;color:var(--muted);line-height:1.45}
+.tiny{font-size:7.5pt;color:#8b98a8;line-height:1.4}
+
+/* Grillas */
+.grid{display:grid;gap:3.5mm}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:2.5mm;padding:3.5mm}
+.stat .v{font-size:16pt;font-weight:700;letter-spacing:-.02em;color:var(--accent-dark);line-height:1.1}
+.stat .k{font-size:8pt;color:var(--muted);margin-top:1mm;line-height:1.35}
+
+/* Tablas */
+table{width:100%;border-collapse:collapse;margin-top:3mm;font-size:9pt}
+th,td{text-align:left;vertical-align:top;padding:2.2mm 2.6mm;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:7.5pt;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:7pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.6mm 1.8mm;border-radius:99px;background:var(--accent-soft);color:var(--accent-dark)}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+
+/* Listas */
+.checks{list-style:none;padding:0}
+.checks li{position:relative;padding-left:5mm;margin:1.6mm 0;font-size:9.5pt}
+.checks li::before{content:"";position:absolute;left:0;top:1.6mm;width:2.2mm;height:2.2mm;border-radius:.5mm;background:var(--accent)}
+.checks.green li::before{background:var(--green)}
+.xs{list-style:none;padding:0}
+.xs li{position:relative;padding-left:5mm;margin:1.6mm 0;font-size:9.5pt}
+.xs li::before{content:"×";position:absolute;left:1mm;top:0;color:#b91c1c;font-weight:700}
+
+/* Precios */
+.price-card{border:1px solid var(--line);border-radius:2.5mm;padding:4mm;display:flex;flex-direction:column;gap:2mm}
+.price-card.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:linear-gradient(180deg,#fff,#f2fafe)}
+.price-card .tagline{font-size:7pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dark)}
+.price-card h4{font-size:10.5pt;margin:0}
+.price-card .price{font-size:17pt;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.price-card .price small{display:block;font-size:7.5pt;font-weight:500;color:var(--muted);letter-spacing:0}
+.price-card ul{font-size:8.5pt;color:var(--muted);margin:0}
+.price-card li{margin:1mm 0}
+
+/* Timeline */
+.timeline{display:grid;grid-template-columns:32mm 1fr;border-top:1px solid var(--line)}
+.timeline .when{padding:2.6mm 0;border-bottom:1px solid var(--line);font-size:8pt;font-weight:700;color:var(--accent-dark)}
+.timeline .what{padding:2.6mm 0 2.6mm 4mm;border-bottom:1px solid var(--line);font-size:9pt}
+.timeline .what b{display:block;font-size:9.5pt;color:var(--ink)}
+.timeline .what span{color:var(--muted);font-size:8.5pt}
+
+/* Comparativa */
+.compare td:first-child{font-weight:700;width:26%}
+.compare .us{background:var(--accent-soft)}
+.compare th.us{background:#cdeafb;color:var(--accent-dark)}
+
+/* FAQ */
+.faq{margin-top:2mm}
+.faq .q{font-weight:700;font-size:9.5pt;margin-top:3.2mm}
+.faq .a{font-size:9pt;color:var(--muted);margin-top:.6mm}
+
+/* CTA final */
+.cta{background:var(--dark);color:#e8eef7;border-radius:4mm;padding:10mm}
+.cta h2{color:#fff;font-size:18pt}
+.cta p{color:#a7b6c8}
+.cta .row{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm}
+.cta .step{border:1px solid #2a3b52;border-radius:2.5mm;padding:4mm}
+.cta .step .n{font-family:Consolas,monospace;color:#7dd3fc;font-size:9pt;font-weight:700}
+.cta .step b{display:block;margin-top:1.5mm;font-size:9.5pt;color:#fff}
+.cta .step span{font-size:8.5pt;color:#a7b6c8}
+.cta .contact{margin-top:6mm;border-top:1px solid #2a3b52;padding-top:5mm;display:grid;grid-template-columns:1fr 1fr;gap:2mm 6mm;font-size:9pt}
+.cta .contact b{color:#fff}
+.cta .contact a{color:#7dd3fc;text-decoration:none}
+.cta .note{margin-top:5mm;font-size:7.5pt;color:#7688a0;line-height:1.5}
+
+.nobreak{page-break-inside:avoid}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. PORTADA ============ -->
+<section class="page">
+  <div class="cover">
+    <div class="brand"><span class="mark">D</span>DEV STUDIOS · SOLUCIONES DE IA</div>
+    <h1>Automatización agéntica para logística, compras y operaciones</h1>
+    <div class="hook">En 30 días vas a saber si esto se paga solo.</div>
+    <div class="sub">Conciliación de entregas (POD), abastecimiento y trazabilidad operativa sin reemplazar tu ERP. Diagnóstico express y piloto productivo con aprobación humana en cada acción sensible.</div>
+    <div class="badges">
+      <span class="badge">Diagnóstico + Piloto</span>
+      <span class="badge">Precio fijo por alcance</span>
+      <span class="badge">Aprobación humana</span>
+      <span class="badge">Argentina y LATAM</span>
+    </div>
+    <div class="meta">
+      <div><b>Preparado para</b>Equipos de logística, compras y operaciones</div>
+      <div><b>Fecha</b>Diciembre 2026</div>
+      <div><b>Representante</b>Darío Rial</div>
+      <div><b>Contacto</b><span class="accent">dar.riall@gmail.com</span></div>
+      <div><b>Web</b><span class="accent">devstudios.ar</span></div>
+      <div><b>Base operativa</b>Neuquén, Argentina</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. RESUMEN EJECUTIVO ============ -->
+<section class="page">
+  <span class="kicker">Resumen ejecutivo</span>
+  <h2>La propuesta en una página</h2>
+  <p class="lead">No cambiamos tus sistemas: le damos ojos, memoria y manos al proceso que hoy vive en WhatsApp y planillas. Tu equipo aprueba, el agente prepara.</p>
+
+  <div class="grid g4 sec nobreak">
+    <div class="stat"><div class="v">30 días</div><div class="k">para tener un agente operando en un proceso real</div></div>
+    <div class="stat"><div class="v">2 pasos</div><div class="k">diagnóstico express y piloto productivo con decisión Go / No-Go</div></div>
+    <div class="stat"><div class="v">100%</div><div class="k">de las acciones sensibles con aprobación humana registrada</div></div>
+    <div class="stat"><div class="v">0</div><div class="k">migraciones: corre sobre el ERP y los canales que ya usás</div></div>
+  </div>
+
+  <table class="sec">
+    <tr><th style="width:24%">Qué es</th><td>Una capa de agentes de IA sobre tus sistemas actuales (ERP, correo, WhatsApp Business, planillas) que captura, valida, cruza y prepara el trabajo administrativo de entregas y compras.</td></tr>
+    <tr><th>Para quién</th><td>Empresas de logística, distribución, industria y servicios con volumen de entregas, compras o documentación y un ERP que no quieren reemplazar.</td></tr>
+    <tr><th>Qué te llevás</th><td>POD digital conciliado contra orden de compra, solicitudes y órdenes preparadas, bandeja de excepciones con responsable y bitácora de auditoría.</td></tr>
+    <tr><th>Cómo</th><td>Diagnóstico express de 2 a 3 semanas con ROI estimado. Si hay Go: piloto de 30 días con 3 a 5 usuarios reales y métricas contra tu línea base.</td></tr>
+    <tr><th>Inversión</th><td>Diagnóstico desde USD 890. Piloto desde USD 3.900. Módulos desde USD 1.240. Soporte mensual opcional.</td></tr>
+    <tr><th>Garantía de foco</th><td>Si el diagnóstico no encuentra un caso con ROI positivo, no avanzamos al piloto y te quedás con el informe completo, el mapa de procesos y la matriz de priorización.</td></tr>
+    <tr><th>Próximo paso</th><td>Reunión de 30 minutos para validar el proceso prioritario y los accesos. Respondo en 48 horas hábiles.</td></tr>
+  </table>
+
+  <div class="callout sec nobreak">
+    <div class="t">Tres cosas que no vas a tener que hacer</div>
+    <div>No migrar tu ERP. No capacitar a toda la empresa. No esperar un año para ver el primer resultado.</div>
+  </div>
+
+  <div class="foot"><span>DEV STUDIOS · Propuesta de automatización agéntica</span><span>Página 2</span></div>
+</section>
+
+<!-- ============ 3. PROBLEMA ============ -->
+<section class="page">
+  <span class="kicker">El problema</span>
+  <h2>El proceso vive en tres lugares que no se hablan</h2>
+  <p class="lead">WhatsApp, planillas y el ERP. Cada salto entre ellos cuesta horas, errores y días de facturación. No es un problema de personas: es un problema de flujo.</p>
+
+  <div class="grid g2 sec">
+    <div class="box nobreak">
+      <h4>Lo que pasa hoy</h4>
+      <ul class="xs">
+        <li>Pedidos sueltos por mail, audio o planilla, sin formato único.</li>
+        <li>Remitos en papel o fotos sin metadatos que se pierden.</li>
+        <li>Doble carga manual al ERP y conciliación tardía.</li>
+        <li>Seguimiento reactivo: llamadas al chofer o al grupo de WhatsApp.</li>
+        <li>Órdenes de compra por correo, sin comparación ni trazabilidad.</li>
+        <li>Facturas y actas que nadie archiva y no se pueden buscar.</li>
+      </ul>
+    </div>
+    <div class="box nobreak">
+      <h4>Lo que cuesta</h4>
+      <ul class="xs">
+        <li>Facturación atrasada: plata que no entra.</li>
+        <li>Disputas por entregas sin prueba.</li>
+        <li>Errores de carga y retrabajo.</li>
+        <li>Compras sin control de precio ni plazo.</li>
+        <li>Sin visibilidad para gerencia.</li>
+        <li>Sin bitácora cuando hay que auditar.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sec"><span class="n">Ejemplo</span>Una operación de 1.000 entregas por mes</h3>
+  <p class="small">Ejemplo ilustrativo con supuestos simples, para dimensionar el orden de magnitud. En el diagnóstico usamos tus números reales.</p>
+  <table class="nobreak">
+    <tr><th>Actividad manual</th><th class="num">Supuesto</th><th class="num">Impacto mensual</th></tr>
+    <tr><td>Carga y conciliación de entregas</td><td class="num">6 min × 1.000 entregas</td><td class="num">100 horas</td></tr>
+    <tr><td>Atraso promedio de facturación</td><td class="num">3 días</td><td class="num">Capital inmovilizado</td></tr>
+    <tr><td>Entregas con diferencias documentales</td><td class="num">1 de cada 50</td><td class="num">20 disputas</td></tr>
+    <tr><td>Seguimiento por llamadas y mensajes</td><td class="num">2 h por día</td><td class="num">44 horas</td></tr>
+  </table>
+  <div class="callout amber nobreak" style="margin-top:4mm">
+    <div class="t">La pregunta correcta</div>
+    <div>No es «¿podemos automatizar todo?». Es «¿cuál de estos números se puede mover en 30 días y cuánto vale moverlo?». Eso es exactamente lo que responde el diagnóstico.</div>
+  </div>
+
+  <div class="foot"><span>DEV STUDIOS · Propuesta de automatización agéntica</span><span>Página 3</span></div>
+</section>
+
+<!-- ============ 4. SOLUCIÓN A ============ -->
+<section class="page">
+  <span class="kicker">La solución</span>
+  <h2>Producto cuña: entregas (POD) y compras</h2>
+  <p class="lead">El punto de entrada ataca el cuello de botella donde se pierde más tiempo administrativo y se retrasan cobros: la dispersión de pedidos, la pérdida de remitos y la carga manual en el ERP.</p>
+
+  <h3><span class="n">Flujo A</span>Pedido, seguimiento en ruta y conciliación de POD</h3>
+  <table>
+    <tr><th style="width:14%">Etapa</th><th style="width:30%">Hoy, manual</th><th style="width:30%">Con el agente</th><th>Impacto</th></tr>
+    <tr><td><b>Solicitud</b></td><td>Pedidos sueltos por email, planillas o WhatsApp sin formato único.</td><td>Formulario o email estandarizado; el agente extrae y valida campos obligatorios.</td><td>Elimina pedidos incompletos y da trazabilidad desde el origen.</td></tr>
+    <tr><td><b>Despacho</b></td><td>Llamadas y mensajes individuales para coordinar transporte.</td><td>Sugiere transportista según disponibilidad, historial y costo, y notifica al asignar.</td><td>Reduce la asignación de horas a minutos con criterio registrado.</td></tr>
+    <tr><td><b>En ruta</b></td><td>Seguimiento reactivo por llamadas al chofer o grupos de WhatsApp.</td><td>Integra GPS o telemática y confirma hitos clave por bot de WhatsApp.</td><td>Visibilidad completa del trayecto y alertas tempranas por desvío.</td></tr>
+    <tr><td><b>Llegada</b></td><td>Remito o prueba de entrega en papel o foto sin metadatos.</td><td>El chofer o receptor envía foto del POD; el agente lee campos, suma geolocalización y hora.</td><td>POD digital auditable, archivado automáticamente con respaldo.</td></tr>
+    <tr><td><b>Cierre</b></td><td>Reingreso manual en administración y conciliación tardía.</td><td>Valida POD contra orden de compra y remito; alerta desvíos antes de facturar.</td><td>Acelera el ciclo de facturación y reduce disputas.</td></tr>
+  </table>
+
+  <div class="foot"><span>DEV STUDIOS · Propuesta de automatización agéntica</span><span>Página 4</span></div>
+</section>
+
+<!-- ============ 4b. SOLUCIÓN B ============ -->
+<section class="page">
+  <span class="kicker">La solución</span>
+  <h2>Del pedido a la orden de compra</h2>
+  <p class="lead">El segundo flujo cubre el abastecimiento: desde la necesidad dispersa hasta el borrador de orden en el ERP, con comparación auditable y aprobación registrada.</p>
+
+  <h3><span class="n">Flujo B</span>Solicitud, cotización y orden de compra</h3>
+  <table>
+    <tr><th style="width:14%">Etapa</th><th style="width:30%">Hoy, manual</th><th style="width:30%">Con el agente</th><th>Impacto</th></tr>
+    <tr><td><b>Necesidad</b></td><td>Requerimientos dispersos en correos, planillas y llamados.</td><td>Captura estandarizada que valida códigos, especificaciones y urgencia.</td><td>Solicitudes completas y categorizadas automáticamente.</td></tr>
+    <tr><td><b>Cotización</b></td><td>Envío manual de pedidos de cotización y seguimiento uno a uno.</td><td>Envía RFQ a proveedores homologados por rubro y registra respuestas.</td><td>Cobertura uniforme de proveedores sin olvidos ni demoras.</td></tr>
+    <tr><td><b>Comparación</b></td><td>Planillas manuales cruzando precio, plazo y certificaciones.</td><td>Arma matriz normalizada con condiciones, certificaciones e historial.</td><td>Comparación en horas en lugar de días, con criterio auditable.</td></tr>
+    <tr><td><b>Aprobación</b></td><td>Circuitos informales por correo o firmas en PDF sueltos.</td><td>Enruta según matriz de autorización y registra aprobador y fecha.</td><td>Gobernanza y trazabilidad completa de decisiones.</td></tr>
+    <tr><td><b>Orden</b></td><td>Carga manual en ERP y reclamo reactivo de fechas de entrega.</td><td>Prepara borrador de OC en el ERP y monitorea confirmación y recepción.</td><td>Elimina doble carga y alerta incumplimientos de plazo.</td></tr>
+  </table>
+
+  <div class="callout green nobreak" style="margin-top:4mm">
+    <div class="t">La regla que no se negocia</div>
+    <div>El agente prepara, valida y alerta. Tu equipo aprueba antes de emitir una orden, adjudicar un proveedor o disparar facturación. Cada aprobación queda registrada.</div>
+  </div>
+
+  <div class="callout nobreak" style="margin-top:4mm">
+    <div class="t">Sistema de excepciones</div>
+    <div>Todo lo que no entra en la regla va a una bandeja con responsable, prioridad y fecha. El agente no esconde la excepción: la hace visible y la asigna.</div>
+  </div>
+
+  <div class="foot"><span>DEV STUDIOS · Propuesta de automatización agéntica</span><span>Página 5</span></div>
+</section>
+
+<!-- ============ 5. DIFERENCIACIÓN ============ -->
+<section class="page">
+  <span class="kicker">Por qué nosotros</span>
+  <h2>No es otra consultora, ni otro SaaS</h2>
+  <p class="lead">La mayoría de las opciones te pide adaptarte a ellas: cambiar el sistema, esperar seis meses o pagar un equipo que no vuelve. Nosotros entramos por un proceso acotado y medible.</p>
+
+  <table class="compare sec">
+    <tr><th>Opción</th><th>Cómo trabaja</th><th>El riesgo para vos</th><th class="us">DEV STUDIOS</th></tr>
+    <tr><td>Consultora grande</td><td>Proyecto de varios meses, equipo rotativo</td><td>Costo alto y decisión lejos de la operación</td><td class="us">Piloto de 30 días con alcance fijo</td></tr>
+    <tr><td>SaaS genérico</td><td>Te adaptás al software y migrás datos</td><td>Cambiar sistemas y procesos por la herramienta</td><td class="us">Capa sobre tu ERP actual</td></tr>
+    <tr><td>Desarrollo a medida</td><td>Se construye todo desde cero</td><td>Meses sin foco ni retorno claro</td><td class="us">Agente acotado sobre un dolor concreto</td></tr>
+    <tr><td>Automatización simple</td><td>Reglas fijas y macros</td><td>Se rompe con la primera excepción</td><td class="us">IA que entiende documentos y excepciones</td></tr>
+  </table>
+
+  <div class="grid g2 sec">
+    <div class="box nobreak">
+      <h4>Lo que hacemos distinto</h4>
+      <ul class="checks">
+        <li>Entramos por el dolor más medible, no por el más vistoso.</li>
+        <li>Tu equipo aprueba; el agente prepara.</li>
+        <li>Entregables tangibles cada semana.</li>
+        <li>Precio fijo por alcance, sin sorpresas.</li>
+        <li>Si no hay caso, te lo decimos y te llevás el informe.</li>
+      </ul>
+    </div>
+    <div class="box nobreak">
+      <h4>Lo que no vas a ver</h4>
+      <ul class="xs">
+        <li>Un equipo de 20 personas para una decisión.</li>
+        <li>Un demo lindo que no opera en tu realidad.</li>
+        <li>Una migración forzada de sistemas.</li>
+        <li>Un agente decidiendo solo sobre tu plata.</li>
+        <li>Un compromiso anual antes de ver resultados.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout sec nobreak">
+    <div class="t">El gancho</div>
+    <div>En 30 días tenés un agente trabajando en tu operación real, o un informe que te dice por qué no conviene. En los dos casos, salís con más claridad de la que entraste.</div>
+  </div>
+
+  <div class="foot"><span>DEV STUDIOS · Propuesta de automatización agéntica</span><span>Página 6</span></div>
+</section>
+
+<!-- ============ 6. PLAN ============ -->
+<section class="page">
+  <span class="kicker">Implementación</span>
+  <h2>Plan de 45 a 60 días, con decisión en el medio</h2>
+  <p class="lead">El piloto comienza únicamente si el diagnóstico confirma un caso viable y hay un responsable interno designado. Nada de proyectos que arrancan sin saber si sirven.</p>
+
+  <div class="timeline sec">
+    <div class="when">Semana 0</div>
+    <div class="what"><b>Kickoff y línea base</b><span>Accesos de solo lectura, referentes por área y medición del proceso actual.</span></div>
+    <div class="when">Semanas 1 a 3</div>
+    <div class="what"><b>Diagnóstico express</b><span>Entrevistas con 6 a 10 referentes, mapa de 3 a 5 procesos, matriz impacto / factibilidad, informe ejecutivo con ROI estimado.</span></div>
+    <div class="when">Semana 3</div>
+    <div class="what"><b>Decisión Go / No-Go</b><span>Si no hay caso viable: informe final y fin. Si hay Go: configuración del piloto.</span></div>
+    <div class="when">Semana 4</div>
+    <div class="what"><b>Integración mínima</b><span>ERP, correo o WhatsApp Business. Usuarios, roles y reglas de aprobación.</span></div>
+    <div class="when">Semanas 5 y 6</div>
+    <div class="what"><b>Operación real</b><span>3 a 5 usuarios piloto, ajustes semanales, tablero de métricas y bandeja de excepciones.</span></div>
+    <div class="when">Semana 7</div>
+    <div class="what"><b>Cierre y decisión</b><span>Informe de resultados contra la línea base. Escalar, ajustar o detener.</span></div>
+  </div>
+
+  <h3 class="sec">Entregables</h3>
+  <div class="grid g3">
+    <div class="box nobreak"><h4>Diagnóstico</h4><ul class="checks"><li>Informe ejecutivo</li><li>Mapa de procesos</li><li>Matriz de priorización</li><li>ROI estimado</li></ul></div>
+    <div class="box nobreak"><h4>Piloto</h4><ul class="checks"><li>Agente en producción</li><li>Tablero de métricas</li><li>Bitácora de auditoría</li><li>Manual de uso</li></ul></div>
+    <div class="box nobreak"><h4>Al cierre</h4><ul class="checks green"><li>Informe de resultados</li><li>Plan de escalado</li><li>Próximos módulos</li><li>Propuesta de soporte</li></ul></div>
+  </div>
+
+  <div class="callout amber nobreak" style="margin-top:4mm">
+    <div class="t">Requisito para arrancar el piloto</div>
+    <div>Un responsable interno con disponibilidad real y accesos de lectura. Sin eso, ningún piloto funciona, por más buena que sea la tecnología.</div>
+  </div>
+
+  <div class="foot"><span>DEV STUDIOS · Propuesta de automatización agéntica</span><span>Página 7</span></div>
+</section>
+
+<!-- ============ 7. INVERSIÓN ============ -->
+<section class="page">
+  <span class="kicker">Inversión</span>
+  <h2>Precio fijo por alcance</h2>
+  <p class="lead">Se cotiza por proceso, no por hora. Valores de referencia en USD; se ajustan según tamaño de la operación, integraciones y cantidad de usuarios. Se puede pagar en pesos al tipo de cambio del día.</p>
+
+  <div class="grid g2 sec">
+    <div class="price-card">
+      <span class="tagline">Etapa 1</span>
+      <h4>Diagnóstico express</h4>
+      <div class="price">desde USD 890<small>2 a 3 semanas · pago único</small></div>
+      <ul><li>Entrevistas con 6 a 10 referentes.</li><li>Matriz impacto / factibilidad.</li><li>Informe con ROI y Go / No-Go.</li></ul>
+    </div>
+    <div class="price-card featured">
+      <span class="tagline">Etapa 2 · recomendado</span>
+      <h4>Piloto agéntico</h4>
+      <div class="price">desde USD 3.900<small>4 a 6 semanas · alcance fijo</small></div>
+      <ul><li>Integración mínima y 3 a 5 usuarios.</li><li>Ajustes semanales y aprobación humana.</li><li>Tablero e informe de métricas.</li></ul>
+    </div>
+    <div class="price-card">
+      <span class="tagline">Módulos</span>
+      <h4>Expansión</h4>
+      <div class="price">desde USD 1.240<small>documental, reportes, conciliación</small></div>
+      <ul><li>Automatización documental (OCR + IA).</li><li>Conciliación de compras y POD.</li><li>Reportes operativos con alertas.</li></ul>
+    </div>
+    <div class="price-card">
+      <span class="tagline">Continuidad</span>
+      <h4>Soporte y evolución</h4>
+      <div class="price">USD 290<small>por mes · sin permanencia</small></div>
+      <ul><li>Monitoreo y respaldo.</li><li>Hasta 8 horas de cambios al mes.</li><li>Ajustes menores incluidos.</li></ul>
+    </div>
+  </div>
+
+  <div class="grid g2 sec">
+    <div class="callout green nobreak">
+      <div class="t">Riesgo compartido</div>
+      <div>Si el diagnóstico no identifica un caso con ROI positivo, no se pasa al piloto. Te quedás con el informe, el mapa y la matriz.</div>
+    </div>
+    <div class="callout nobreak">
+      <div class="t">Condiciones</div>
+      <div>50% al inicio y 50% contra entrega. NDA disponible. Opción de despliegue en tus servidores. Facturación local o internacional.</div>
+    </div>
+  </div>
+
+  <h3 class="sec">Tarifa adicional</h3>
+  <div class="grid g2">
+    <div class="box nobreak"><h4>Licencia de micro apps</h4><div class="small">USD 190 al año para hasta 10 usuarios. Las 50 calculadoras offline en español para tu equipo, intranet o marca blanca.</div></div>
+    <div class="box nobreak"><h4>Taller de IA para equipos</h4><div class="small">USD 450 por dos sesiones para hasta 15 personas, con casos reales de tu operación.</div></div>
+  </div>
+
+  <div class="foot"><span>DEV STUDIOS · Propuesta de automatización agéntica</span><span>Página 8</span></div>
+</section>
+
+<!-- ============ 8. SEGURIDAD ============ -->
+<section class="page">
+  <span class="kicker">Confianza</span>
+  <h2>Integración, seguridad y supervisión humana</h2>
+  <p class="lead">Pensada para cumplir con los estándares que exigen las áreas de Tecnología y Cumplimiento en empresas B2B.</p>
+
+  <div class="grid g2 sec">
+    <div class="box nobreak">
+      <h4>Permisos mínimos y trazabilidad</h4>
+      <p class="small">Cada agente opera con credenciales acotadas al proceso asignado y registra entrada, salida, fecha UTC y aprobador en una bitácora inmutable exportable para auditoría.</p>
+    </div>
+    <div class="box nobreak">
+      <h4>Segregación y resguardo de datos</h4>
+      <p class="small">Entornos aislados por empresa, con opción de despliegue on premise. Cifrado en tránsito (TLS 1.3) y en reposo (AES 256), más respaldos diarios.</p>
+    </div>
+    <div class="box nobreak">
+      <h4>Acceso controlado</h4>
+      <p class="small">Autenticación corporativa compatible con SSO y doble factor, con roles diferenciados para operadores, aprobadores y auditores.</p>
+    </div>
+    <div class="box nobreak">
+      <h4>Cumplimiento</h4>
+      <p class="small">Alineado con la Ley 25.326 de Protección de Datos Personales y buenas prácticas ISO 27001.</p>
+    </div>
+  </div>
+
+  <h3 class="sec">Cómo se gobierna una acción sensible</h3>
+  <table>
+    <tr><th style="width:8%">#</th><th>Paso</th><th>Quién</th></tr>
+    <tr><td>1</td><td>El agente detecta una acción (emitir OC, adjudicar, facturar).</td><td>Agente</td></tr>
+    <tr><td>2</td><td>Valida datos, reglas de negocio, topes y documentos.</td><td>Agente</td></tr>
+    <tr><td>3</td><td>Prepara el borrador con la evidencia adjunta.</td><td>Agente</td></tr>
+    <tr><td>4</td><td>Revisa y aprueba, o rechaza con motivo.</td><td>Tu equipo</td></tr>
+    <tr><td>5</td><td>Ejecuta y registra usuario, fecha, aprobador y resultado.</td><td>Sistema</td></tr>
+  </table>
+
+  <div class="callout nobreak" style="margin-top:4mm">
+    <div class="t">Privacidad por diseño</div>
+    <div>El agente no necesita acceso total: trabajamos con lo mínimo necesario para el proceso y con permisos de solo lectura donde alcanza.</div>
+  </div>
+
+  <div class="foot"><span>DEV STUDIOS · Propuesta de automatización agéntica</span><span>Página 9</span></div>
+</section>
+
+<!-- ============ 9. INDICADORES Y RESPALDO ============ -->
+<section class="page">
+  <span class="kicker">Resultados</span>
+  <h2>Cómo se mide y con qué respaldo</h2>
+  <p class="lead">Al cierre del diagnóstico se acuerda la línea base y las metas del piloto. Sin números, no hay piloto.</p>
+
+  <div class="grid g3 sec">
+    <div class="box nobreak"><h4>Logística y entregas</h4><ul class="checks"><li>Tiempo de seguimiento manual.</li><li>% de entregas con POD completo.</li><li>Días entre entrega y facturación.</li></ul></div>
+    <div class="box nobreak"><h4>Compras y administración</h4><ul class="checks"><li>Días entre solicitud y OC.</li><li>Reingresos manuales evitados.</li><li>% de documentos conciliados sin error.</li></ul></div>
+    <div class="box nobreak"><h4>Adopción</h4><ul class="checks"><li>Usuarios activos del piloto.</li><li>Tiempo ahorrado por turno.</li><li>Aprobaciones trazadas.</li></ul></div>
+  </div>
+
+  <h3 class="sec">Por qué ahora</h3>
+  <div class="grid g3">
+    <div class="stat nobreak"><div class="v">~15%</div><div class="k">de reducción de costos logísticos reportada por adoptantes tempranos de IA</div></div>
+    <div class="stat nobreak"><div class="v">~35%</div><div class="k">de mejora en gestión de inventario en los mismos casos</div></div>
+    <div class="stat nobreak"><div class="v">2026</div><div class="k">el año en que los agentes acotados pasan de piloto a producción en logística</div></div>
+  </div>
+  <p class="tiny" style="margin-top:2mm">Datos de StartUs Insights citados por virtualworkforce.ai («Tendencias de agentes de IA en logística en 2026», enero 2026) y de KNAPP («5 tendencias de IA para la logística y el almacén en 2026», marzo 2026). Son referencias de mercado, no una promesa de resultado: tus números se miden en tu operación.</p>
+
+  <h3 class="sec">No vendemos PowerPoint: construimos</h3>
+  <table>
+    <tr><th>Activo</th><th>Qué demuestra</th></tr>
+    <tr><td><b>50 micro apps offline en español</b></td><td>Producto terminado con 101 tests automatizados: IVA, sueldos, márgenes, inventario, fechas, conversiones y más.</td></tr>
+    <tr><td><b>App de escritorio de presupuestos</b></td><td>Ejecutable Windows, exportación a PDF, licencia y 16 tests de core.</td></tr>
+    <tr><td><b>Cotizador B2B</b></td><td>Demo funcional con ítems múltiples, descuentos, IVA, historial, CSV e impresión.</td></tr>
+    <tr><td><b>Landing y catálogo B2B</b></td><td>Oferta productizada y precios publicados, no una idea en el aire.</td></tr>
+  </table>
+
+  <div class="callout green nobreak" style="margin-top:4mm">
+    <div class="t">Quién lo hace</div>
+    <div>DEV STUDIOS, con base en Neuquén, Argentina. Darío Rial lidera el trabajo comercial y de producto. Desarrollamos nosotros: no tercerizamos el agente que te vendemos.</div>
+  </div>
+
+  <div class="foot"><span>DEV STUDIOS · Propuesta de automatización agéntica</span><span>Página 10</span></div>
+</section>
+
+<!-- ============ 10. FAQ ============ -->
+<section class="page">
+  <span class="kicker">Preguntas frecuentes</span>
+  <h2>Lo que suelen preguntar antes de contratar</h2>
+
+  <div class="faq">
+    <div class="q">¿Reemplazan mi ERP?</div>
+    <div class="a">No. Trabajamos como una capa sobre tus sistemas actuales, conectados por API, correo, WhatsApp Business o planillas. Tu ERP sigue siendo la fuente de verdad.</div>
+
+    <div class="q">¿Qué necesito para el piloto?</div>
+    <div class="a">Un responsable interno con disponibilidad real y accesos de solo lectura a los datos o sistemas del proceso elegido. La configuración mínima se hace en la primera semana.</div>
+
+    <div class="q">¿Y si mis datos están desordenados?</div>
+    <div class="a">Es lo habitual. El diagnóstico incluye una revisión de calidad de datos y una etapa de limpieza mínima antes de automatizar. Si los datos no alcanzan, te lo decimos antes de cobrarte un piloto.</div>
+
+    <div class="q">¿El agente puede decidir solo?</div>
+    <div class="a">No en acciones sensibles. Valida, detecta inconsistencias y prepara borradores. Tu equipo aprueba antes de emitir órdenes, adjudicar proveedores o facturar.</div>
+
+    <div class="q">¿Dónde se guardan los datos?</div>
+    <div class="a">Entorno aislado por empresa, con opción de despliegue en tus servidores, cifrado en tránsito y en reposo, respaldos diarios y roles diferenciados.</div>
+
+    <div class="q">¿Cuánto tarda en verse un resultado?</div>
+    <div class="a">El diagnóstico da un ROI estimado en 2 a 3 semanas. El piloto mide resultados en la semana 7. El escalado depende de la decisión del cliente.</div>
+
+    <div class="q">¿Qué pasa si no funciona?</div>
+    <div class="a">Si el diagnóstico no encuentra un caso viable, no hay piloto y te quedás con el informe. Si el piloto no alcanza las metas acordadas, se ajusta o se detiene: no hay renovación automática.</div>
+
+    <div class="q">¿Trabajan fuera de Argentina?</div>
+    <div class="a">Sí. Base en Neuquén y cobertura LATAM en forma remota, con reuniones en tu franja horaria.</div>
+
+    <div class="q">¿Por qué cobran el diagnóstico?</div>
+    <div class="a">Porque es trabajo real: entrevistas, mapa, matriz y ROI. Un diagnóstico gratis es una reunión de ventas disfrazada. Preferimos cobrarte poco y decirte la verdad.</div>
+  </div>
+
+  <div class="foot"><span>DEV STUDIOS · Propuesta de automatización agéntica</span><span>Página 11</span></div>
+</section>
+
+<!-- ============ 11. CTA ============ -->
+<section class="page">
+  <div class="cta">
+    <h2>Próximo paso: 30 minutos</h2>
+    <p style="margin-top:2mm">Validamos el proceso prioritario, los referentes y la disponibilidad de datos. Si hay encaje, salimos con fecha de diagnóstico.</p>
+    <div class="row">
+      <div class="step"><div class="n">01</div><b>Reunión de 30 minutos</b><span>Proceso prioritario, referentes y datos.</span></div>
+      <div class="step"><div class="n">02</div><b>NDA y alcance</b><span>Cronograma, accesos de lectura y presupuesto fijo.</span></div>
+      <div class="step"><div class="n">03</div><b>Diagnóstico</b><span>En 2 a 3 semanas, plan concreto y medible.</span></div>
+    </div>
+    <div class="contact">
+      <div><b>Darío Rial</b><br>DEV STUDIOS</div>
+      <div><b>Email</b><br><a href="mailto:dar.riall@gmail.com">dar.riall@gmail.com</a></div>
+      <div><b>Web</b><br><a href="https://devstudios.ar">devstudios.ar</a></div>
+      <div><b>LinkedIn</b><br><a href="https://linkedin.com/in/dariorial">linkedin.com/in/dariorial</a></div>
+      <div><b>Base operativa</b><br>Neuquén, Argentina</div>
+      <div><b>Cobertura</b><br>Argentina y LATAM</div>
+    </div>
+    <div class="note">Respondé este documento con la palabra «diagnóstico» y coordinamos la reunión en 48 horas hábiles. Documento confidencial dirigido exclusivamente al destinatario. No constituye oferta vinculante: los términos finales se formalizan por acuerdo escrito.</div>
+  </div>
+
+  <div class="foot"><span>DEV STUDIOS · Propuesta de automatización agéntica</span><span>Página 12</span></div>
+</section>
+
+</body>
+</html>

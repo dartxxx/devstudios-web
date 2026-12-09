@@ -13,6 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+try { if (localStorage.getItem('devstudio.motion') === '1') document.documentElement.classList.add('force-motion'); } catch (e) {}
+</script>
 <style>
 :root{
   --bg:#181818;
@@ -51,7 +54,7 @@ img,svg{max-width:100%}
 /* ---------- Logo 3D animado ---------- */
 .hero .wrap{position:relative}
 .logo3d{display:none;position:absolute;right:8px;top:96px;width:180px;height:180px;perspective:900px;pointer-events:none}
-@media(min-width:1140px){.logo3d{display:block}}
+@media(min-width:1040px){.logo3d{display:block}}
 .cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:cubeSpin 24s linear infinite;filter:drop-shadow(0 0 28px rgba(34,211,238,.35))}
 .face{position:absolute;inset:0;display:grid;place-items:center;background:#141414;border:1px solid rgba(34,211,238,.5);border-radius:24px;color:var(--accent);font-family:ui-monospace,Consolas,monospace;font-size:46px;font-weight:700;letter-spacing:-.08em}
 .face.dim{background:#101010;border-color:rgba(34,211,238,.2);color:rgba(34,211,238,.42);font-size:30px}
@@ -316,6 +319,75 @@ footer details{max-width:70ch}
 footer summary{cursor:pointer;color:var(--muted)}
 footer details p{margin:8px 0 0}
 
+/* ---------- Barra de progreso ---------- */
+#progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none}
+#progress i{display:block;height:100%;width:0;background:var(--accent);box-shadow:0 0 12px rgba(34,211,238,.7)}
+
+/* ---------- Nav: subrayado animado ---------- */
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* ---------- Tilt 3D del cubo ---------- */
+.logo3d{transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .7s var(--ease)}
+
+/* ---------- Tabs de la consola ---------- */
+.console-tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.console-tabs button{font:600 11px/1 Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);background:transparent;border:1px solid transparent;border-radius:999px;padding:6px 10px;cursor:pointer;transition:color .5s var(--ease),border-color .5s var(--ease),background .5s var(--ease)}
+.console-tabs button:hover{color:var(--text)}
+.console-tabs button[aria-selected="true"]{color:var(--accent);border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.08)}
+
+/* ---------- Calculadora de ahorro ---------- */
+.roi{display:grid;grid-template-columns:1fr;gap:16px;margin-top:40px}
+@media(min-width:860px){.roi{grid-template-columns:1.1fr .9fr;align-items:stretch}}
+.roi-controls{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:24px;align-content:start}
+.range label{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:20px;font-weight:600}
+.range label output{color:var(--accent);font-family:ui-monospace,Consolas,monospace}
+.range input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:999px;background:var(--line);margin:12px 0 0;outline-offset:8px}
+.range input[type=range]:focus-visible{outline:2px solid var(--amber)}
+.range input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:999px;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
+.range input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:999px;background:var(--accent);border:3px solid var(--bg);cursor:pointer}
+.roi-result{background:#101010;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:16px}
+.roi-result .big{font-size:48px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.roi-result .lbl{font-size:14px;line-height:20px;color:var(--muted);margin-top:8px}
+.roi-result .rows{display:grid;gap:8px;margin-top:auto}
+.roi-result .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:14px;line-height:20px}
+.roi-result .row span{color:var(--muted)}
+.roi-result .row b{font-family:ui-monospace,Consolas,monospace;font-weight:600}
+
+/* ---------- Chat ---------- */
+.chat-launch{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 14px/1 Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.chat-launch:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.chat-launch .dot{width:8px;height:8px;border-radius:999px;background:var(--accent-ink);animation:pulse 1.8s ease-in-out infinite}
+.chat-panel{position:fixed;right:20px;bottom:20px;z-index:71;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:#121212;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.chat-panel.open{display:flex;animation:chatIn .5s var(--ease)}
+@keyframes chatIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.chat-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.chat-head .av{width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.chat-head b{display:block;font-size:14px;line-height:18px}
+.chat-head span{display:block;font-size:11px;line-height:16px;color:var(--green)}
+.chat-head .x{margin-left:auto;width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:16px;line-height:1}
+.chat-head .x:hover{border-color:var(--accent);color:var(--accent)}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:19px;white-space:pre-wrap;overflow-wrap:anywhere;animation:msgIn .45s var(--ease)}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.bot{background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start;color:var(--text)}
+.msg.user{background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px;align-self:flex-end;font-weight:600}
+.msg a{color:var(--accent);font-weight:700}
+.msg.user a{color:var(--accent-ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px}
+.chips button{font:600 12px/1 Manrope,sans-serif;padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:border-color .5s var(--ease),color .5s var(--ease)}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.chat-input{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.chat-input input{flex:1;min-height:40px;background:#0e0e0e;border:1px solid var(--line);border-radius:10px;color:var(--text);font:500 13.5px Manrope,sans-serif;padding:8px 12px}
+.chat-input input:focus{outline:none;border-color:var(--accent)}
+.chat-input button{width:40px;height:40px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-size:15px;cursor:pointer}
+.typing{display:inline-flex;gap:4px;align-items:center;min-height:19px}
+.typing i{width:6px;height:6px;border-radius:999px;background:var(--muted);animation:blink 1.2s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+
 /* ---------- Reveal ---------- */
 .reveal{opacity:0;transform:translateY(64px);filter:blur(8px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
 .reveal.in{opacity:1;transform:none;filter:none}
@@ -323,17 +395,20 @@ footer details p{margin:8px 0 0}
 .reveal[data-delay="2"]{transition-delay:.16s}
 .reveal[data-delay="3"]{transition-delay:.24s}
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none;filter:none}
-  .tagline .w{opacity:1}
-  .compare li{opacity:1;transform:none}
-  .rail .dot{display:none}
-  .line{opacity:1;transform:none}
+  html:not(.force-motion) *,html:not(.force-motion) *::before,html:not(.force-motion) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html:not(.force-motion) .reveal{opacity:1;transform:none;filter:none}
+  html:not(.force-motion) .tagline .w{opacity:1}
+  html:not(.force-motion) .compare li{opacity:1;transform:none}
+  html:not(.force-motion) .rail .dot{display:none}
+  html:not(.force-motion) .line{opacity:1;transform:none}
 }
+.motion-btn{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:600 12px/1 Manrope,sans-serif;padding:8px 12px;cursor:pointer;margin-left:12px}
+.motion-btn:hover{border-color:var(--accent);color:var(--accent)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
+<div id="progress" aria-hidden="true"><i></i></div>
 
 <div class="nav">
   <div class="nav-inner">
@@ -468,7 +543,12 @@ footer details p{margin:8px 0 0}
         <div class="console reveal" id="console">
           <div class="console-bar">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="ttl">agente · conciliación de entregas</span>
+            <span class="ttl">agente · demo</span>
+            <div class="console-tabs" role="tablist" aria-label="Escenario de la demo">
+              <button role="tab" aria-selected="true" data-scenario="entregas" type="button">Entregas</button>
+              <button role="tab" aria-selected="false" data-scenario="compras" type="button">Compras</button>
+              <button role="tab" aria-selected="false" data-scenario="docs" type="button">Documentos</button>
+            </div>
           </div>
           <div class="console-body">
             <div class="log" id="log" aria-live="polite"></div>
@@ -519,6 +599,45 @@ footer details p{margin:8px 0 0}
         <div class="card reveal"><div class="ico" aria-hidden="true">◷</div><h3>Más tiempo para lo importante</h3><p>El agente se come la captura, el cruce y la preparación. Tu equipo se queda con las excepciones y la estrategia.</p></div>
         <div class="card reveal" data-delay="1"><div class="ico" aria-hidden="true">◉</div><h3>Menos errores</h3><p>Validación de campos, topes y reglas de negocio antes de que el dato llegue al sistema.</p></div>
         <div class="card reveal" data-delay="2"><div class="ico" aria-hidden="true">≡</div><h3>Todo trazable</h3><p>Cada acción con usuario, fecha y aprobador en una bitácora exportable para auditoría.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Calculadora ---------- -->
+  <section id="ahorro">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Calculadora</span>
+        <h2>¿Cuánto te cuesta el trabajo manual?</h2>
+        <p>Mové los valores y mirá el número. Es una estimación ilustrativa: el ahorro real se mide en el diagnóstico.</p>
+      </div>
+      <div class="roi reveal">
+        <div class="roi-controls">
+          <div class="range">
+            <label for="rDocs">Documentos o pedidos por mes <output id="oDocs" for="rDocs">600</output></label>
+            <input id="rDocs" type="range" min="100" max="5000" step="50" value="600">
+          </div>
+          <div class="range">
+            <label for="rMin">Minutos por documento <output id="oMin" for="rMin">8</output></label>
+            <input id="rMin" type="range" min="1" max="30" step="1" value="8">
+          </div>
+          <div class="range">
+            <label for="rCost">Costo por hora (USD) <output id="oCost" for="rCost">12</output></label>
+            <input id="rCost" type="range" min="5" max="50" step="1" value="12">
+          </div>
+          <small class="tiny">Supuesto de referencia: 60% del trabajo repetitivo se puede automatizar. No es una promesa de resultado.</small>
+        </div>
+        <div class="roi-result" aria-live="polite">
+          <div>
+            <div class="big" id="roiYear">US$ 0</div>
+            <div class="lbl">costo estimado del trabajo manual por año</div>
+          </div>
+          <div class="rows">
+            <div class="row"><span>Horas por mes</span><b id="roiHours">0</b></div>
+            <div class="row"><span>Costo por mes</span><b id="roiMonth">US$ 0</b></div>
+            <div class="row"><span>Ahorro potencial por año (60%)</span><b id="roiSave" style="color:var(--green)">US$ 0</b></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -712,8 +831,8 @@ footer details p{margin:8px 0 0}
       </div>
       <aside class="contact-side reveal">
         <div class="item"><div><b>Email</b><span><a href="mailto:dar.riall@gmail.com">dar.riall@gmail.com</a></span></div></div>
-        <div class="item"><div><b>Sitio</b><span><a href="https://devstudios.ar" target="_blank" rel="noopener">devstudios.ar</a></span></div></div>
-        <div class="item"><div><b>LinkedIn</b><span><a href="https://linkedin.com/in/dariorial" target="_blank" rel="noopener">linkedin.com/in/dariorial</a></span></div></div>
+        <div class="item"><div><b>Teléfono / WhatsApp</b><span><a href="https://wa.me/5493705266693" target="_blank" rel="noopener">+54 9 370 526 6693</a></span></div></div>
+        <div class="item"><div><b>Sitio</b><span><a href="https://dartxxx.github.io/devstudios-web/" target="_blank" rel="noopener">dartxxx.github.io/devstudios-web</a></span></div></div>
         <div class="item"><div><b>Base operativa</b><span>Neuquén, Argentina · cobertura nacional y LATAM</span></div></div>
         <div class="item"><div><b>Respuesta</b><span>48 horas hábiles con una primera evaluación</span></div></div>
       </aside>
@@ -726,7 +845,7 @@ footer details p{margin:8px 0 0}
     <div class="cols">
       <div>
         <div class="brandline"><span class="mark"><svg viewBox="0 0 28 28" width="18" height="18" fill="none" stroke="#04222a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 8 5 14l6 6"/><path d="M17 8l6 6-6 6"/><path d="M17.5 7l-7 14"/></svg></span>DEV STUDIOS</div>
-        <div style="margin-top:8px">Neuquén, Argentina · Argentina y LATAM</div>
+        <div style="margin-top:8px">Neuquén, Argentina · Argentina y LATAM · +54 9 370 526 6693</div>
       </div>
       <div style="display:flex;gap:24px;flex-wrap:wrap">
         <a href="#optimiza">Cómo optimiza</a>
@@ -741,17 +860,76 @@ footer details p{margin:8px 0 0}
         <summary>Privacidad y términos</summary>
         <p>Los datos que enviás por el formulario se usan solo para responder tu consulta. No se comparten con terceros. Las cotizaciones del sitio son informativas y no constituyen oferta vinculante: el alcance y los términos finales se formalizan por acuerdo escrito. Este sitio no usa cookies de rastreo.</p>
       </details>
-      <div style="margin-top:16px">© <span id="year">2026</span> DEV STUDIOS. Todos los derechos reservados.</div>
+      <div style="margin-top:16px">© <span id="year">2026</span> DEV STUDIOS. Todos los derechos reservados. <button type="button" class="motion-btn" id="motionBtn" hidden>Activar animaciones</button></div>
     </div>
   </div>
 </footer>
 
+<button class="chat-launch" id="chatLaunch" type="button" aria-expanded="false" aria-controls="chatPanel">
+  <span class="dot" aria-hidden="true"></span> ¿Hablamos?
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat con el asistente de DEV STUDIOS" aria-hidden="true">
+  <div class="chat-head">
+    <div class="av" aria-hidden="true">&lt;/&gt;</div>
+    <div><b>Asistente DEV STUDIOS</b><span id="chatStatus">en línea · ventas y consultas</span></div>
+    <button class="x" id="chatClose" type="button" aria-label="Cerrar chat">×</button>
+  </div>
+  <div class="chat-body" id="chatBody" role="log" aria-live="polite" aria-label="Conversación"></div>
+  <div class="chips" id="chatChips"></div>
+  <form class="chat-input" id="chatForm">
+    <input id="chatText" autocomplete="off" placeholder="Escribí tu consulta…" aria-label="Mensaje">
+    <button type="submit" aria-label="Enviar mensaje">→</button>
+  </form>
+</div>
+
 <script>
 (function(){
   'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('force-motion');
+
+  var motionBtn = document.getElementById('motionBtn');
+  if (motionBtn && window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('force-motion')) {
+    motionBtn.hidden = false;
+    motionBtn.addEventListener('click', function(){
+      try { localStorage.setItem('devstudio.motion', '1'); } catch (e) {}
+      location.reload();
+    });
+  }
 
   document.getElementById('year').textContent = String(new Date().getFullYear());
+
+  /* ---------- Barra de progreso ---------- */
+  var progBar = document.querySelector('#progress i');
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+      progBar.style.width = Math.min(Math.max(p, 0), 100) + '%';
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Tilt 3D del cubo con el mouse ---------- */
+  var heroEl = document.getElementById('top');
+  var cubeWrap = document.querySelector('.logo3d');
+  if (heroEl && cubeWrap && !reduce) {
+    heroEl.addEventListener('mousemove', function(e){
+      var r = heroEl.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5;
+      var y = (e.clientY - r.top) / r.height - .5;
+      cubeWrap.style.setProperty('--ty', (x * 20).toFixed(1) + 'deg');
+      cubeWrap.style.setProperty('--tx', (-y * 14).toFixed(1) + 'deg');
+    });
+    heroEl.addEventListener('mouseleave', function(){
+      cubeWrap.style.setProperty('--ty', '0deg');
+      cubeWrap.style.setProperty('--tx', '0deg');
+    });
+  }
 
   /* ---------- Menú móvil ---------- */
   var btn = document.getElementById('menuBtn');
@@ -859,16 +1037,49 @@ footer details p{margin:8px 0 0}
   }
 
   /* ---------- Consola animada ---------- */
-  var LOG = [
-    { k: 'in',    t: 'Recibí un remito del chofer.' },
-    { k: 'read',  t: 'Leí número, fecha, monto y receptor.' },
-    { k: 'read',  t: 'Lo crucé con la orden de compra OC 1042.' },
-    { k: 'warn',  t: 'Detecté una diferencia de $ 12.400.' },
-    { k: 'in',    t: 'Preparé la excepción con la evidencia.' },
-    { k: 'human', t: 'Esperando aprobación humana…' },
-    { k: 'ok',    t: 'Aprobado por M. Gómez. Registrado en la bitácora.' },
-    { k: 'ok',    t: 'Listo para facturar. Sin reingreso manual.' }
-  ];
+  var SCENARIOS = {
+    entregas: {
+      stamp: 'Conciliado',
+      lines: [
+        { k: 'in',    t: 'Recibí un remito del chofer.' },
+        { k: 'read',  t: 'Leí número, fecha, monto y receptor.' },
+        { k: 'read',  t: 'Lo crucé con la orden de compra OC 1042.' },
+        { k: 'warn',  t: 'Detecté una diferencia de $ 12.400.' },
+        { k: 'in',    t: 'Preparé la excepción con la evidencia.' },
+        { k: 'human', t: 'Esperando aprobación humana…' },
+        { k: 'ok',    t: 'Aprobado por M. Gómez. Registrado en la bitácora.' },
+        { k: 'ok',    t: 'Listo para facturar. Sin reingreso manual.' }
+      ]
+    },
+    compras: {
+      stamp: 'OC preparada',
+      lines: [
+        { k: 'in',    t: 'Recibí una solicitud de compra.' },
+        { k: 'read',  t: 'Validé código, especificación y urgencia.' },
+        { k: 'in',    t: 'Envié el pedido de cotización a 5 proveedores.' },
+        { k: 'read',  t: 'Comparé precio, plazo y certificaciones.' },
+        { k: 'warn',  t: 'Una oferta está 18% arriba del histórico.' },
+        { k: 'in',    t: 'Preparé el borrador de orden de compra.' },
+        { k: 'human', t: 'Esperando aprobación humana…' },
+        { k: 'ok',    t: 'Aprobado. Orden registrada en el ERP.' }
+      ]
+    },
+    docs: {
+      stamp: 'Archivado',
+      lines: [
+        { k: 'in',    t: 'Recibí una factura en PDF.' },
+        { k: 'read',  t: 'Extraje CUIT, fecha, importe y CAE.' },
+        { k: 'read',  t: 'La crucé con el remito y la orden de compra.' },
+        { k: 'ok',    t: 'Coincide todo: importe, cantidad y proveedor.' },
+        { k: 'in',    t: 'La archivé y actualicé el sistema.' },
+        { k: 'human', t: 'Esperando aprobación humana…' },
+        { k: 'ok',    t: 'Aprobado por tesorería.' },
+        { k: 'ok',    t: 'Lista para pago.' }
+      ]
+    }
+  };
+  var current = 'entregas';
+  var LOG = SCENARIOS[current].lines;
   var logEl = document.getElementById('log');
   var barEl = document.getElementById('bar');
   var stampEl = document.getElementById('stamp');
@@ -900,7 +1111,7 @@ footer details p{margin:8px 0 0}
       LOG.forEach(addLine);
       barEl.style.width = '100%';
       stampEl.classList.add('done');
-      stampEl.textContent = 'Conciliado';
+      stampEl.textContent = SCENARIOS[current].stamp;
       running = false;
       return;
     }
@@ -909,20 +1120,31 @@ footer details p{margin:8px 0 0}
       if (my !== runToken) return;
       if (i >= LOG.length) {
         stampEl.classList.add('done');
-        stampEl.textContent = 'Conciliado';
+        stampEl.textContent = SCENARIOS[current].stamp;
         running = false;
         return;
       }
       addLine(LOG[i]);
       i++;
       barEl.style.width = Math.round(i / LOG.length * 100) + '%';
-      setTimeout(next, i === 6 ? 1400 : 900);
+      setTimeout(next, (LOG[i - 1] && LOG[i - 1].k === 'human') ? 1400 : 900);
     })();
   }
   if (consoleEl) {
     replayBtn.addEventListener('click', function(){
       if (running) { runToken++; running = false; }
       runConsole();
+    });
+    document.querySelectorAll('.console-tabs button').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('.console-tabs button').forEach(function(x){
+          x.setAttribute('aria-selected', x === b ? 'true' : 'false');
+        });
+        current = b.getAttribute('data-scenario');
+        LOG = SCENARIOS[current].lines;
+        runToken++; running = false;
+        runConsole();
+      });
     });
     if (reduce || !('IntersectionObserver' in window)) runConsole();
     else {
@@ -931,6 +1153,34 @@ footer details p{margin:8px 0 0}
       }, { threshold: 0.35 });
       ioD.observe(consoleEl);
     }
+  }
+
+  /* ---------- Calculadora de ahorro ---------- */
+  var rDocs = document.getElementById('rDocs');
+  if (rDocs) {
+    var rMin = document.getElementById('rMin'), rCost = document.getElementById('rCost');
+    var oDocs = document.getElementById('oDocs'), oMin = document.getElementById('oMin'), oCost = document.getElementById('oCost');
+    var roiHours = document.getElementById('roiHours'), roiMonth = document.getElementById('roiMonth');
+    var roiYear = document.getElementById('roiYear'), roiSave = document.getElementById('roiSave');
+    var nf0 = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 });
+    var nf1 = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 });
+    var money0 = function(n){ return 'US$ ' + nf0.format(Math.round(n)); };
+    var updateRoi = function(){
+      var docs = +rDocs.value, mins = +rMin.value, cost = +rCost.value;
+      oDocs.textContent = docs; oMin.textContent = mins; oCost.textContent = cost;
+      var hours = docs * mins / 60;
+      var month = hours * cost;
+      var year = month * 12;
+      roiHours.textContent = nf1.format(hours) + ' h';
+      roiMonth.textContent = money0(month);
+      roiYear.textContent = money0(year);
+      roiSave.textContent = money0(year * .6);
+    };
+    [rDocs, rMin, rCost].forEach(function(el){
+      el.addEventListener('input', updateRoi);
+      el.addEventListener('change', updateRoi);
+    });
+    updateRoi();
   }
 
   /* ---------- Formulario ---------- */
@@ -965,6 +1215,172 @@ footer details p{margin:8px 0 0}
     var f = e.target.closest('.field');
     if (f) f.classList.remove('invalid');
   });
+
+  /* ---------- Chat comercial con base de datos ---------- */
+  var chatLaunch = document.getElementById('chatLaunch');
+  if (chatLaunch) {
+    var chatPanel = document.getElementById('chatPanel');
+    var chatBody = document.getElementById('chatBody');
+    var chatChips = document.getElementById('chatChips');
+    var chatForm = document.getElementById('chatForm');
+    var chatText = document.getElementById('chatText');
+    var chatCloseBtn = document.getElementById('chatClose');
+    var PHONE = '+54 9 370 526 6693';
+    var TEL = 'tel:+5493705266693';
+    var WA = 'https://wa.me/5493705266693';
+    var MAIL = 'mailto:dar.riall@gmail.com';
+    var chatOpened = false, lastTopic = null, llmReady = false, history = [];
+
+    var KB = [
+      { tags: ['documento','documentos','factura','facturas','remito','remitos','pdf','ocr','acta','certificado','archivo','papel'], topic: 'documentos',
+        answer: 'Leemos facturas, remitos, actas y certificados con OCR + IA: se archivan ordenados, se buscan por texto y se exportan a tu ERP. ¿Cuántos documentos manejás por mes?',
+        chips: ['Menos de 500', '500 a 2.000', 'Más de 2.000'] },
+      { tags: ['compra','compras','proveedor','proveedores','cotizacion','cotización','rfq','orden','oc','abastecimiento'], topic: 'compras',
+        answer: 'Automatizamos el ciclo de compras: solicitudes completas, pedidos de cotización a proveedores homologados, comparación con historial y borrador de orden de compra en tu ERP. ¿Usás algún ERP hoy?',
+        chips: ['Tango', 'Bejerman', 'SAP', 'Otro'] },
+      { tags: ['entrega','entregas','pod','chofer','camion','transporte','logistica','logística','seguimiento'], topic: 'entregas',
+        answer: 'Digitalizamos la prueba de entrega: foto del remito con fecha, hora y ubicación, conciliación contra la orden de compra y alertas antes de facturar. ¿Cuántas entregas tenés por mes?',
+        chips: ['Hasta 500', '500 a 2.000', 'Más de 2.000'] },
+      { tags: ['cotizacion','cotización','presupuesto','presupuestos','ventas','cotizador'], topic: 'cotizaciones',
+        answer: 'Armamos cotizadores con varios ítems, descuentos, IVA, historial e impresión. Hay una demo funcionando en este sitio, en la sección de capacidades. ¿Querés que la mires?',
+        chips: ['Sí, mostrame', 'Ya la vi'] },
+      { tags: ['precio','precios','cuesta','cuanto','cuánto','tarifa','inversion','inversión','plata','sale'], topic: 'precio',
+        answer: 'Se cotiza por proceso y alcance, no por hora. No publico precios porque dependen de la integración y el volumen, pero el diagnóstico es un monto fijo y chico: si no hay caso viable, no se avanza.',
+        chips: ['Quiero el diagnóstico', 'Prefiero más info'] },
+      { tags: ['dato','datos','seguridad','privacidad','servidor','nube','cloud','confidencial','iso','ley'], topic: 'seguridad',
+        answer: 'Trabajamos con permisos mínimos, entorno aislado por empresa, opción de instalación en tus servidores, cifrado en tránsito y en reposo, respaldos y bitácora de auditoría. Alineado con la Ley 25.326 y buenas prácticas ISO 27001.',
+        chips: ['Me interesa', 'Tengo dudas de datos'] },
+      { tags: ['tiempo','tarda','demora','cuando','cuándo','plazo','entrega'], topic: 'tiempo',
+        answer: 'Diagnóstico: 2 a 3 semanas. Piloto: 30 días operando con 3 a 5 usuarios. Si el piloto valida, se escala por módulos.',
+        chips: ['Sí, agendemos', 'Primero quiero entender'] },
+      { tags: ['erp','sistema','integracion','integración','api','tango','sap','bejerman','odoo','excel'], topic: 'erp',
+        answer: 'No reemplazamos tu ERP: nos conectamos por API, correo, WhatsApp Business o planillas. Funciona con Tango, Bejerman, SAP, Odoo o sistemas propios.',
+        chips: ['Uso Tango', 'Uso otro', 'No tengo ERP'] },
+      { tags: ['sector','sectores','industria','comercio','salud','educacion','educación','construccion','construcción','pyme','público','publico'], topic: 'sectores',
+        answer: 'Trabajamos con cualquier sector: logística, comercio, industria, servicios, salud, educación, construcción, sector público y PyMEs. La base es la misma; cambia el proceso.',
+        chips: ['Mi caso es distinto', 'Te cuento mi proceso'] },
+      { tags: ['micro','microapp','microapps','calculadora','calculadoras','apps'], topic: 'microapps',
+        answer: 'Tenemos más de 50 micro apps offline en español (IVA, sueldos, márgenes, inventario, fechas, conversiones) y un cotizador B2B. Se pueden licenciar para tu equipo o marca blanca.',
+        chips: ['Quiero ver el cotizador', 'Me interesa licenciarlas'] },
+      { tags: ['quien','quién','devstudios','dev','estudio','empresa','vos','usted','experiencia'], topic: 'empresa',
+        answer: 'DEV STUDIOS es un estudio de software e IA con base en Neuquén, Argentina, y cobertura en LATAM. Construimos producto propio y agentes a medida para empresas.',
+        chips: ['Ver servicios', 'Hablar con alguien'] }
+    ];
+
+    function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+    function fmtBot(t){
+      return esc(t)
+        .replace(/\{\{PHONE\}\}/g, '<a href="' + TEL + '">' + PHONE + '</a>')
+        .replace(/\{\{WA\}\}/g, '<a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a>')
+        .replace(/\{\{MAIL\}\}/g, '<a href="' + MAIL + '">dar.riall@gmail.com</a>');
+    }
+    function addMsg(text, who){
+      var d = document.createElement('div');
+      d.className = 'msg ' + who;
+      if (who === 'bot') d.innerHTML = fmtBot(text);
+      else d.textContent = text;
+      chatBody.appendChild(d);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      return d;
+    }
+    function setChips(list){
+      chatChips.textContent = '';
+      (list || []).forEach(function(label){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        b.addEventListener('click', function(){ send(label); });
+        chatChips.appendChild(b);
+      });
+    }
+    function closeSale(){
+      return 'Perfecto. Para verlo en concreto, hablá directo con Darío: {{PHONE}} ({{WA}}) o {{MAIL}}. Si querés, le adelanto tu caso por acá y te responde en 48 horas hábiles.';
+    }
+    function normalize(s){
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    function localReply(text){
+      var t = normalize(text), best = null, bestScore = 0;
+      KB.forEach(function(entry){
+        var score = 0;
+        entry.tags.forEach(function(tag){ if (t.indexOf(normalize(tag)) > -1) score += normalize(tag).length; });
+        if (score > bestScore) { bestScore = score; best = entry; }
+      });
+      var closeIntent = /(precio|cuesta|cuanto|contrat|quiero|interesa|pasame|hablar|llamar|telefono|whatsapp|contacto|empezar|arrancar|comprar|agend)/.test(t);
+      var affirm = /^(si|dale|ok|okay|bueno|claro|perfecto|de una|mostrame)/.test(t);
+      if (best && (best.topic === 'precio' || best.topic === 'tiempo')) {
+        lastTopic = best.topic;
+        return { text: best.answer + '\n\n' + closeSale(), chips: ['Quiero el diagnóstico', 'Prefiero más info'] };
+      }
+      if (best) {
+        lastTopic = best.topic;
+        return { text: best.answer, chips: best.chips };
+      }
+      if (closeIntent || (affirm && lastTopic)) {
+        return { text: closeSale(), chips: ['Quiero el diagnóstico', 'Escribir por mail'] };
+      }
+      return { text: 'No tengo eso en mi base todavía. Puedo contarte de documentos, compras, entregas, cotizaciones, seguridad o tiempos.', chips: ['Documentos', 'Compras', 'Entregas', 'Seguridad', 'Tiempos'] };
+    }
+    function send(text){
+      text = String(text || '').trim();
+      if (!text) return;
+      addMsg(text, 'user');
+      history.push({ role: 'user', content: text });
+      chatText.value = '';
+      setChips([]);
+      var typing = document.createElement('div');
+      typing.className = 'msg bot';
+      typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+      chatBody.appendChild(typing);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      var finish = function(reply){
+        typing.remove();
+        addMsg(reply.text, 'bot');
+        history.push({ role: 'assistant', content: reply.text });
+        setChips(reply.chips || []);
+      };
+      if (llmReady) {
+        fetch('api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: history.slice(-12) })
+        })
+          .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+          .then(function(d){ var local = localReply(text); finish({ text: d.reply || local.text, chips: local.chips }); })
+          .catch(function(){ finish(localReply(text)); });
+      } else {
+        setTimeout(function(){ finish(localReply(text)); }, 420);
+      }
+    }
+    function openChat(){
+      chatPanel.classList.add('open');
+      chatPanel.setAttribute('aria-hidden', 'false');
+      chatLaunch.setAttribute('aria-expanded', 'true');
+      chatLaunch.style.display = 'none';
+      if (!chatOpened) {
+        chatOpened = true;
+        addMsg('Hola 👋 Soy el asistente de DEV STUDIOS. ¿Qué querés automatizar?', 'bot');
+        setChips(['Documentos', 'Compras', 'Entregas', 'Cotizaciones', 'Hablar con Darío']);
+        // Solo probamos el proxy de IA cuando corremos en el servidor local (chat_server.js, puerto 8787).
+        if (location.port === '8787') {
+          fetch('api/health', { method: 'GET' })
+            .then(function(r){ llmReady = r.ok; })
+            .catch(function(){ llmReady = false; });
+        }
+      }
+      chatText.focus();
+    }
+    function closeChat(){
+      chatPanel.classList.remove('open');
+      chatPanel.setAttribute('aria-hidden', 'true');
+      chatLaunch.setAttribute('aria-expanded', 'false');
+      chatLaunch.style.display = '';
+    }
+    chatLaunch.addEventListener('click', openChat);
+    chatCloseBtn.addEventListener('click', closeChat);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && chatPanel.classList.contains('open')) closeChat(); });
+    chatForm.addEventListener('submit', function(e){ e.preventDefault(); send(chatText.value); });
+  }
 })();
 </script>
 </body>

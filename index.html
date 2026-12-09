@@ -13,9 +13,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>
-try { if (localStorage.getItem('devstudio.motion') === '1') document.documentElement.classList.add('force-motion'); } catch (e) {}
-</script>
 <style>
 :root{
   --bg:#181818;
@@ -402,16 +399,19 @@ footer details p{margin:8px 0 0}
 .reveal[data-delay="1"]{transition-delay:.08s}
 .reveal[data-delay="2"]{transition-delay:.16s}
 .reveal[data-delay="3"]{transition-delay:.24s}
-@media(prefers-reduced-motion:reduce){
-  html:not(.force-motion) *,html:not(.force-motion) *::before,html:not(.force-motion) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  html:not(.force-motion) .reveal{opacity:1;transform:none;filter:none}
-  html:not(.force-motion) .tagline .w{opacity:1}
-  html:not(.force-motion) .compare li{opacity:1;transform:none}
-  html:not(.force-motion) .rail .dot{display:none}
-  html:not(.force-motion) .line{opacity:1;transform:none}
-}
-.motion-btn{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:600 12px/1 Manrope,sans-serif;padding:8px 12px;cursor:pointer;margin-left:12px}
-.motion-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- Efecto al pasar el puntero ---------- */
+.tilt{transition:transform .12s linear,border-color .7s var(--ease),box-shadow .7s var(--ease);will-change:transform}
+.tilt:hover{border-color:rgba(34,211,238,.55);box-shadow:0 16px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(34,211,238,.16)}
+.tilt.leaving{transition:transform .7s var(--ease),border-color .7s var(--ease),box-shadow .7s var(--ease)}
+.btn{overflow:hidden;position:relative}
+.btn .shine{position:absolute;top:-20%;bottom:-20%;left:-45%;width:24%;background:rgba(255,255,255,.28);transform:skewX(-22deg);transition:left .7s var(--ease);pointer-events:none}
+.btn:hover .shine{left:120%}
+.node{transition:border-color .7s var(--ease),transform .7s var(--ease),background .7s var(--ease)}
+.node:hover{border-color:rgba(34,211,238,.5);transform:translateX(3px)}
+.node.ok:hover{border-color:rgba(52,211,153,.6)}
+.agent{transition:box-shadow .7s var(--ease),transform .7s var(--ease)}
+.agent:hover{box-shadow:0 0 0 4px rgba(34,211,238,.1);transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -868,15 +868,9 @@ footer details p{margin:8px 0 0}
         <summary>Privacidad y términos</summary>
         <p>Los datos que enviás por el formulario se usan solo para responder tu consulta. No se comparten con terceros. Las cotizaciones del sitio son informativas y no constituyen oferta vinculante: el alcance y los términos finales se formalizan por acuerdo escrito. Este sitio no usa cookies de rastreo.</p>
       </details>
-      <div style="margin-top:16px">© <span id="year">2026</span> DEV STUDIOS. Todos los derechos reservados. <button type="button" class="motion-btn" id="motionBtn" hidden>Activar animaciones</button></div>    </div>
+      <div style="margin-top:16px">© <span id="year">2026</span> DEV STUDIOS. Todos los derechos reservados.</div>    </div>
   </div>
 </footer>
-
-<div class="motion-hint" id="motionHint" hidden>
-  <span>Tu sistema pide menos movimiento.</span>
-  <button type="button" id="motionEnable">Activar animaciones</button>
-  <button type="button" class="x" id="motionDismiss" aria-label="Cerrar aviso">×</button>
-</div>
 
 <button class="chat-launch" id="chatLaunch" type="button" aria-expanded="false" aria-controls="chatPanel">
   <span class="dot" aria-hidden="true"></span> ¿Hablamos?
@@ -898,30 +892,7 @@ footer details p{margin:8px 0 0}
 <script>
 (function(){
   'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('force-motion');
-
-  var motionBtn = document.getElementById('motionBtn');
-  var reduceSetting = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var forcedMotion = document.documentElement.classList.contains('force-motion');
-  function enableMotion(){
-    try { localStorage.setItem('devstudio.motion', '1'); } catch (e) {}
-    location.reload();
-  }
-  if (motionBtn && reduceSetting && !forcedMotion) {
-    motionBtn.hidden = false;
-    motionBtn.addEventListener('click', enableMotion);
-  }
-  var motionHint = document.getElementById('motionHint');
-  if (motionHint && reduceSetting && !forcedMotion) {
-    var dismissed = false;
-    try { dismissed = sessionStorage.getItem('devstudio.motionDismissed') === '1'; } catch (e) {}
-    if (!dismissed) motionHint.hidden = false;
-    document.getElementById('motionEnable').addEventListener('click', enableMotion);
-    document.getElementById('motionDismiss').addEventListener('click', function(){
-      try { sessionStorage.setItem('devstudio.motionDismissed', '1'); } catch (e) {}
-      motionHint.hidden = true;
-    });
-  }
+  var reduce = false; // animaciones siempre activas en este sitio
 
   document.getElementById('year').textContent = String(new Date().getFullYear());
 
@@ -957,6 +928,30 @@ footer details p{margin:8px 0 0}
       cubeWrap.style.setProperty('--tx', '0deg');
     });
   }
+
+  /* ---------- Efecto al pasar el puntero en tarjetas ---------- */
+  document.querySelectorAll('.card, .sector, .stat, .metric, .mini').forEach(function(el){
+    el.classList.add('tilt');
+    el.addEventListener('mousemove', function(e){
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5;
+      var y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = 'perspective(800px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 5).toFixed(2) + 'deg) translateY(-2px)';
+    });
+    el.addEventListener('mouseleave', function(){
+      el.classList.add('leaving');
+      el.style.transform = '';
+      setTimeout(function(){ el.classList.remove('leaving'); }, 700);
+    });
+  });
+
+  /* ---------- Brillo en botones ---------- */
+  document.querySelectorAll('.btn').forEach(function(b){
+    var s = document.createElement('span');
+    s.className = 'shine';
+    s.setAttribute('aria-hidden', 'true');
+    b.appendChild(s);
+  });
 
   /* ---------- Menú móvil ---------- */
   var btn = document.getElementById('menuBtn');

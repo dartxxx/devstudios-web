@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agente empresarial con RAG en Rust | Caso técnico — DEV STUDIOS</title>
+  <meta name="description" content="Caso técnico de un agente empresarial nativo para Windows: RAG local con SQLite, búsqueda documental, citas por página y control humano.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dartxxx.github.io/devstudios-web/proyectos/agente-rag/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="DEV STUDIOS">
+  <meta property="og:title" content="Agente empresarial con RAG en Rust">
+  <meta property="og:description" content="Arquitectura, decisiones técnicas, pruebas y límites de un agente documental para Windows.">
+  <meta property="og:url" content="https://dartxxx.github.io/devstudios-web/proyectos/agente-rag/">
+  <meta name="theme-color" content="#111827">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DEV STUDIOS — Agente Empresarial",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Windows 11",
+    "description": "Aplicación nativa de escritorio con RAG documental local, citas de fuentes y aprobación humana de borradores.",
+    "inLanguage": "es"
+  }
+  </script>
+  <style>
+    :root{color-scheme:dark;--bg:#101418;--panel:#192128;--line:#2a3944;--text:#edf4f7;--muted:#a7b6c0;--accent:#5eead4;--soft:#b6c5ce}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17333a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--accent)}.wrap{width:min(1060px,calc(100% - 40px));margin:auto}.nav{padding:22px 0;border-bottom:1px solid var(--line)}.nav a{text-decoration:none;font-weight:700;letter-spacing:.04em}
+    header{padding:84px 0 58px}.eyebrow{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}h1{max-width:850px;margin:16px 0;font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.03;letter-spacing:-.045em}header p{max-width:760px;color:var(--soft);font-size:1.2rem}
+    .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}.tags span{border:1px solid var(--line);background:#17232a;border-radius:99px;padding:6px 12px;color:var(--soft);font-size:.86rem}
+    section{padding:38px 0;border-top:1px solid var(--line)}h2{font-size:1.75rem;letter-spacing:-.025em;margin:0 0 18px}h3{margin:0 0 8px;font-size:1.05rem}.lead{max-width:800px;color:var(--soft)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#1b2830,#151d23)}.card p,.card li{color:var(--muted)}ul{padding-left:20px}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:step}.step{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.step b{display:block;color:var(--accent);margin-bottom:8px}
+    .callout{border-left:3px solid var(--accent);padding:14px 18px;background:#142329;color:var(--soft);border-radius:0 10px 10px 0}.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.limits div{padding:14px;border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+    footer{padding:38px 0 60px;color:var(--muted)}.btn{display:inline-block;margin-top:12px;padding:11px 16px;border-radius:8px;background:var(--accent);color:#062522;text-decoration:none;font-weight:800}
+    @media(max-width:700px){header{padding:58px 0 40px}.grid,.flow,.limits{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="wrap"><a href="../../">DEV STUDIOS</a> <span style="color:var(--muted)">/ Caso técnico</span></div></nav>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Caso técnico · Aplicación nativa · Windows 11</div>
+      <h1>Un agente documental que responde con evidencia, no con suposiciones.</h1>
+      <p>Construí una aplicación de escritorio que permite consultar documentación empresarial local, recuperar fragmentos relevantes y responder indicando el archivo, la página y el fragmento que respaldan cada dato.</p>
+      <div class="tags"><span>Rust</span><span>SQLite</span><span>RAG local</span><span>PDF / TXT</span><span>Control humano</span><span>API opcional</span></div>
+    </header>
+
+    <section>
+      <h2>El problema</h2>
+      <p class="lead">En una empresa, la información suele estar repartida entre facturas, órdenes, remitos y documentos internos. Buscar manualmente un dato lleva tiempo; una respuesta generada sin fuente puede introducir errores. El objetivo fue construir un asistente documental que permita rastrear cada respuesta hasta su evidencia.</p>
+    </section>
+
+    <section>
+      <h2>Arquitectura y flujo</h2>
+      <div class="flow">
+        <div class="step"><b>01 · Ingesta</b>PDF con texto y TXT. Los originales se conservan sin modificaciones.</div>
+        <div class="step"><b>02 · Preparación</b>Fragmentación con solapamiento, huella SHA-256 y deduplicación.</div>
+        <div class="step"><b>03 · Recuperación</b>Búsqueda léxica local en SQLite y selección de fragmentos relevantes.</div>
+        <div class="step"><b>04 · Respuesta</b>Contexto recuperado, instrucciones anti-invención y citas [n] con archivo, página y fragmento.</div>
+      </div>
+      <p class="callout" style="margin-top:18px">La búsqueda actual es léxica; no utiliza embeddings ni una base vectorial. La aplicación funciona localmente sin proveedor externo.</p>
+    </section>
+
+    <section>
+      <h2>Decisiones de ingeniería</h2>
+      <div class="grid">
+        <article class="card"><h3>Aplicación nativa</h3><p>Rust para la aplicación de escritorio. No levanta servidor web, no depende de Python, Node, Ollama ni una interfaz HTML.</p></article>
+        <article class="card"><h3>Persistencia local</h3><p>SQLite conserva documentos, fragmentos, consultas, acciones pendientes y actividad.</p></article>
+        <article class="card"><h3>Respuestas trazables</h3><p>Si no encuentra evidencia suficiente, informa que no encontró el dato. No debe completar campos ausentes ni inventar CUIT, fechas o importes.</p></article>
+        <article class="card"><h3>Proveedor opcional</h3><p>Integra un endpoint compatible con chat completions. El adaptador IFM fue probado en vivo; el modo local no necesita clave.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Control humano y acciones</h2>
+      <p class="lead">El agente puede preparar informes extractivos y borradores de órdenes de compra. Las acciones quedan pendientes: una persona debe aprobarlas antes de que se cree el archivo final. El rechazo no genera una salida. La aprobación no dispara pagos, compras ni comunicaciones externas.</p>
+      <div class="grid">
+        <article class="card"><h3>Acciones habilitadas</h3><ul><li>Crear informe Markdown extractivo.</li><li>Crear borrador local de orden de compra.</li><li>Consultar historial, fuentes y actividad saneada.</li></ul></article>
+        <article class="card"><h3>Protecciones</h3><ul><li>Reclamación atómica de acciones pendientes.</li><li>Evita ejecutar dos veces la misma aprobación.</li><li>Sin shell, email, webhook, pago, ERP ni modificación arbitraria.</li></ul></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pruebas y verificación</h2>
+      <div class="grid">
+        <article class="card"><h3>16 pruebas aprobadas</h3><p>La suite automatizada reportó 16 pruebas aprobadas, 0 fallidas y 1 prueba de proveedor externo omitida porque requiere credenciales y autorización.</p></article>
+        <article class="card"><h3>Calidad de código</h3><p>Compilación debug y release, formato Rust y Clippy con advertencias tratadas como errores verificados.</p></article>
+      </div>
+      <p class="callout" style="margin-top:18px">Las verificaciones de interfaz se realizaron manualmente. La suite automatizada no ejecuta por sí sola todas las interacciones gráficas.</p>
+    </section>
+
+    <section>
+      <h2>Límites conocidos</h2>
+      <div class="limits">
+        <div>Sin OCR ni lectura de PDF escaneado sin texto incrustado.</div>
+        <div>Sin extracción garantizada de tablas, imágenes o columnas complejas.</div>
+        <div>Sin embeddings, búsqueda vectorial ni reranking semántico.</div>
+        <div>Sin multiusuario, roles corporativos ni autenticación centralizada.</div>
+        <div>Sin integraciones ERP, correo, banca, pagos o servicios externos.</div>
+        <div>La extracción y las respuestas requieren revisión humana contra las fuentes.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Qué demuestra este proyecto</h2>
+      <p class="lead">Diseño de un flujo RAG completo, persistencia local, recuperación de evidencia, integración opcional con proveedor, manejo seguro de acciones pendientes, pruebas y documentación explícita de límites. El foco no es solo que el modelo responda: es poder revisar de dónde salió cada dato y qué puede hacer realmente el sistema.</p>
+      <a class="btn" href="../../#contacto">Contactar para conversar sobre un proyecto</a>
+    </section>
+  </main>
+  <footer><div class="wrap">DEV STUDIOS · Desarrollo de agentes de IA y automatización · <a href="../../">Volver al portfolio</a></div></footer>
+</body>
+</html>

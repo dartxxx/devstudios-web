@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dartxxx.github.io/devstudios-web/sitemap.xml

@@ -501,16 +501,16 @@ footer details p{margin:8px 0 0}
         </div>
       </div>
       <span class="eyebrow">Automatización con IA · Argentina y LATAM</span>
-      <h1>Automatización con IA para tu operación</h1>
-      <p>Agentes acotados que preparan tareas administrativas y operativas sobre los sistemas que ya usás, con aprobación humana. Para empresas de cualquier sector.</p>
+      <h1>Desarrollo agentes de IA para resolver trabajo real</h1>
+      <p>Diseño y construyo agentes, sistemas RAG y automatizaciones para procesos empresariales. Desde herramientas offline hasta integraciones con APIs, con pruebas, trazabilidad y control humano.</p>
       <div class="actions">
         <a class="btn" href="#contacto">Contanos tu caso</a>
         <a class="btn ghost" href="#optimiza">Ver cómo optimiza</a>
       </div>
       <div class="proof">
-        <span><b>Sobre tu ERP:</b> sin migrar nada</span>
-        <span><b>Humano al mando:</b> tu equipo aprueba</span>
-        <span><b>Medible:</b> línea base y métricas</span>
+        <span><b>RAG:</b> respuestas con fuentes</span>
+        <span><b>Automatización:</b> reglas y herramientas</span>
+        <span><b>Control:</b> acciones sensibles bajo aprobación</span>
       </div>
 
       <div class="flow" aria-hidden="true">
@@ -681,13 +681,13 @@ footer details p{margin:8px 0 0}
         </div>
         <div class="roi-result" aria-live="polite">
           <div>
-            <div class="big" id="roiYear">US$ 0</div>
+            <div class="big" id="roiYear">US$ 11.520</div>
             <div class="lbl">costo estimado del trabajo manual por año</div>
           </div>
           <div class="rows">
-            <div class="row"><span>Horas por mes</span><b id="roiHours">0</b></div>
-            <div class="row"><span>Costo por mes</span><b id="roiMonth">US$ 0</b></div>
-            <div class="row"><span>Ahorro potencial por año (60%)</span><b id="roiSave" style="color:var(--green)">US$ 0</b></div>
+            <div class="row"><span>Horas por mes</span><b id="roiHours">80 h</b></div>
+            <div class="row"><span>Costo por mes</span><b id="roiMonth">US$ 960</b></div>
+            <div class="row"><span>Ahorro potencial por año (60%)</span><b id="roiSave" style="color:var(--green)">US$ 6.912</b></div>
           </div>
         </div>
       </div>
@@ -769,7 +769,7 @@ footer details p{margin:8px 0 0}
         <div class="card reveal"><h3 style="margin-top:0">Permisos mínimos</h3><p>Cada agente opera solo con las credenciales del proceso asignado. Lectura donde alcanza.</p></div>
         <div class="card reveal" data-delay="1"><h3 style="margin-top:0">Bitácora auditable</h3><p>Cada entrada, salida, fecha UTC y aprobador queda registrado y se puede exportar.</p></div>
         <div class="card reveal" data-delay="2"><h3 style="margin-top:0">Datos resguardados</h3><p>La arquitectura de cada proyecto define dónde se procesan y almacenan los datos, los permisos, el cifrado y los respaldos. Estos controles se documentan y validan antes de poner cada solución en producción.</p></div>
-        <div class="card reveal" data-delay="3"><h3 style="margin-top:0">Acceso controlado</h3><p>Roles de operador, aprobador y auditor. Compatible con tu autenticación corporativa y doble factor.</p></div>
+        <div class="card reveal" data-delay="3"><h3 style="margin-top:0">Acceso controlado</h3><p>Los roles, la autenticación corporativa y el doble factor se definen y validan según la infraestructura y los requisitos de cada implementación.</p></div>
       </div>
 
       <div class="sec-head reveal" style="margin-top:40px">
@@ -824,8 +824,8 @@ footer details p{margin:8px 0 0}
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="kicker">Producto propio</span>
-        <h2>Una herramienta que podés probar</h2>
-        <p>Además de diseñar automatizaciones a medida, desarrollamos herramientas concretas para resolver tareas comerciales y administrativas.</p>
+        <h2>Proyectos y productos desarrollados</h2>
+        <p>Soluciones funcionales con alcance, arquitectura, pruebas y limitaciones documentadas. Cada proyecto muestra trabajo concreto, no solo conceptos.</p>
       </div>
       <div class="cards">
         <article class="card reveal">
@@ -841,6 +841,22 @@ footer details p{margin:8px 0 0}
           <p><strong>Pruebas:</strong> 7 casos y 34 aserciones sobre el motor de cálculo.</p>
           <p><a href="cotizador_b2b/index.html" style="color:var(--accent);text-decoration:none;font-weight:700">Abrir demostración del cotizador →</a></p>
           <p><a href="https://github.com/dartxxx/devstudios-web/tree/main/cotizador_b2b" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none">Ver código y documentación en GitHub →</a></p>
+        </article>
+
+        <article class="card reveal" data-delay="1">
+          <div class="ico" aria-hidden="true">⌕</div>
+          <h3 style="margin-top:0">Agente empresarial con RAG</h3>
+          <p>Aplicación nativa para Windows 11 que consulta documentos locales y responde con referencias verificables al archivo, página y fragmento de origen.</p>
+          <ul>
+            <li><strong>Stack:</strong> Rust y SQLite; interfaz de escritorio, sin servidor web.</li>
+            <li><strong>RAG:</strong> fragmentación, búsqueda léxica local, recuperación de contexto y citas.</li>
+            <li><strong>Documentos:</strong> PDF con texto y TXT; deduplicación SHA-256 y reindexado.</li>
+            <li><strong>IA opcional:</strong> API compatible; integración IFM probada en vivo. El envío de fragmentos requiere autorización explícita.</li>
+            <li><strong>Control humano:</strong> informes y borradores de órdenes de compra quedan pendientes hasta aprobación.</li>
+            <li><strong>Calidad:</strong> 16 pruebas automatizadas aprobadas; una prueba de proveedor externo queda condicionada a credenciales.</li>
+          </ul>
+          <p><strong>Límites documentados:</strong> no incluye OCR, embeddings/vector DB, multiusuario ni ejecución de pagos, compras o acciones externas.</p>
+          <p><a href="#contacto" style="color:var(--accent);text-decoration:none;font-weight:700">Solicitar demostración técnica →</a></p>
         </article>
         <article class="card reveal" data-delay="1">
           <div class="ico" aria-hidden="true">⌘</div>

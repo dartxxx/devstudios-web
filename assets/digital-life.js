@@ -7,7 +7,7 @@
   var ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) return;
 
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = false; // Animaciones siempre activas por defecto.
   var PARTICLE_COUNT = 2500;
   var TAU = Math.PI * 2;
   var palette = ['#22D3EE', '#34D399', '#A78BFA', '#F5B93F', '#F4F4F4'];
@@ -15,7 +15,7 @@
   var currentForm = 'attractor';
   var pointer = { x: 0, y: 0 };
   var shock = 0;
-  var paused = reduceMotion;
+  var paused = false;
   var frameRequest = null;
   var lastFrame = null;
   var started = (window.performance && performance.now) ? performance.now() : Date.now();

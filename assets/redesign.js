@@ -7,7 +7,7 @@
     return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = false; // Animaciones siempre activas; el enjambre tiene su propio botón de pausa.
 
   /* Scroll spy: mark the section represented by the current navigation item. */
   var navLinks = $all('.nav-links a[href^="#"]');

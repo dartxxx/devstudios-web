@@ -15,7 +15,7 @@
   var currentForm = 'attractor';
   var pointer = { x: 0, y: 0 };
   var shock = 0;
-  var paused = false;
+  var paused = reduceMotion;
   var frameRequest = null;
   var lastFrame = null;
   var started = (window.performance && performance.now) ? performance.now() : Date.now();
@@ -132,18 +132,20 @@
 
   function update(dt, time){
     var targets = FORMS[currentForm] || FORMS.attractor;
-    var attraction = 5.4;
-    var damping = 4.6;
+    var attraction = 4.2;
+    var damping = 3.4;
     var burst = shock;
     shock *= Math.pow(.88, dt * 60);
 
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
       var target = targets[i % targets.length];
-      var wave = Math.sin(time * .55 + p.seed) * .035 + p.targetOffset;
-      var targetX = target.x + wave + pointer.x * .12 + Math.sin(time * .8 + p.seed) * burst * .18;
-      var targetY = target.y + Math.cos(time * .48 + p.seed) * .035 + pointer.y * .12 + Math.cos(time * .9 + p.seed) * burst * .18;
-      var targetZ = target.z + Math.sin(time * .42 + p.seed * 1.3) * .035 + Math.sin(p.seed + time) * burst * .12;
+      var waveX = Math.sin(time * .85 + p.seed) * .14 + p.targetOffset;
+      var waveY = Math.cos(time * .78 + p.seed) * .12;
+      var waveZ = Math.sin(time * .70 + p.seed * 1.3) * .12;
+      var targetX = target.x + waveX + pointer.x * .30 + Math.sin(time * 1.3 + p.seed) * burst * .35;
+      var targetY = target.y + waveY + pointer.y * .30 + Math.cos(time * 1.25 + p.seed) * burst * .35;
+      var targetZ = target.z + waveZ + Math.sin(p.seed + time * 1.15) * burst * .28;
 
       var accelX = (targetX - p.x) * attraction - p.vx * damping;
       var accelY = (targetY - p.y) * attraction - p.vy * damping;
@@ -176,7 +178,7 @@
     }
 
     var projected = [];
-    var rotation = time * .12;
+    var rotation = time * .22;
     var cosRotation = Math.cos(rotation);
     var sinRotation = Math.sin(rotation);
     var tilt = .38 + pointer.y * .06;
@@ -185,8 +187,8 @@
     var camera = 3.25;
     var halfWidth = width / 2;
     var halfHeight = height / 2;
-    var spreadX = width * .30;
-    var spreadY = height * .30;
+    var spreadX = width * .42;
+    var spreadY = height * .42;
 
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
@@ -196,10 +198,10 @@
       var y2 = y1 * cosTilt - z1 * sinTilt;
       var z2 = y1 * sinTilt + z1 * cosTilt;
       var depth = Math.max(.45, camera + z2);
-      var factor = 1.25 / depth;
-      var screenX = halfWidth + x1 * factor * spreadX + pointer.x * 3;
-      var screenY = halfHeight + y2 * factor * spreadY + pointer.y * 3;
-      var radius = clamp(p.size * factor * 1.45, .45, 2.6);
+      var factor = 1.55 / depth;
+      var screenX = halfWidth + x1 * factor * spreadX + pointer.x * 4;
+      var screenY = halfHeight + y2 * factor * spreadY + pointer.y * 4;
+      var radius = clamp(p.size * factor * 1.9, .5, 3.4);
       var alpha = clamp(1.1 - depth * .12, .24, .9);
       projected.push({ x: screenX, y: screenY, z: z2, radius: radius, alpha: alpha, color: p.color, score: p.score });
     }
@@ -280,15 +282,15 @@
 
   var motionToggle = document.getElementById('motionToggle');
   if (motionToggle) {
-    if (reduceMotion) motionToggle.hidden = true;
+    motionToggle.textContent = paused ? 'Reproducir' : 'Pausar';
     motionToggle.addEventListener('click', function(){
       paused = !paused;
-      motionToggle.textContent = paused ? 'Reanudar' : 'Pausar';
+      motionToggle.textContent = paused ? 'Reproducir' : 'Pausar';
       if (paused) {
         if (frameRequest) cancelAnimationFrame(frameRequest);
         frameRequest = null;
         lastFrame = null;
-      } else if (!reduceMotion && !frameRequest) {
+      } else if (!frameRequest) {
         lastFrame = null;
         frameRequest = requestAnimationFrame(loop);
       }
@@ -300,7 +302,7 @@
   canvas.dataset.particleCount = String(PARTICLE_COUNT);
   resize();
 
-  if (reduceMotion) {
+  if (paused) {
     renderOnce();
   } else {
     frameRequest = requestAnimationFrame(loop);

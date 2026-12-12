@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/modern.css">
+<link rel="stylesheet" href="assets/modern.css?v=20261212">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <script type="application/ld+json">
 {
@@ -91,46 +91,44 @@
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap">
-      <div class="logo3d" aria-hidden="true">
-        <div class="cube">
-          <div class="face f1">&lt;/&gt;</div>
-          <div class="face f2 dim">&lt;/&gt;</div>
-          <div class="face f3">&lt;/&gt;</div>
-          <div class="face f4 dim">&lt;/&gt;</div>
-          <div class="face f5 dim">&lt;/&gt;</div>
-          <div class="face f6">&lt;/&gt;</div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Automatización con IA · Argentina y LATAM</span>
+        <h1>Desarrollo agentes de IA<br>para resolver<br>trabajo real</h1>
+        <p>Diseño y construyo agentes, sistemas RAG y automatizaciones para procesos empresariales. Desde herramientas offline hasta integraciones con APIs, con pruebas, trazabilidad y control humano.</p>
+        <div class="actions">
+          <a class="btn" href="#contacto">Contanos tu caso</a>
+          <a class="btn ghost" href="#optimiza">Ver cómo optimiza</a>
         </div>
-      </div>
-      <span class="eyebrow">Automatización con IA · Argentina y LATAM</span>
-      <h1>Desarrollo agentes de IA<br>para resolver<br>trabajo real</h1>
-      <p>Diseño y construyo agentes, sistemas RAG y automatizaciones para procesos empresariales. Desde herramientas offline hasta integraciones con APIs, con pruebas, trazabilidad y control humano.</p>
-      <div class="actions">
-        <a class="btn" href="#contacto">Contanos tu caso</a>
-        <a class="btn ghost" href="#optimiza">Ver cómo optimiza</a>
-      </div>
-      <div class="proof">
-        <span><b>RAG:</b> respuestas con fuentes</span>
-        <span><b>Automatización:</b> reglas y herramientas</span>
-        <span><b>Control:</b> acciones sensibles bajo aprobación</span>
+        <div class="proof">
+          <span><b>RAG:</b> respuestas con fuentes</span>
+          <span><b>Automatización:</b> reglas y herramientas</span>
+          <span><b>Control:</b> acciones sensibles bajo aprobación</span>
+        </div>
       </div>
 
-      <div class="flow" aria-hidden="true">
-        <div class="flow-col">
-          <div class="node"><span class="ico"><i class="ph ph-file-text"></i></span> Remitos y facturas</div>
-          <div class="node"><span class="ico"><i class="ph ph-envelope"></i></span> Pedidos por correo</div>
-          <div class="node"><span class="ico"><i class="ph ph-currency-dollar"></i></span> Órdenes de compra</div>
+      <div class="hero-visual reveal" data-delay="1" aria-hidden="true">
+        <div class="visual-top">
+          <span>Flujo en vivo</span>
+          <span class="visual-status">Controlado</span>
         </div>
-        <div class="flow-mid">
-          <div class="rail"><i class="dot"></i></div>
-          <div class="agent"><span class="pulse"></span>Agente IA<small>entiende · cruza · prepara</small></div>
-          <div class="rail r2"><i class="dot"></i></div>
-          <div class="human">Aprobación humana</div>
-        </div>
-        <div class="flow-col">
-          <div class="node ok"><span class="ico"><i class="ph ph-check"></i></span> Borrador de OC</div>
-          <div class="node ok"><span class="ico"><i class="ph ph-check"></i></span> POD conciliado</div>
-          <div class="node ok"><span class="ico"><i class="ph ph-check"></i></span> Excepción asignada</div>
+        <div class="flow">
+          <div class="flow-col">
+            <div class="node"><span class="ico"><i class="ph ph-file-text"></i></span> Remitos y facturas</div>
+            <div class="node"><span class="ico"><i class="ph ph-envelope"></i></span> Pedidos por correo</div>
+            <div class="node"><span class="ico"><i class="ph ph-currency-dollar"></i></span> Órdenes de compra</div>
+          </div>
+          <div class="flow-mid">
+            <div class="rail"><i class="dot"></i></div>
+            <div class="agent"><span class="pulse"></span>Agente IA<small>entiende · cruza · prepara</small></div>
+            <div class="rail r2"><i class="dot"></i></div>
+            <div class="human">Aprobación humana</div>
+          </div>
+          <div class="flow-col">
+            <div class="node ok"><span class="ico"><i class="ph ph-check"></i></span> Borrador de OC</div>
+            <div class="node ok"><span class="ico"><i class="ph ph-check"></i></span> POD conciliado</div>
+            <div class="node ok"><span class="ico"><i class="ph ph-check"></i></span> Excepción asignada</div>
+          </div>
         </div>
       </div>
     </div>
@@ -304,7 +302,11 @@
         <h2>Una misma base, adaptada a cada sector</h2>
         <p>La arquitectura es la misma: capturar información, entenderla, cruzarla y preparar la acción. Cambia el proceso, los documentos y el sistema de cada empresa.</p>
       </div>
-      <div class="sectors">
+      <div class="sector-toolbar reveal">
+        <label for="sectorSearch">Filtrar sectores o procesos</label>
+        <input id="sectorSearch" type="search" placeholder="Ej: salud, remitos, conciliación…" autocomplete="off">
+      </div>
+      <div class="sectors" id="sectorGrid">
         <div class="sector reveal"><h3>Logística y transporte</h3><p><span class="ex">Dolor:</span> pedidos dispersos, remitos en papel, conciliación tardía.<br><span class="ex">Agente:</span> POD digital, seguimiento y conciliación con la orden de compra.</p></div>
         <div class="sector reveal" data-delay="1"><h3>Comercio y distribución</h3><p><span class="ex">Dolor:</span> stock sin control, precios desactualizados, cotizaciones a mano.<br><span class="ex">Agente:</span> reposición, listas de precios y cotizador multi ítem.</p></div>
         <div class="sector reveal" data-delay="2"><h3>Industria y energía</h3><p><span class="ex">Dolor:</span> partes diarios, remitos, órdenes de compra y reportes manuales.<br><span class="ex">Agente:</span> captura de campo, compras y reportes operativos.</p></div>
@@ -315,6 +317,7 @@
         <div class="sector reveal" data-delay="1"><h3>Administración y sector público</h3><p><span class="ex">Dolor:</span> expedientes, altas y reportes con doble carga.<br><span class="ex">Agente:</span> clasificación documental, control de datos y tableros.</p></div>
         <div class="sector reveal" data-delay="2"><h3>PyMEs y emprendedores</h3><p><span class="ex">Dolor:</span> todo se calcula a mano en Excel o en el teléfono.<br><span class="ex">Agente:</span> micro apps offline de IVA, sueldos, márgenes e inventario.</p></div>
       </div>
+      <p class="sector-empty" id="sectorEmpty" hidden>No hay una coincidencia. Buscá otro término o contanos tu proceso.</p>
       <div class="card reveal accent-card">
         <h3 class="flush">¿No está tu sector?</h3>
         <p>Es lo esperable: cada empresa es distinta. Si el proceso es repetitivo, involucra documentos o cruza áreas, lo evaluamos. Escribinos y te decimos con franqueza si hay una oportunidad real.</p>
@@ -1090,5 +1093,6 @@
   }
 })();
 </script>
+<script src="assets/redesign.js?v=20261212" defer></script>
 </body>
 </html>

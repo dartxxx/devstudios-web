@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/modern.css?v=20261212">
+<link rel="stylesheet" href="assets/modern.css?v=20261212-digital">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <script type="application/ld+json">
 {
@@ -107,28 +107,16 @@
         </div>
       </div>
 
-      <div class="hero-visual reveal" data-delay="1" aria-hidden="true">
+      <div class="hero-visual reveal" data-delay="1" aria-label="Visualización interactiva con ray tracing, redes neuronales y vida digital">
         <div class="visual-top">
-          <span>Flujo en vivo</span>
-          <span class="visual-status">Controlado</span>
+          <span>Render en vivo</span>
+          <span class="visual-status">Ray tracing</span>
         </div>
-        <div class="flow">
-          <div class="flow-col">
-            <div class="node"><span class="ico"><i class="ph ph-file-text"></i></span> Remitos y facturas</div>
-            <div class="node"><span class="ico"><i class="ph ph-envelope"></i></span> Pedidos por correo</div>
-            <div class="node"><span class="ico"><i class="ph ph-currency-dollar"></i></span> Órdenes de compra</div>
-          </div>
-          <div class="flow-mid">
-            <div class="rail"><i class="dot"></i></div>
-            <div class="agent"><span class="pulse"></span>Agente IA<small>entiende · cruza · prepara</small></div>
-            <div class="rail r2"><i class="dot"></i></div>
-            <div class="human">Aprobación humana</div>
-          </div>
-          <div class="flow-col">
-            <div class="node ok"><span class="ico"><i class="ph ph-check"></i></span> Borrador de OC</div>
-            <div class="node ok"><span class="ico"><i class="ph ph-check"></i></span> POD conciliado</div>
-            <div class="node ok"><span class="ico"><i class="ph ph-check"></i></span> Excepción asignada</div>
-          </div>
+        <canvas class="digital-life" id="digitalLife" aria-hidden="true"></canvas>
+        <div class="visual-modes" role="group" aria-label="Cambiar efecto visual">
+          <button type="button" data-mode="ray" aria-pressed="true">Ray tracing</button>
+          <button type="button" data-mode="neural" aria-pressed="false">Red neural</button>
+          <button type="button" data-mode="life" aria-pressed="false">Vida digital</button>
         </div>
       </div>
     </div>
@@ -1093,6 +1081,7 @@
   }
 })();
 </script>
-<script src="assets/redesign.js?v=20261212" defer></script>
+<script src="assets/redesign.js?v=20261212-digital" defer></script>
+<script src="assets/digital-life.js?v=20261212-digital" defer></script>
 </body>
 </html>

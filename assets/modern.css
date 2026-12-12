@@ -181,7 +181,7 @@ section{padding:64px 0}
 /* ---------- Mandatory tagline reveal ---------- */
 .tagline{padding:96px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
 .tagline p{margin:0;max-width:680px;font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.02em}
-.tagline .w{color:var(--text);opacity:.28;transition:opacity .7s var(--ease)}
+.tagline .w{color:var(--text);opacity:.38;transition:opacity .7s var(--ease)}
 .tagline .w.on{opacity:1}
 
 /* ---------- Cards / bento ---------- */

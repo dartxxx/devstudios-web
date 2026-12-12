@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/modern.css?v=20261212-digital">
+<link rel="stylesheet" href="assets/modern.css?v=20261212-orderswarm">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <script type="application/ld+json">
 {
@@ -107,16 +107,18 @@
         </div>
       </div>
 
-      <div class="hero-visual reveal" data-delay="1" aria-label="Visualización interactiva con ray tracing, redes neuronales y vida digital">
+      <div class="hero-visual reveal" data-delay="1" aria-label="Order Swarm interactivo con partículas y formas animadas">
         <div class="visual-top">
-          <span>Render en vivo</span>
-          <span class="visual-status">Ray tracing</span>
+          <span>Order Swarm</span>
+          <span class="visual-status">FORM · ATTRACTOR</span>
         </div>
         <canvas class="digital-life" id="digitalLife" aria-hidden="true"></canvas>
-        <div class="visual-modes" role="group" aria-label="Cambiar efecto visual">
-          <button type="button" data-mode="ray" aria-pressed="true">Ray tracing</button>
-          <button type="button" data-mode="neural" aria-pressed="false">Red neural</button>
-          <button type="button" data-mode="life" aria-pressed="false">Vida digital</button>
+        <div class="visual-caption"><span>2.500 partículas</span><span>Score ladder</span></div>
+        <div class="visual-modes" role="group" aria-label="Cambiar forma del enjambre">
+          <button type="button" data-mode="attractor" aria-pressed="true">Attractor</button>
+          <button type="button" data-mode="pressure-sphere" aria-pressed="false">Pressure sphere</button>
+          <button type="button" data-mode="vortex-ring" aria-pressed="false">Vortex ring</button>
+          <button type="button" id="motionToggle">Pausar</button>
         </div>
       </div>
     </div>
@@ -1081,7 +1083,7 @@
   }
 })();
 </script>
-<script src="assets/redesign.js?v=20261212-digital" defer></script>
-<script src="assets/digital-life.js?v=20261212-digital" defer></script>
+<script src="assets/redesign.js?v=20261212-orderswarm" defer></script>
+<script src="assets/digital-life.js?v=20261212-orderswarm" defer></script>
 </body>
 </html>

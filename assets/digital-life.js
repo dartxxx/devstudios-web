@@ -4,306 +4,300 @@
   var canvas = document.getElementById('digitalLife');
   if (!canvas) return;
 
+  var ctx = canvas.getContext('2d', { alpha: false });
+  if (!ctx) return;
+
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'low-power' }) ||
-           canvas.getContext('experimental-webgl', { antialias: true, alpha: false });
-
-  if (!gl) {
-    canvas.classList.add('no-webgl');
-    return;
-  }
-
-  var vertexSource = [
-    'attribute vec2 a_position;',
-    'void main(){ gl_Position = vec4(a_position, 0.0, 1.0); }'
-  ].join('\n');
-
-  var fragmentSource = `
-    precision mediump float;
-    uniform vec2 u_resolution;
-    uniform float u_time;
-    uniform vec2 u_pointer;
-    uniform int u_mode;
-
-    float sdSphere(vec3 p, float r){ return length(p) - r; }
-
-    float scene(vec3 p){
-      float t = u_time;
-      vec3 a = vec3(sin(t * .55) * 1.05, .12 + sin(t * .8) * .12, -.1);
-      vec3 b = vec3(cos(t * .4) * 1.25, -.05, .45);
-      vec3 c = vec3(-.7, .45 + .2 * sin(t * .7), -.45);
-      float s1 = sdSphere(p - a, .42);
-      float s2 = sdSphere(p - b, .32);
-      float s3 = sdSphere(p - c, .28);
-      float floorY = p.y + .72;
-      float d = min(min(s1, s2), s3);
-      return min(d, floorY);
-    }
-
-    vec3 normalAt(vec3 p){
-      vec2 e = vec2(.001, 0.0);
-      return normalize(vec3(
-        scene(p + e.xyy) - scene(p - e.xyy),
-        scene(p + e.yxy) - scene(p - e.yxy),
-        scene(p + e.yyx) - scene(p - e.yyx)
-      ));
-    }
-
-    float raymarch(vec3 ro, vec3 rd, float maxDist, out vec3 hitPos, out vec3 hitNormal){
-      float t = 0.0;
-      for (int i = 0; i < 72; i++) {
-        vec3 p = ro + rd * t;
-        float d = scene(p);
-        if (d < .001) {
-          hitPos = p;
-          hitNormal = normalAt(p);
-          return t;
-        }
-        t += d;
-        if (t > maxDist) break;
-      }
-      return -1.0;
-    }
-
-    float shadow(vec3 ro, vec3 rd, float maxDist){
-      float t = .01;
-      for (int i = 0; i < 24; i++) {
-        float d = scene(ro + rd * t);
-        if (d < .001) return .25;
-        t += d;
-        if (t > maxDist) break;
-      }
-      return 1.0;
-    }
-
-    float sdSegment(vec2 p, vec2 a, vec2 b){
-      vec2 pa = p - a;
-      vec2 ba = b - a;
-      float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
-      return length(pa - ba * h);
-    }
-
-    vec3 neuralScene(vec2 p, float t){
-      vec3 col = vec3(.008, .012, .024);
-      p -= u_pointer * .07;
-      for (int i = 0; i < 14; i++) {
-        float fi = float(i);
-        float a = fi * .732 + t * .12;
-        float r = .28 + .14 * sin(fi * 1.3 + t * .35);
-        vec2 n = vec2(cos(a), sin(a)) * r + vec2(sin(t * .4 + fi * .7), cos(t * .33 + fi * .6)) * .05;
-        float pulse = .5 + .5 * sin(t * 2.2 + fi * .9);
-        float d = length(p - n);
-        col += vec3(.12, .78, 1.0) * smoothstep(.028, .008, d) * (.45 + .55 * pulse);
-
-        float a2 = a + .732;
-        float r2 = .28 + .14 * sin((fi + 1.0) * 1.3 + t * .35);
-        vec2 n2 = vec2(cos(a2), sin(a2)) * r2 + vec2(sin(t * .4 + (fi + 1.0) * .7), cos(t * .33 + (fi + 1.0) * .6)) * .05;
-        float conn = 1.0 - smoothstep(.003, .012, sdSegment(p, n, n2));
-        float active = .5 + .5 * sin(t * 1.8 + fi);
-        col += vec3(.35, .4, 1.0) * conn * .18 * active;
-      }
-      col += vec3(.02, .08, .12) * clamp(1.0 - length(p), 0.0, 1.0);
-      return col;
-    }
-
-    vec3 digitalLife(vec2 p, float t){
-      vec3 col = vec3(.006, .012, .018);
-      p -= u_pointer * .05;
-      for (int i = 0; i < 32; i++) {
-        float fi = float(i);
-        float seedA = fract(sin(fi * 12.9898) * 43758.5453);
-        float seedB = fract(sin(fi * 78.233) * 43758.5453);
-        float speed = .04 + .04 * sin(fi * 5.17);
-        vec2 n = vec2(fract(seedA + t * speed), fract(seedB + t * speed * .7)) * 1.8 - .9;
-        float pulse = .5 + .5 * sin(t * 3.0 + fi * .4);
-        float d = length(p - n);
-        float spark = smoothstep(.032, .006, d);
-        vec3 hue = mix(vec3(.18, 1.0, .68), vec3(.12, .72, 1.0), seedA);
-        col += hue * spark * (.35 + .65 * pulse);
-        col += hue * .08 * (1.0 - smoothstep(.003, .018, sdSegment(p, n, n + vec2(.05, .04) * sin(t + fi)))) * pulse;
-      }
-      col += vec3(.01, .04, .05) * clamp(1.0 - length(p), 0.0, 1.0);
-      return col;
-    }
-
-    void main(){
-      vec2 uv = (gl_FragCoord.xy - .5 * u_resolution) / max(min(u_resolution.x, u_resolution.y), 1.0);
-      float t = u_time;
-
-      if (u_mode == 1) {
-        gl_FragColor = vec4(neuralScene(uv * 1.45, t), 1.0);
-        return;
-      }
-      if (u_mode == 2) {
-        gl_FragColor = vec4(digitalLife(uv * 1.45, t), 1.0);
-        return;
-      }
-
-      vec3 ro = vec3(0.0, .35, 3.2);
-      vec3 rd = normalize(vec3(uv + u_pointer * .045 + vec2(0.0, -.03), -1.65));
-      vec3 pos = vec3(0.0);
-      vec3 normal = vec3(0.0);
-      float hit = raymarch(ro, rd, 9.0, pos, normal);
-
-      vec3 col = vec3(.008, .012, .022);
-      float vignette = clamp(1.0 - length(uv) * .42, 0.0, 1.0);
-      col += vec3(.02, .04, .08) * vignette;
-
-      if (hit > 0.0) {
-        vec3 lightPos = vec3(2.0 + sin(t * .4), 3.0, 2.0);
-        vec3 lightDir = normalize(lightPos - pos);
-        float diff = max(dot(normal, lightDir), 0.0);
-        float sh = shadow(pos + normal * .01, lightDir, 5.0);
-        float fresnel = pow(1.0 - max(dot(normal, -rd), 0.0), 3.0);
-        float pulse = .5 + .5 * sin(t * 1.7 + pos.x * 3.0 + pos.y * 2.0);
-
-        bool checkerFloor = abs(pos.y + .72) < .01;
-        vec3 base = vec3(.12, .72, 1.0);
-        if (checkerFloor) {
-          float checker = mod(floor(pos.x) + floor(pos.z), 2.0);
-          base = mix(vec3(.12, .13, .16), vec3(.24, .25, .30), checker);
-        } else {
-          base = mix(vec3(.08, .7, 1.0), vec3(.42, .32, 1.0), pulse * .35 + pos.x * .08);
-        }
-
-        vec3 ambient = base * .16;
-        vec3 direct = base * diff * sh * .82;
-        vec3 rim = vec3(.22, .8, 1.0) * fresnel * .5;
-
-        vec3 reflDir = reflect(rd, normal);
-        vec3 reflPos = vec3(0.0);
-        vec3 reflNormal = vec3(0.0);
-        float reflHit = raymarch(pos + normal * .01, reflDir, 5.0, reflPos, reflNormal);
-        vec3 reflColor = reflHit > 0.0 ? mix(vec3(.12, .2, .3), vec3(.3, .5, .8), .5 + .5 * sin(reflPos.x + t * .3)) : vec3(.04, .07, .12);
-        vec3 reflection = reflColor * (.12 + .38 * fresnel);
-
-        col = ambient + direct + rim + reflection;
-        col += vec3(.08, .55, .8) * .08 * pulse;
-      }
-
-      col = col / (col + vec3(1.0));
-      col = pow(col, vec3(.92));
-      gl_FragColor = vec4(col, 1.0);
-    }
-  `;
-
-  function compile(type, source){
-    var shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      if (window.console && console.warn) console.warn(gl.getShaderInfoLog(shader));
-      gl.deleteShader(shader);
-      return null;
-    }
-    return shader;
-  }
-
-  var vertexShader = compile(gl.VERTEX_SHADER, vertexSource);
-  var fragmentShader = compile(gl.FRAGMENT_SHADER, fragmentSource);
-  if (!vertexShader || !fragmentShader) {
-    canvas.classList.add('no-webgl');
-    return;
-  }
-
-  var program = gl.createProgram();
-  gl.attachShader(program, vertexShader);
-  gl.attachShader(program, fragmentShader);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    if (window.console && console.warn) console.warn(gl.getProgramInfoLog(program));
-    canvas.classList.add('no-webgl');
-    return;
-  }
-
-  gl.useProgram(program);
-
-  var buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-    -1, -1,  1, -1, -1,  1,
-    -1,  1,  1, -1,  1,  1
-  ]), gl.STATIC_DRAW);
-
-  var positionLocation = gl.getAttribLocation(program, 'a_position');
-  gl.enableVertexAttribArray(positionLocation);
-  gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
-
-  var resolutionLocation = gl.getUniformLocation(program, 'u_resolution');
-  var timeLocation = gl.getUniformLocation(program, 'u_time');
-  var pointerLocation = gl.getUniformLocation(program, 'u_pointer');
-  var modeLocation = gl.getUniformLocation(program, 'u_mode');
-
+  var PARTICLE_COUNT = 2500;
+  var TAU = Math.PI * 2;
+  var palette = ['#22D3EE', '#34D399', '#A78BFA', '#F5B93F', '#F4F4F4'];
+  var particles = [];
+  var currentForm = 'attractor';
   var pointer = { x: 0, y: 0 };
-  var currentMode = 0;
-  var started = (window.performance && performance.now) ? performance.now() : Date.now();
+  var shock = 0;
+  var paused = false;
   var frameRequest = null;
+  var lastFrame = null;
+  var started = (window.performance && performance.now) ? performance.now() : Date.now();
+  var dpr = 1;
+  var width = 1;
+  var height = 1;
+
+  function clamp(value, min, max){ return Math.max(min, Math.min(max, value)); }
+  function random(){ return Math.random(); }
+
+  function fibonacciSphere(count, radius){
+    var points = [];
+    var golden = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < count; i++) {
+      var y = 1 - (i / Math.max(count - 1, 1)) * 2;
+      var ring = Math.sqrt(Math.max(0, 1 - y * y));
+      var theta = golden * i;
+      points.push({ x: Math.cos(theta) * ring * radius, y: y * radius, z: Math.sin(theta) * ring * radius });
+    }
+    return points;
+  }
+
+  function lorenzAttractor(count){
+    var points = [];
+    var x = .1, y = 0, z = 0;
+    var dt = .006;
+    var maxIterations = count * 24 + 240;
+    for (var i = 0; i < maxIterations && points.length < count; i++) {
+      var dx = 10 * (y - x);
+      var dy = x * (28 - z) - y;
+      var dz = x * y - (8 / 3) * z;
+      x += dx * dt;
+      y += dy * dt;
+      z += dz * dt;
+      if (i > 120) points.push({ x: x, y: y - 24, z: z - 24 });
+    }
+    while (points.length < count) points.push(points[points.length % Math.max(points.length, 1)] || { x: 0, y: 0, z: 0 });
+
+    var min = { x: Infinity, y: Infinity, z: Infinity };
+    var max = { x: -Infinity, y: -Infinity, z: -Infinity };
+    points.forEach(function(point){
+      min.x = Math.min(min.x, point.x); min.y = Math.min(min.y, point.y); min.z = Math.min(min.z, point.z);
+      max.x = Math.max(max.x, point.x); max.y = Math.max(max.y, point.y); max.z = Math.max(max.z, point.z);
+    });
+    var center = { x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 };
+    var range = Math.max(max.x - min.x, max.y - min.y, max.z - min.z, .001);
+    var scale = 1.75 / range;
+    return points.slice(0, count).map(function(point){
+      return { x: (point.x - center.x) * scale, y: (point.y - center.y) * scale, z: (point.z - center.z) * scale };
+    });
+  }
+
+  function vortexRing(count){
+    var points = [];
+    var major = 1.02;
+    var minor = .32;
+    var p = 3;
+    var q = 5;
+    for (var i = 0; i < count; i++) {
+      var angle = (i / count) * TAU;
+      var qa = q * angle;
+      var pa = p * angle;
+      var ring = major + minor * Math.cos(qa);
+      points.push({
+        x: ring * Math.cos(pa),
+        y: minor * Math.sin(qa),
+        z: ring * Math.sin(pa)
+      });
+    }
+    return points;
+  }
+
+  var FORMS = {
+    attractor: lorenzAttractor(PARTICLE_COUNT),
+    'pressure-sphere': fibonacciSphere(PARTICLE_COUNT, 1.18),
+    'vortex-ring': vortexRing(PARTICLE_COUNT)
+  };
+  var MODE_LABELS = { attractor: 'ATTRACTOR', 'pressure-sphere': 'PRESSURE SPHERE', 'vortex-ring': 'VORTEX RING' };
+
+  for (var i = 0; i < PARTICLE_COUNT; i++) {
+    var score = i / (PARTICLE_COUNT - 1);
+    var initial = FORMS.attractor[i];
+    particles.push({
+      x: (random() - .5) * 3.2,
+      y: (random() - .5) * 3.2,
+      z: (random() - .5) * 3.2,
+      vx: 0,
+      vy: 0,
+      vz: 0,
+      score: score,
+      seed: random() * TAU,
+      size: .75 + random() * 1.25,
+      color: palette[Math.min(palette.length - 1, Math.floor(score * palette.length))],
+      targetOffset: (random() - .5) * .012,
+      initialX: initial.x,
+      initialY: initial.y,
+      initialZ: initial.z
+    });
+  }
 
   function resize(){
     var rect = canvas.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    var width = Math.max(1, Math.round(rect.width * dpr));
-    var height = Math.max(1, Math.round(rect.height * dpr));
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = Math.max(1, rect.width || 1);
+    height = Math.max(1, rect.height || 1);
+    var pixelWidth = Math.max(1, Math.round(width * dpr));
+    var pixelHeight = Math.max(1, Math.round(height * dpr));
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
     }
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function render(time){
+  function update(dt, time){
+    var targets = FORMS[currentForm] || FORMS.attractor;
+    var attraction = 5.4;
+    var damping = 4.6;
+    var burst = shock;
+    shock *= Math.pow(.88, dt * 60);
+
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      var target = targets[i % targets.length];
+      var wave = Math.sin(time * .55 + p.seed) * .035 + p.targetOffset;
+      var targetX = target.x + wave + pointer.x * .12 + Math.sin(time * .8 + p.seed) * burst * .18;
+      var targetY = target.y + Math.cos(time * .48 + p.seed) * .035 + pointer.y * .12 + Math.cos(time * .9 + p.seed) * burst * .18;
+      var targetZ = target.z + Math.sin(time * .42 + p.seed * 1.3) * .035 + Math.sin(p.seed + time) * burst * .12;
+
+      var accelX = (targetX - p.x) * attraction - p.vx * damping;
+      var accelY = (targetY - p.y) * attraction - p.vy * damping;
+      var accelZ = (targetZ - p.z) * attraction - p.vz * damping;
+
+      p.vx += accelX * dt;
+      p.vy += accelY * dt;
+      p.vz += accelZ * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.z += p.vz * dt;
+    }
+  }
+
+  function draw(time){
     resize();
-    var seconds = reduceMotion ? 0 : ((time == null ? started : time) - started) / 1000;
-    gl.uniform1f(timeLocation, seconds);
-    gl.uniform2f(pointerLocation, pointer.x, pointer.y);
-    gl.uniform1i(modeLocation, currentMode);
-    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#181818';
+    ctx.fillRect(0, 0, width, height);
+
+    // Faint instrumentation grid.
+    ctx.strokeStyle = 'rgba(155,155,155,.10)';
+    ctx.lineWidth = 1;
+    for (var gx = 24; gx < width; gx += 32) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, height); ctx.stroke();
+    }
+    for (var gy = 24; gy < height; gy += 32) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(width, gy); ctx.stroke();
+    }
+
+    var projected = [];
+    var rotation = time * .12;
+    var cosRotation = Math.cos(rotation);
+    var sinRotation = Math.sin(rotation);
+    var tilt = .38 + pointer.y * .06;
+    var cosTilt = Math.cos(tilt);
+    var sinTilt = Math.sin(tilt);
+    var camera = 3.25;
+    var halfWidth = width / 2;
+    var halfHeight = height / 2;
+    var spreadX = width * .30;
+    var spreadY = height * .30;
+
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      var x1 = p.x * cosRotation + p.z * sinRotation;
+      var z1 = -p.x * sinRotation + p.z * cosRotation;
+      var y1 = p.y;
+      var y2 = y1 * cosTilt - z1 * sinTilt;
+      var z2 = y1 * sinTilt + z1 * cosTilt;
+      var depth = Math.max(.45, camera + z2);
+      var factor = 1.25 / depth;
+      var screenX = halfWidth + x1 * factor * spreadX + pointer.x * 3;
+      var screenY = halfHeight + y2 * factor * spreadY + pointer.y * 3;
+      var radius = clamp(p.size * factor * 1.45, .45, 2.6);
+      var alpha = clamp(1.1 - depth * .12, .24, .9);
+      projected.push({ x: screenX, y: screenY, z: z2, radius: radius, alpha: alpha, color: p.color, score: p.score });
+    }
+
+    projected.sort(function(a, b){ return a.z - b.z; });
+
+    ctx.globalCompositeOperation = 'lighter';
+    for (var j = 0; j < projected.length; j++) {
+      var item = projected[j];
+      if (item.x < -12 || item.x > width + 12 || item.y < -12 || item.y > height + 12) continue;
+      ctx.fillStyle = item.color;
+      ctx.globalAlpha = item.alpha * .22;
+      ctx.beginPath(); ctx.arc(item.x, item.y, item.radius * 3, 0, TAU); ctx.fill();
+      ctx.globalAlpha = item.alpha;
+      ctx.beginPath(); ctx.arc(item.x, item.y, item.radius, 0, TAU); ctx.fill();
+    }
+
+    // Score ladder: active bands move with the current swarm shape.
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = .85;
+    var ladderX = Math.max(16, width - 22);
+    var ladderTop = 24;
+    var ladderHeight = Math.max(24, height - 48);
+    var bands = 18;
+    var activeBand = Math.floor((.5 + Math.sin(time * .35) * .25 + currentForm.length * .02) * bands) % bands;
+    for (var band = 0; band < bands; band++) {
+      var bandHeight = ladderHeight / bands;
+      ctx.fillStyle = band === activeBand ? '#22D3EE' : (band % 3 === 0 ? '#313131' : '#272727');
+      ctx.fillRect(ladderX, ladderTop + band * bandHeight + 1, 4, Math.max(1, bandHeight - 2));
+    }
+    ctx.globalAlpha = 1;
   }
 
-  function renderOnce(){ render(started); }
+  function renderOnce(){ resize(); draw(0); }
 
   function loop(time){
-    render(time);
+    var dt = lastFrame === null ? .016 : clamp((time - lastFrame) / 1000, 0, .033);
+    lastFrame = time;
+    var elapsed = (time - started) / 1000;
+    update(dt, elapsed);
+    draw(elapsed);
     frameRequest = requestAnimationFrame(loop);
   }
 
   canvas.addEventListener('pointermove', function(event){
     var rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = 1 - ((event.clientY - rect.top) / rect.height) * 2;
-    if (reduceMotion) renderOnce();
+    pointer.x = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+    pointer.y = clamp(1 - ((event.clientY - rect.top) / rect.height) * 2, -1, 1);
+    if (reduceMotion || paused) renderOnce();
   }, { passive: true });
 
   canvas.addEventListener('pointerleave', function(){
-    pointer.x = 0;
-    pointer.y = 0;
-    if (reduceMotion) renderOnce();
+    pointer.x = 0; pointer.y = 0;
+    if (reduceMotion || paused) renderOnce();
+  }, { passive: true });
+
+  canvas.addEventListener('pointerdown', function(){
+    shock = 1;
+    if (reduceMotion || paused) renderOnce();
   }, { passive: true });
 
   window.addEventListener('resize', function(){
-    if (reduceMotion) renderOnce();
+    if (reduceMotion || paused) renderOnce();
   }, { passive: true });
 
   var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.visual-modes button[data-mode]'));
-  var modeNames = { ray: 'Ray tracing', neural: 'Red neural', life: 'Vida digital' };
-  var modeMap = { ray: 0, neural: 1, life: 2 };
   var status = document.querySelector('.hero-visual .visual-status');
-
   modeButtons.forEach(function(button){
     button.addEventListener('click', function(){
-      var mode = button.getAttribute('data-mode') || 'ray';
-      currentMode = modeMap[mode] || 0;
-      modeButtons.forEach(function(other){
-        other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
-      });
-      if (status) status.textContent = modeNames[mode] || 'Ray tracing';
-      if (reduceMotion) renderOnce();
+      currentForm = button.getAttribute('data-mode') || 'attractor';
+      modeButtons.forEach(function(other){ other.setAttribute('aria-pressed', other === button ? 'true' : 'false'); });
+      if (status) status.textContent = 'FORM · ' + (MODE_LABELS[currentForm] || 'ATTRACTOR');
+      shock = .45;
+      if (reduceMotion || paused) renderOnce();
     });
   });
 
-  canvas.dataset.renderer = 'webgl-raytracing-neural-digital-life';
+  var motionToggle = document.getElementById('motionToggle');
+  if (motionToggle) {
+    if (reduceMotion) motionToggle.hidden = true;
+    motionToggle.addEventListener('click', function(){
+      paused = !paused;
+      motionToggle.textContent = paused ? 'Reanudar' : 'Pausar';
+      if (paused) {
+        if (frameRequest) cancelAnimationFrame(frameRequest);
+        frameRequest = null;
+        lastFrame = null;
+      } else if (!reduceMotion && !frameRequest) {
+        lastFrame = null;
+        frameRequest = requestAnimationFrame(loop);
+      }
+    });
+  }
+
+  canvas.dataset.renderer = 'order-swarm-2500-particles';
+  canvas.dataset.forms = Object.keys(FORMS).join(',');
+  canvas.dataset.particleCount = String(PARTICLE_COUNT);
   resize();
 
   if (reduceMotion) {

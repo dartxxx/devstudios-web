@@ -19,7 +19,7 @@
   var frameRequest = null;
   var lastFrame = null;
   var started = (window.performance && performance.now) ? performance.now() : Date.now();
-  var dpr = 1;
+  var render2K = false;
   var width = 1;
   var height = 1;
 
@@ -118,16 +118,32 @@
 
   function resize(){
     var rect = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = Math.max(1, rect.width || 1);
     height = Math.max(1, rect.height || 1);
-    var pixelWidth = Math.max(1, Math.round(width * dpr));
-    var pixelHeight = Math.max(1, Math.round(height * dpr));
+
+    var pixelWidth;
+    var pixelHeight;
+    var scaleX;
+    var scaleY;
+    if (render2K) {
+      pixelWidth = 2560;
+      pixelHeight = 1440;
+      scaleX = pixelWidth / width;
+      scaleY = pixelHeight / height;
+    } else {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      pixelWidth = Math.max(1, Math.round(width * dpr));
+      pixelHeight = Math.max(1, Math.round(height * dpr));
+      scaleX = dpr;
+      scaleY = dpr;
+    }
+
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
       canvas.width = pixelWidth;
       canvas.height = pixelHeight;
     }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+    canvas.dataset.outputResolution = pixelWidth + 'x' + pixelHeight;
   }
 
   function update(dt, time){
@@ -294,6 +310,42 @@
         lastFrame = null;
         frameRequest = requestAnimationFrame(loop);
       }
+    });
+  }
+
+  var heroVisual = document.querySelector('.hero-visual');
+  var fullscreenToggle = document.getElementById('fullscreenToggle');
+  var render2kToggle = document.getElementById('render2kToggle');
+
+  function refreshRendering(){
+    resize();
+    if (paused) renderOnce();
+  }
+
+  if (fullscreenToggle && heroVisual) {
+    fullscreenToggle.addEventListener('click', function(){
+      if (document.fullscreenElement) {
+        if (document.exitFullscreen) document.exitFullscreen().catch(function(){});
+      } else if (heroVisual.requestFullscreen) {
+        heroVisual.requestFullscreen().catch(function(){});
+      }
+    });
+  }
+
+  document.addEventListener('fullscreenchange', function(){
+    var active = document.fullscreenElement === heroVisual || document.fullscreenElement === canvas;
+    if (fullscreenToggle) {
+      fullscreenToggle.textContent = active ? 'Salir de pantalla completa' : 'Pantalla completa';
+      fullscreenToggle.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+    refreshRendering();
+  });
+
+  if (render2kToggle) {
+    render2kToggle.addEventListener('click', function(){
+      render2K = !render2K;
+      render2kToggle.setAttribute('aria-pressed', render2K ? 'true' : 'false');
+      refreshRendering();
     });
   }
 

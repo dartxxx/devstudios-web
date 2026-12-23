@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurar IA · DevStudios</title>
+  <meta name="robots" content="noindex" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center px-4">
+  <div class="w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900/80 p-8 space-y-5 shadow-2xl">
+    <div>
+      <div class="text-xs font-bold uppercase tracking-widest text-indigo-400">DevStudios</div>
+      <h1 class="text-2xl font-black mt-1">Configurar IA del CRM</h1>
+      <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+        Pegá tu API key de IFM una vez. Se guarda <strong>solo en este navegador</strong> (localStorage) y el CRM la usa sin mostrar ningún campo.
+      </p>
+    </div>
+    <div class="space-y-2">
+      <input id="key" type="password" autocomplete="off" placeholder="IFM-v1_..."
+        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono focus:outline-none focus:border-indigo-500" />
+      <div class="flex gap-2">
+        <button id="save" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">Guardar key</button>
+        <button id="erase" type="button" class="px-4 py-2.5 rounded-xl border border-rose-500/30 text-rose-500 text-sm font-bold hover:bg-rose-500/10 transition">Borrar</button>
+      </div>
+      <div id="status" class="text-xs font-mono text-slate-500"></div>
+    </div>
+    <a href="index.html" class="block text-center text-sm font-semibold text-indigo-400 hover:underline">← Volver al sitio</a>
+    <p class="text-[11px] text-slate-500 leading-relaxed">
+      Esta página no contiene secretos: la key no se sube al repo, queda en tu navegador.
+      Para que la IA funcione para todos los visitantes, usá el proxy server-side (<code class="font-mono">ai-proxy/</code> del repo privado).
+    </p>
+  </div>
+  <script>
+    const KEY = 'ds_ifm_key';
+    const input = document.getElementById('key');
+    const status = document.getElementById('status');
+    const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+    const show = () => {
+      const v = read();
+      input.value = v ? JSON.parse(v) : '';
+      status.textContent = v ? 'IA configurada en este navegador ✓' : 'Sin key guardada.';
+      status.className = 'text-xs font-mono ' + (v ? 'text-emerald-500' : 'text-slate-500');
+    };
+    document.getElementById('save').addEventListener('click', () => {
+      const v = input.value.trim();
+      if (!v) { status.textContent = 'Pegá una key primero.'; status.className = 'text-xs font-mono text-rose-500'; return; }
+      try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { status.textContent = 'No se pudo guardar: ' + e.message; return; }
+      show();
+    });
+    document.getElementById('erase').addEventListener('click', () => {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      input.value = '';
+      show();
+    });
+    show();
+  </script>
+</body>
+</html>

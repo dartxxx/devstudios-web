@@ -182,17 +182,17 @@
 
         <!-- Visual Triptych Showcase Cards -->
         <div class="mt-16 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 max-w-6xl mx-auto text-left">
-          <button type="button" data-quick="pomodoro" class="quick-launch spotlight-card group p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800/90 bg-white/80 dark:bg-slate-900/65 glass shadow-xl shadow-slate-900/5 dark:shadow-black/40 hover:-translate-y-1.5 hover:border-indigo-400/70 transition duration-300">
+          <button type="button" data-quick="cotizador" class="quick-launch spotlight-card group p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800/90 bg-white/80 dark:bg-slate-900/65 glass shadow-xl shadow-slate-900/5 dark:shadow-black/40 hover:-translate-y-1.5 hover:border-indigo-400/70 transition duration-300">
             <div class="flex items-center justify-between mb-5">
               <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-400 text-white flex items-center justify-center shadow-lg shadow-rose-500/25">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-              <span class="text-xs font-mono font-bold text-rose-500 bg-rose-500/10 px-2.5 py-1 rounded-full">25:00</span>
+              <span class="text-xs font-mono font-bold text-rose-500 bg-rose-500/10 px-2.5 py-1 rounded-full">PDF</span>
             </div>
-            <h3 class="font-bold text-lg group-hover:text-indigo-400 transition">Pomodoro Pro</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Enfoque profundo con audio ambiental de lluvia y metas diarias.</p>
+            <h3 class="font-bold text-lg group-hover:text-indigo-400 transition">Cotizador Pro</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Presupuestos con IVA, descuento, vista previa y PDF listo para enviar.</p>
             <div class="mt-5 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
               <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-rose-500 to-orange-400"></div>
             </div>
@@ -269,8 +269,8 @@
 
         <!-- Tabs -->
         <div class="inline-flex p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 shadow-sm overflow-x-auto gap-1">
-          <button type="button" data-tab="pomodoro" class="app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-indigo-600 text-white shadow-md shadow-indigo-500/25">
-            1. Pomodoro Pro
+          <button type="button" data-tab="cotizador" class="app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-indigo-600 text-white shadow-md shadow-indigo-500/25">
+            1. Cotizador Pro
           </button>
           <button type="button" data-tab="password" class="app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-500">
             2. Password Vault
@@ -287,109 +287,88 @@
       <!-- Main Panel -->
       <div class="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#0b1020]/90 glass shadow-2xl shadow-slate-900/5 dark:shadow-black/50 p-5 sm:p-8 lg:p-10">
 
-        <!-- ====================== APP 1: POMODORO PRO ====================== -->
-        <div id="panel-pomodoro" class="app-panel">
+        <!-- ====================== APP 1: COTIZADOR PRO ====================== -->
+        <div id="panel-cotizador" class="app-panel">
           <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-            <!-- Left: Clock -->
-            <div class="xl:col-span-5 flex flex-col items-center p-6 rounded-2xl bg-slate-100/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
-              <div class="inline-flex p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mb-6 gap-1">
-                <button type="button" data-mode="focus" class="pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Enfoque</button>
-                <button type="button" data-mode="short" class="pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition">Corto</button>
-                <button type="button" data-mode="long" class="pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition">Largo</button>
+            <!-- Left: datos + items -->
+            <div class="xl:col-span-7 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="cotClient" placeholder="Cliente *" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+                <input id="cotCompany" placeholder="Empresa" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+                <input id="cotEmail" type="email" placeholder="Email" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+                <input id="cotPhone" placeholder="Teléfono" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
               </div>
 
-              <div class="relative w-64 h-64 flex items-center justify-center">
-                <svg class="w-full h-full -rotate-90" viewBox="0 0 240 240">
-                  <circle cx="120" cy="120" r="106" stroke="currentColor" stroke-width="11" fill="none" class="text-slate-200 dark:text-slate-800" />
-                  <circle id="pomoRing" cx="120" cy="120" r="106" stroke="#6366f1" stroke-width="11" stroke-linecap="round" fill="none" class="ring-progress" stroke-dasharray="666.02" stroke-dashoffset="0" />
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center">
-                  <span id="pomoTime" class="text-5xl font-black font-mono tabular-nums tracking-tight">25:00</span>
-                  <span id="pomoLabel" class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mt-1.5">Listo para enfocarte</span>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <div class="grid grid-cols-12 gap-2 px-4 py-2.5 bg-slate-100 dark:bg-slate-950/70 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <span class="col-span-5">Servicio / ítem</span>
+                  <span class="col-span-2 text-center">Cant.</span>
+                  <span class="col-span-2 text-right">Precio</span>
+                  <span class="col-span-2 text-right">Subtotal</span>
+                  <span class="col-span-1"></span>
                 </div>
+                <div id="cotItems" class="divide-y divide-slate-200 dark:divide-slate-800"></div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="cotAddItem" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">+ Ítem</button>
+                <button id="cotLoadSample" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">Cargar ejemplo</button>
               </div>
 
-              <div class="mt-6 flex items-center gap-2.5 w-full max-w-xs">
-                <button id="pomoToggle" type="button" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-lg shadow-indigo-500/25 transition">
-                  Iniciar
-                </button>
-                <button id="pomoReset" type="button" class="px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-indigo-400 font-semibold transition text-sm">
-                  Reset
-                </button>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <label class="text-xs font-semibold text-slate-500">Moneda
+                  <select id="cotCurrency" class="mt-1 w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium">
+                    <option value="ARS">ARS $</option>
+                    <option value="USD">USD $</option>
+                  </select>
+                </label>
+                <label class="text-xs font-semibold text-slate-500">IVA %
+                  <select id="cotIva" class="mt-1 w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium">
+                    <option value="0">0%</option>
+                    <option value="10.5">10,5%</option>
+                    <option value="21" selected>21%</option>
+                    <option value="27">27%</option>
+                  </select>
+                </label>
+                <label class="text-xs font-semibold text-slate-500">Descuento %
+                  <input id="cotDiscount" type="number" min="0" max="100" value="0" class="mt-1 w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold" />
+                </label>
+                <label class="text-xs font-semibold text-slate-500">Validez (días)
+                  <input id="cotValidity" type="number" min="1" value="15" class="mt-1 w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold" />
+                </label>
               </div>
-              <p class="text-[11px] text-slate-400 mt-3">Tip: pulsá <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">Espacio</kbd> para iniciar/pausar</p>
+              <textarea id="cotNotes" rows="2" placeholder="Notas / condiciones (ej: 50% anticipo, resto contra entrega)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm resize-none focus:outline-none focus:border-indigo-500"></textarea>
             </div>
 
-            <!-- Right: Focus Controls, Ambient Sound & History -->
-            <div class="xl:col-span-7 space-y-6">
-              <!-- Active Task Tag -->
-              <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40">
-                <label for="pomoTaskInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">¿En qué estás trabajando ahora?</label>
-                <input id="pomoTaskInput" type="text" placeholder="Ej: Rediseñar landing page de DevStudios..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+            <!-- Right: preview -->
+            <div class="xl:col-span-5 space-y-4">
+              <div id="cotPreview" class="p-6 rounded-2xl bg-white text-slate-900 border border-slate-200 shadow-xl space-y-4">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-widest text-indigo-600">DevStudios</div>
+                    <div class="text-2xl font-black leading-tight">Cotización</div>
+                    <div id="cotNumber" class="text-xs font-mono text-slate-500"></div>
+                  </div>
+                  <div class="text-right text-[11px] text-slate-500 leading-relaxed">
+                    <div id="cotDate"></div>
+                    <div id="cotValidUntil"></div>
+                  </div>
+                </div>
+                <div class="text-xs">
+                  <div class="font-bold text-slate-800" id="cotPvClient">Cliente</div>
+                  <div class="text-slate-500" id="cotPvMeta"></div>
+                </div>
+                <div id="cotPvItems" class="text-xs space-y-1.5 border-t border-slate-200 pt-3"></div>
+                <div class="border-t border-slate-200 pt-3 space-y-1 text-xs">
+                  <div class="flex justify-between text-slate-500"><span>Subtotal</span><span id="cotPvSub">$0</span></div>
+                  <div class="flex justify-between text-slate-500"><span id="cotPvDiscLabel">Descuento</span><span id="cotPvDisc">-$0</span></div>
+                  <div class="flex justify-between text-slate-500"><span id="cotPvIvaLabel">IVA 21%</span><span id="cotPvIva">$0</span></div>
+                  <div class="flex justify-between text-base font-black text-slate-900 pt-1 border-t border-slate-200"><span>Total</span><span id="cotPvTotal">$0</span></div>
+                </div>
+                <div id="cotPvNotes" class="hidden text-[11px] text-slate-500 border-t border-slate-200 pt-3"></div>
               </div>
-
-              <!-- Daily Goal & Stats -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
-                  <div class="text-xs font-semibold text-indigo-500">Sesiones</div>
-                  <div id="pomoSessions" class="text-3xl font-black mt-1">0</div>
-                </div>
-                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
-                  <div class="text-xs font-semibold text-emerald-500">Minutos hoy</div>
-                  <div id="pomoMinutes" class="text-3xl font-black mt-1">0m</div>
-                </div>
-                <div class="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/20">
-                  <div class="flex items-center justify-between text-xs font-semibold text-cyan-500">
-                    <span>Meta diaria</span>
-                    <span id="pomoGoalText">0/6</span>
-                  </div>
-                  <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 mt-3 overflow-hidden">
-                    <div id="pomoGoalBar" class="h-full bg-cyan-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Ambient Sound Generator (Web Audio API) -->
-              <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sonido ambiental de concentración</span>
-                  <span id="ambientStatus" class="text-xs font-mono text-slate-400">Apagado</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                  <button type="button" data-sound="off" class="ambient-btn py-2 px-3 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">Silencio</button>
-                  <button type="button" data-sound="rain" class="ambient-btn py-2 px-3 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">🌧 Lluvia suave</button>
-                  <button type="button" data-sound="white" class="ambient-btn py-2 px-3 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">🌊 Ruido foco</button>
-                </div>
-                <div class="flex items-center gap-3">
-                  <span class="text-xs text-slate-500">Volumen</span>
-                  <input id="ambientVol" type="range" min="0" max="100" value="35" class="flex-1" />
-                </div>
-              </div>
-
-              <!-- Durations + Log -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
-                  <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Duración (minutos)</div>
-                  <div class="grid grid-cols-3 gap-2">
-                    <label class="text-[11px] font-medium text-slate-500">Enfoque
-                      <input id="durFocus" type="number" min="1" max="90" value="25" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold" />
-                    </label>
-                    <label class="text-[11px] font-medium text-slate-500">Corto
-                      <input id="durShort" type="number" min="1" max="30" value="5" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold" />
-                    </label>
-                    <label class="text-[11px] font-medium text-slate-500">Largo
-                      <input id="durLong" type="number" min="1" max="60" value="15" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold" />
-                    </label>
-                  </div>
-                </div>
-
-                <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Registro reciente</span>
-                    <button id="pomoClearLog" type="button" class="text-[11px] text-rose-500 hover:underline font-semibold">Limpiar</button>
-                  </div>
-                  <ul id="pomoLogList" class="space-y-1.5 max-h-24 overflow-y-auto text-xs"></ul>
-                </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="cotPrint" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">Imprimir / PDF</button>
+                <button id="cotCopy" type="button" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold hover:border-indigo-400 transition">Copiar resumen</button>
               </div>
             </div>
           </div>
@@ -545,7 +524,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div class="flex flex-col">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Entrada</span>
-                <textarea id="jsonInput" spellcheck="false" placeholder='{"nombre": "DevStudios", "apps": ["pomodoro", "password", "toolbox"]}' class="min-h-[280px] w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-xs leading-relaxed focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+                <textarea id="jsonInput" spellcheck="false" placeholder='{"nombre": "DevStudios", "apps": ["cotizador", "password", "toolbox", "crm"]}' class="min-h-[280px] w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-xs leading-relaxed focus:outline-none focus:border-indigo-500 resize-none"></textarea>
               </div>
               <div class="flex flex-col">
                 <div class="flex items-center justify-between mb-2">
@@ -623,6 +602,7 @@
             </div>
             <div class="flex gap-2">
               <button id="crmExport" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">Exportar CSV</button>
+              <button id="crmExportJson" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">Exportar JSON</button>
               <button id="crmClear" type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-rose-500 border border-rose-500/30 hover:bg-rose-500/10 transition">Limpiar todo</button>
             </div>
           </div>
@@ -917,7 +897,7 @@
     const cmdSearch = document.getElementById('cmdSearch');
     const cmdList = document.getElementById('cmdList');
     const commands = [
-      { label: 'Abrir Pomodoro Pro', hint: 'Enfoque + audio', run: () => switchAppTab('pomodoro', true) },
+      { label: 'Abrir Cotizador Pro', hint: 'Presupuestos + PDF', run: () => switchAppTab('cotizador', true) },
       { label: 'Abrir Password Vault', hint: 'Generador + analizador', run: () => switchAppTab('password', true) },
       { label: 'Abrir Dev Toolbox', hint: 'JSON + texto + unidades', run: () => switchAppTab('toolbox', true) },
       { label: 'Abrir CRM Pro', hint: 'Contactos + IA', run: () => switchAppTab('crm', true) },
@@ -953,213 +933,117 @@
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
       if (e.key === 'Escape') { cmdModal.classList.add('hidden'); projModal.classList.add('hidden'); }
-      if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-        if (!document.getElementById('panel-pomodoro').classList.contains('hidden')) {
-          e.preventDefault();
-          document.getElementById('pomoToggle').click();
-        }
-      }
     });
 
     // ==========================
-    // APP 1: POMODORO PRO
+    // APP 1: COTIZADOR PRO
     // ==========================
-    const CIRC = 2 * Math.PI * 106;
-    const pomoRing = document.getElementById('pomoRing');
-    const pomoTime = document.getElementById('pomoTime');
-    const pomoLabel = document.getElementById('pomoLabel');
-    const pomoToggle = document.getElementById('pomoToggle');
-    const durFocus = document.getElementById('durFocus');
-    const durShort = document.getElementById('durShort');
-    const durLong = document.getElementById('durLong');
-    const pomoTaskInput = document.getElementById('pomoTaskInput');
-    const pomoLogList = document.getElementById('pomoLogList');
-
-    let pomoMode = 'focus', pomoInterval = null, pomoEndAt = 0;
-    let pomoData = loadLocal('ds_pomo_pro', { day: '', sessions: 0, minutes: 0, log: [] });
-    let pomoTotal = 25 * 60, pomoLeft = pomoTotal;
-    const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-    function ensurePomoDay() {
-      if (pomoData.day !== todayKey()) {
-        pomoData = { day: todayKey(), sessions: 0, minutes: 0, log: [] };
-        saveLocal('ds_pomo_pro', pomoData);
-      }
-    }
-    ensurePomoDay();
-    function pomoSaveState() {
-      saveLocal('ds_pomo_state', { mode: pomoMode, left: pomoLeft, endAt: pomoEndAt, running: !!pomoInterval });
-    }
-    window.addEventListener('beforeunload', pomoSaveState);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) pomoSaveState(); });
-
-    function getDur(m) {
-      return (m === 'focus' ? Math.max(1, +durFocus.value || 25) : m === 'short' ? Math.max(1, +durShort.value || 5) : Math.max(1, +durLong.value || 15)) * 60;
-    }
-
-    function playChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = ctx.currentTime;
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.frequency.value = f; o.type = 'sine';
-          g.gain.setValueAtTime(0.06, now + i * 0.12);
-          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.4);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(now + i * 0.12); o.stop(now + i * 0.12 + 0.4);
-        });
-      } catch (e) {}
-    }
-
-    function renderPomo() {
-      ensurePomoDay();
-      const m = String(Math.floor(pomoLeft / 60)).padStart(2, '0');
-      const s = String(pomoLeft % 60).padStart(2, '0');
-      pomoTime.textContent = `${m}:${s}`;
-      const prog = pomoTotal ? (pomoTotal - pomoLeft) / pomoTotal : 0;
-      pomoRing.style.strokeDashoffset = (CIRC * (1 - prog)).toFixed(2);
-      pomoRing.style.stroke = pomoMode === 'focus' ? '#6366f1' : pomoMode === 'short' ? '#10b981' : '#06b6d4';
-      document.getElementById('pomoSessions').textContent = pomoData.sessions;
-      document.getElementById('pomoMinutes').textContent = `${pomoData.minutes}m`;
-      document.getElementById('pomoGoalText').textContent = `${Math.min(pomoData.sessions, 6)}/6`;
-      document.getElementById('pomoGoalBar').style.width = `${Math.min(100, (pomoData.sessions / 6) * 100)}%`;
-
-      pomoLogList.innerHTML = '';
-      if (!pomoData.log.length) {
-        pomoLogList.innerHTML = '<li class="text-slate-400">Sin sesiones todavía.</li>';
-      } else {
-        pomoData.log.slice(0, 6).forEach(entry => {
-          const li = document.createElement('li');
-          li.className = 'flex justify-between gap-2 text-slate-600 dark:text-slate-300';
-          li.innerHTML = `<span class="truncate">✓ ${esc(entry.task)}</span><span class="font-mono text-slate-400 shrink-0">${esc(entry.time)}</span>`;
-          pomoLogList.appendChild(li);
-        });
-      }
-    }
-
-    function setPomoMode(mode) {
-      clearInterval(pomoInterval); pomoInterval = null;
-      pomoToggle.textContent = 'Iniciar';
-      pomoMode = mode; pomoTotal = getDur(mode); pomoLeft = pomoTotal;
-      pomoLabel.textContent = mode === 'focus' ? 'Listo para enfocarte' : 'Listo para descansar';
-      document.querySelectorAll('.pomo-mode').forEach(b => {
-        b.className = b.dataset.mode === mode
-          ? 'pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
-          : 'pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition';
+    let cotItemsData = loadLocal('ds_cot_items', [{ desc: 'Diseño web landing page', qty: 1, price: 350000 }]);
+    const cotEl = id => document.getElementById(id);
+    const cotNumFmt = (n, cur) => (cur === 'USD' ? 'US$ ' : '$ ') + (Math.round(n * 100) / 100).toLocaleString('es-AR');
+    let cotNumber = loadLocal('ds_cot_number', 'COT-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 900) + 100));
+    saveLocal('ds_cot_number', cotNumber);
+    function renderCotItems() {
+      const wrap = cotEl('cotItems');
+      wrap.innerHTML = '';
+      cotItemsData.forEach((it, i) => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-12 gap-2 px-4 py-2 items-center bg-white dark:bg-slate-900';
+        row.innerHTML =
+          '<input data-i="' + i + '" data-f="desc" value="' + esc(it.desc) + '" placeholder="Descripción del servicio" class="col-span-5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs" />' +
+          '<input data-i="' + i + '" data-f="qty" type="number" min="1" value="' + it.qty + '" class="col-span-2 px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-center" />' +
+          '<input data-i="' + i + '" data-f="price" type="number" min="0" step="any" value="' + it.price + '" class="col-span-2 px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-right" />' +
+          '<span class="col-span-2 text-right text-xs font-bold font-mono">' + cotNumFmt(it.qty * it.price, cotEl('cotCurrency').value) + '</span>' +
+          '<button data-del="' + i + '" type="button" class="col-span-1 text-slate-400 hover:text-rose-500 text-xs">✕</button>';
+        wrap.appendChild(row);
       });
-      renderPomo();
+      saveLocal('ds_cot_items', cotItemsData);
     }
-    document.querySelectorAll('.pomo-mode').forEach(b => b.addEventListener('click', () => setPomoMode(b.dataset.mode)));
-    [durFocus, durShort, durLong].forEach(i => i.addEventListener('change', () => { if (!pomoInterval) { pomoTotal = getDur(pomoMode); pomoLeft = pomoTotal; renderPomo(); } }));
-
-    function pomoStart() {
-      pomoEndAt = Date.now() + pomoLeft * 1000;
-      pomoToggle.textContent = 'Pausar';
-      pomoLabel.textContent = pomoMode === 'focus' ? 'Enfoque activo' : 'Descansando';
-      clearInterval(pomoInterval);
-      pomoInterval = setInterval(pomoTick, 250);
-      pomoSaveState();
+    function cotTotals() {
+      const sub = cotItemsData.reduce((a, it) => a + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
+      const discPct = Math.min(100, Math.max(0, parseFloat(cotEl('cotDiscount').value) || 0));
+      const ivaPct = parseFloat(cotEl('cotIva').value) || 0;
+      const disc = sub * discPct / 100;
+      const iva = (sub - disc) * ivaPct / 100;
+      return { sub, discPct, ivaPct, disc, iva, total: sub - disc + iva };
     }
-    function pomoPause() {
-      clearInterval(pomoInterval); pomoInterval = null;
-      pomoLeft = Math.max(0, Math.round((pomoEndAt - Date.now()) / 1000));
-      pomoToggle.textContent = 'Continuar'; pomoLabel.textContent = 'En pausa';
-      renderPomo(); pomoSaveState();
+    function renderCotPreview() {
+      const cur = cotEl('cotCurrency').value;
+      const t = cotTotals();
+      cotEl('cotNumber').textContent = cotNumber;
+      const d = new Date();
+      const fmtD = x => x.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      cotEl('cotDate').textContent = 'Fecha: ' + fmtD(d);
+      cotEl('cotValidUntil').textContent = 'Válida hasta: ' + fmtD(new Date(Date.now() + (parseInt(cotEl('cotValidity').value) || 15) * 86400000));
+      cotEl('cotPvClient').textContent = cotEl('cotClient').value.trim() || 'Cliente';
+      cotEl('cotPvMeta').textContent = [cotEl('cotCompany').value.trim(), cotEl('cotEmail').value.trim(), cotEl('cotPhone').value.trim()].filter(Boolean).join(' · ') || 'Sin datos de contacto';
+      cotEl('cotPvItems').innerHTML = cotItemsData.length
+        ? cotItemsData.map(it => '<div class="flex justify-between gap-2"><span class="truncate">' + esc(it.desc || 'Ítem') + ' × ' + (Number(it.qty) || 0) + '</span><span class="font-mono font-semibold shrink-0">' + cotNumFmt((Number(it.qty) || 0) * (Number(it.price) || 0), cur) + '</span></div>').join('')
+        : '<div class="text-slate-400">Sin ítems cargados.</div>';
+      cotEl('cotPvSub').textContent = cotNumFmt(t.sub, cur);
+      cotEl('cotPvDiscLabel').textContent = 'Descuento (' + t.discPct + '%)';
+      cotEl('cotPvDisc').textContent = '-' + cotNumFmt(t.disc, cur);
+      cotEl('cotPvIvaLabel').textContent = 'IVA ' + t.ivaPct + '%';
+      cotEl('cotPvIva').textContent = cotNumFmt(t.iva, cur);
+      cotEl('cotPvTotal').textContent = cotNumFmt(t.total, cur);
+      const notes = cotEl('cotNotes').value.trim();
+      cotEl('cotPvNotes').classList.toggle('hidden', !notes);
+      cotEl('cotPvNotes').textContent = notes;
     }
-    function pomoTick() {
-      pomoLeft = Math.max(0, Math.round((pomoEndAt - Date.now()) / 1000));
-      if (pomoLeft <= 0) { pomoFinish(); return; }
-      renderPomo();
-    }
-    function pomoFinish() {
-      clearInterval(pomoInterval); pomoInterval = null; playChime();
-      ensurePomoDay();
-      if (pomoMode === 'focus') {
-        pomoData.sessions += 1;
-        pomoData.minutes += Math.round(pomoTotal / 60);
-        const t = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
-        pomoData.log.unshift({ task: pomoTaskInput.value.trim() || 'Bloque de enfoque', time: t });
-        pomoData.log = pomoData.log.slice(0, 20);
-        saveLocal('ds_pomo_pro', pomoData);
-        showToast('¡Sesión completada y registrada!');
-        setPomoMode('short');
-      } else {
-        showToast('¡Descanso terminado!');
-        setPomoMode('focus');
-      }
-    }
-    pomoToggle.addEventListener('click', () => { if (pomoInterval) pomoPause(); else pomoStart(); });
-    document.getElementById('pomoReset').addEventListener('click', () => setPomoMode(pomoMode));
-    document.getElementById('pomoClearLog').addEventListener('click', () => {
-      pomoData = { day: todayKey(), sessions: 0, minutes: 0, log: [] };
-      saveLocal('ds_pomo_pro', pomoData); renderPomo(); showToast('Registro limpiado');
+    function renderCot() { renderCotItems(); renderCotPreview(); }
+    cotEl('cotAddItem').addEventListener('click', () => { cotItemsData.push({ desc: '', qty: 1, price: 0 }); renderCot(); });
+    cotEl('cotLoadSample').addEventListener('click', () => {
+      cotItemsData = [
+        { desc: 'Diseño web landing page', qty: 1, price: 350000 },
+        { desc: 'Desarrollo backend + API', qty: 1, price: 480000 },
+        { desc: 'Horas de soporte', qty: 10, price: 12000 }
+      ];
+      cotEl('cotClient').value = 'Lucía Fernández';
+      cotEl('cotCompany').value = 'Estudio Norte';
+      cotEl('cotEmail').value = 'lucia@estudionorte.com';
+      cotEl('cotNotes').value = '50% anticipo, resto contra entrega.';
+      renderCot();
     });
-
-    // Ambient noise (Web Audio API)
-    let ambCtx = null, ambGain = null, ambSource = null;
-    function stopAmbient() {
-      if (ambSource) { try { ambSource.stop(); } catch (e) {} ambSource = null; }
-      document.getElementById('ambientStatus').textContent = 'Apagado';
-    }
-    function startAmbient(type) {
-      stopAmbient();
-      if (type === 'off') return;
-      try {
-        ambCtx = ambCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const len = ambCtx.sampleRate * 2;
-        const buf = ambCtx.createBuffer(1, len, ambCtx.sampleRate);
-        const data = buf.getChannelData(0);
-        let last = 0;
-        for (let i = 0; i < len; i++) {
-          const white = Math.random() * 2 - 1;
-          if (type === 'rain') { data[i] = (last + 0.04 * white) / 1.04; last = data[i]; data[i] *= 3; }
-          else data[i] = white * 0.4;
-        }
-        const src = ambCtx.createBufferSource();
-        src.buffer = buf; src.loop = true;
-        const filter = ambCtx.createBiquadFilter();
-        filter.type = 'lowpass'; filter.frequency.value = type === 'rain' ? 900 : 1800;
-        ambGain = ambCtx.createGain();
-        ambGain.gain.value = (document.getElementById('ambientVol').value / 100) * 0.25;
-        src.connect(filter); filter.connect(ambGain); ambGain.connect(ambCtx.destination);
-        src.start(); ambSource = src;
-        document.getElementById('ambientStatus').textContent = type === 'rain' ? 'Lluvia activa' : 'Ruido activo';
-      } catch (e) { showToast('Audio no disponible en este navegador'); }
-    }
-    document.querySelectorAll('.ambient-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('.ambient-btn').forEach(x => {
-          x.className = x === b
-            ? 'ambient-btn py-2 px-3 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
-            : 'ambient-btn py-2 px-3 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition';
-        });
-        startAmbient(b.dataset.sound);
-      });
+    cotEl('cotItems').addEventListener('input', e => {
+      const i = e.target.dataset.i, f = e.target.dataset.f;
+      if (i === undefined || !f) return;
+      cotItemsData[+i][f] = f === 'desc' ? e.target.value : (parseFloat(e.target.value) || 0);
+      if (f === 'desc') saveLocal('ds_cot_items', cotItemsData);
+      renderCotPreview();
     });
-    document.getElementById('ambientVol').addEventListener('input', e => {
-      if (ambGain) ambGain.gain.value = (e.target.value / 100) * 0.25;
+    cotEl('cotItems').addEventListener('click', e => {
+      if (e.target.dataset.del === undefined) return;
+      cotItemsData.splice(+e.target.dataset.del, 1);
+      renderCot();
     });
-    renderPomo();
-
-    // Restore pomodoro state after reload
-    (function pomoRestore() {
-      const st = loadLocal('ds_pomo_state', null);
-      if (!st) return;
-      if (['focus', 'short', 'long'].includes(st.mode)) {
-        pomoMode = st.mode; pomoTotal = getDur(pomoMode);
-        document.querySelectorAll('.pomo-mode').forEach(b => {
-          b.className = b.dataset.mode === pomoMode
-            ? 'pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
-            : 'pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition';
-        });
-      }
-      const left = st.running && st.endAt ? Math.round((st.endAt - Date.now()) / 1000) : st.left;
-      if (left > 0 && left < pomoTotal) {
-        pomoLeft = left;
-        renderPomo();
-        if (st.running && st.endAt) pomoStart();
-      }
-    })();
+    ['cotClient', 'cotCompany', 'cotEmail', 'cotPhone', 'cotNotes', 'cotDiscount', 'cotValidity', 'cotCurrency'].forEach(id => cotEl(id).addEventListener('input', renderCotPreview));
+    cotEl('cotIva').addEventListener('change', renderCotPreview);
+    cotEl('cotPrint').addEventListener('click', () => {
+      const st = document.createElement('style');
+      st.media = 'print';
+      st.textContent = 'body * { visibility: hidden } #cotPreview, #cotPreview * { visibility: visible } #cotPreview { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none }';
+      document.head.appendChild(st);
+      window.print();
+      st.remove();
+    });
+    cotEl('cotCopy').addEventListener('click', () => {
+      const cur = cotEl('cotCurrency').value;
+      const t = cotTotals();
+      const lines = [
+        'COTIZACIÓN ' + cotNumber + ' - DevStudios',
+        'Cliente: ' + (cotEl('cotClient').value.trim() || '-'),
+        cotEl('cotCompany').value.trim(),
+        '',
+        ...cotItemsData.map(it => '• ' + (it.desc || 'Ítem') + ' x' + (it.qty || 0) + ': ' + cotNumFmt((Number(it.qty) || 0) * (Number(it.price) || 0), cur)),
+        '',
+        'Subtotal: ' + cotNumFmt(t.sub, cur),
+        'Descuento (' + t.discPct + '%): -' + cotNumFmt(t.disc, cur),
+        'IVA ' + t.ivaPct + '%: ' + cotNumFmt(t.iva, cur),
+        'TOTAL: ' + cotNumFmt(t.total, cur)
+      ];
+      copyText(lines.join(String.fromCharCode(10)), 'Resumen copiado');
+    });
+    renderCot();
 
     // ==========================
     // APP 2: PASSWORD VAULT
@@ -1345,7 +1229,7 @@
     document.getElementById('jsonMinifyBtn').addEventListener('click', () => jsonRun(true));
     document.getElementById('jsonCopyBtn').addEventListener('click', () => copyText(jsonOutput.textContent, 'JSON copiado'));
     document.getElementById('jsonSampleBtn').addEventListener('click', () => {
-      jsonInput.value = JSON.stringify({ studio: 'DevStudios', version: '3.0', apps: ['Pomodoro', 'Password Vault', 'Dev Toolbox', 'CRM'], deploy: { host: 'GitHub Pages', https: true } }, null, 2);
+      jsonInput.value = JSON.stringify({ studio: 'DevStudios', version: '3.0', apps: ['Cotizador', 'Password Vault', 'Dev Toolbox', 'CRM'], deploy: { host: 'GitHub Pages', https: true } }, null, 2);
       jsonRun(false);
     });
 
@@ -1401,7 +1285,7 @@
         out = v * units[unitFrom.value] / units[unitTo.value];
       }
       const suffix = (unitTo.value.match(/\(([^)]+)\)/) || [, unitTo.value])[1];
-      document.getElementById('unitResult').textContent = (Math.round(out * 1e6) / 1e6).toLocaleString('es-AR') + ' ' + suffix;
+      document.getElementById('unitResult').textContent = (Math.round(out * 1e6) / 1e6).toLocaleString('es-AR', { maximumFractionDigits: 6 }) + ' ' + suffix;
     }
     document.querySelectorAll('.unit-cat').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1534,6 +1418,16 @@
       showToast('CSV exportado');
     });
 
+    document.getElementById('crmExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ schema: 1, updated: new Date().toISOString(), contacts: crmContacts }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'crm-contactos.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('JSON exportado');
+    });
+
     document.getElementById('crmClear').addEventListener('click', () => {
       if (!confirm('¿Borrar todos los contactos del CRM?')) return;
       crmContacts = [];
@@ -1593,7 +1487,7 @@
     // ==========================
     const projects = [
       { id: 1, cat: 'web', tag: 'Web Studio', title: 'Landing DevStudios v3', desc: 'Rediseño completo con paleta de comandos Ctrl+K, animaciones fluidas, diseño Bento y modo oscuro/claro persistente.', stack: ['HTML5', 'Tailwind', 'Vanilla JS'] },
-      { id: 2, cat: 'app', tag: 'Productividad', title: 'Pomodoro Pro + Audio', desc: 'Temporizador de enfoque con anillo SVG, síntesis de lluvia/ruido blanco en tiempo real y registro de metas diarias.', stack: ['Web Audio API', 'SVG', 'LocalStorage'] },
+      { id: 2, cat: 'app', tag: 'Ventas', title: 'Cotizador Pro', desc: 'Generador de presupuestos con ítems, IVA y descuento, vista previa imprimible/PDF y resumen copiable para enviar por WhatsApp.', stack: ['PDF', 'Vanilla JS', 'LocalStorage'] },
       { id: 3, cat: 'tool', tag: 'Seguridad', title: 'Password Vault', desc: 'Generador criptográfico de contraseñas y frases de paso en español con estimación real de tiempo de crackeo.', stack: ['Crypto API', 'Entropía', 'Zero-Server'] },
       { id: 4, cat: 'tool', tag: 'Utilidades', title: 'Dev Toolbox', desc: 'Formateador JSON con validación, conversor Base64/URL y de unidades, todo client-side.', stack: ['JSON', 'Base64', 'Convertidor'] },
       { id: 5, cat: 'tool', tag: 'Android TV', title: 'TV Dimmer UltraLite', desc: 'Utilidad liviana en Kotlin para controlar brillo por overlay en smart TVs con poca memoria RAM.', stack: ['Kotlin', 'XML', 'ADB'] },

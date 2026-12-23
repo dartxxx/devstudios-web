@@ -72,6 +72,17 @@
     .md-preview code { font-family: 'IBM Plex Mono', monospace; font-size: 0.85em; padding: 0.12rem 0.35rem; border-radius: 0.35rem; background: rgba(99,102,241,0.14); color: #818cf8; }
     .md-preview blockquote { border-left: 3px solid #6366f1; padding-left: 0.75rem; opacity: 0.85; margin: 0.4rem 0; }
     .md-preview hr { border-color: rgba(148,163,184,0.25); margin: 0.75rem 0; }
+
+    /* Impresión del Cotizador: SOLO la cotización, una sola hoja A4 */
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body.printing > *:not(#cotPreview) { display: none !important; }
+      body.printing #cotPreview {
+        display: block; width: 100%; padding: 0;
+        border: none; box-shadow: none; border-radius: 0;
+        background: #fff; color: #0f172a;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#050811] dark:text-slate-100 transition-colors duration-300 selection:bg-indigo-500 selection:text-white overflow-x-hidden">
@@ -354,6 +365,7 @@
                     <div id="cotValidUntil"></div>
                   </div>
                 </div>
+                <div class="text-[10px] text-slate-400 -mt-2">dar.riall@gmail.com · +54 9 370 526-6693 · github.com/dartxxx</div>
                 <div class="text-xs">
                   <div class="font-bold text-slate-800" id="cotPvClient">Cliente</div>
                   <div class="text-slate-500" id="cotPvMeta"></div>
@@ -366,6 +378,7 @@
                   <div class="flex justify-between text-base font-black text-slate-900 pt-1 border-t border-slate-200"><span>Total</span><span id="cotPvTotal">$0</span></div>
                 </div>
                 <div id="cotPvNotes" class="hidden text-[11px] text-slate-500 border-t border-slate-200 pt-3"></div>
+                <div id="cotPvFooter" class="text-[10px] text-slate-400 border-t border-slate-200 pt-3"></div>
               </div>
               <div class="flex flex-wrap gap-2">
                 <button id="cotPrint" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">Imprimir / PDF</button>
@@ -1078,6 +1091,7 @@
       const notes = cotEl('cotNotes').value.trim();
       cotEl('cotPvNotes').classList.toggle('hidden', !notes);
       cotEl('cotPvNotes').textContent = notes;
+      cotEl('cotPvFooter').textContent = 'Presupuesto válido por ' + (parseInt(cotEl('cotValidity').value) || 15) + ' días · dar.riall@gmail.com · +54 9 370 526-6693';
     }
     function renderCot() { renderCotItems(); renderCotPreview(); }
     cotEl('cotAddItem').addEventListener('click', () => { cotItemsData.push({ desc: '', qty: 1, price: 0 }); renderCot(); });
@@ -1108,12 +1122,24 @@
     ['cotClient', 'cotCompany', 'cotEmail', 'cotPhone', 'cotNotes', 'cotDiscount', 'cotValidity', 'cotCurrency'].forEach(id => cotEl(id).addEventListener('input', renderCotPreview));
     cotEl('cotIva').addEventListener('change', renderCotPreview);
     cotEl('cotPrint').addEventListener('click', () => {
-      const st = document.createElement('style');
-      st.media = 'print';
-      st.textContent = 'body * { visibility: hidden } #cotPreview, #cotPreview * { visibility: visible } #cotPreview { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none }';
-      document.head.appendChild(st);
+      // Mueve SOLO la cotización al body para que la impresión sea una única hoja A4
+      const prev = cotEl('cotPreview');
+      const marker = document.createElement('span');
+      marker.className = 'hidden';
+      prev.parentNode.insertBefore(marker, prev);
+      document.body.appendChild(prev);
+      document.body.classList.add('printing');
+      let restored = false;
+      const restore = () => {
+        if (restored) return;
+        restored = true;
+        document.body.classList.remove('printing');
+        marker.parentNode.insertBefore(prev, marker);
+        marker.remove();
+      };
+      window.addEventListener('afterprint', restore, { once: true });
       window.print();
-      st.remove();
+      setTimeout(restore, 20000);
     });
     cotEl('cotCopy').addEventListener('click', () => {
       const cur = cotEl('cotCurrency').value;

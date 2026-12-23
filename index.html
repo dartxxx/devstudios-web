@@ -649,8 +649,12 @@
               <span id="crmAiStatus" class="text-[11px] font-mono text-slate-400">La key se guarda solo en tu navegador</span>
             </div>
             <div class="flex flex-col sm:flex-row gap-2">
-              <input id="crmApiKey" type="password" autocomplete="off" placeholder="Pegá tu API key (IFM-v1_...)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-violet-500" />
+              <div id="crmKeyRow" class="flex flex-1 gap-2">
+                <input id="crmApiKey" type="password" autocomplete="off" placeholder="Pegá tu API key (IFM-v1_...)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-violet-500" />
+                <button id="crmKeySave" type="button" class="px-4 py-2.5 rounded-xl border border-violet-500/40 text-violet-500 text-sm font-bold hover:bg-violet-500/10 transition shrink-0">Guardar</button>
+              </div>
               <button id="crmAiBtn" type="button" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold transition shrink-0">Analizar cartera</button>
+              <button id="crmKeyEdit" type="button" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-violet-400 transition shrink-0">Cambiar key</button>
             </div>
             <div id="crmAiOut" class="hidden p-4 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-sm leading-relaxed whitespace-pre-wrap"></div>
           </div>
@@ -1446,9 +1450,29 @@
     const NL = String.fromCharCode(10);
     const crmApiKey = document.getElementById('crmApiKey');
     crmApiKey.value = loadLocal('ds_ifm_key', '');
-    crmApiKey.addEventListener('change', () => saveLocal('ds_ifm_key', crmApiKey.value.trim()));
+    function crmKeyState() {
+      const has = !!loadLocal('ds_ifm_key', '');
+      document.getElementById('crmKeyRow').classList.toggle('hidden', has);
+      document.getElementById('crmKeyEdit').classList.toggle('hidden', !has);
+      document.getElementById('crmAiStatus').textContent = has ? 'IA conectada ✓ (key guardada en este navegador)' : 'La key se guarda solo en tu navegador';
+    }
+    function crmSaveKey() {
+      const v = crmApiKey.value.trim();
+      if (!v) { showToast('Pegá una key primero'); return; }
+      saveLocal('ds_ifm_key', v);
+      crmKeyState();
+      showToast('Key guardada en este navegador');
+    }
+    document.getElementById('crmKeySave').addEventListener('click', crmSaveKey);
+    crmApiKey.addEventListener('change', crmSaveKey);
+    document.getElementById('crmKeyEdit').addEventListener('click', () => {
+      document.getElementById('crmKeyRow').classList.remove('hidden');
+      document.getElementById('crmKeyEdit').classList.add('hidden');
+      crmApiKey.focus();
+    });
+    crmKeyState();
     document.getElementById('crmAiBtn').addEventListener('click', async () => {
-      const key = crmApiKey.value.trim();
+      const key = crmApiKey.value.trim() || loadLocal('ds_ifm_key', '');
       const out = document.getElementById('crmAiOut');
       const status = document.getElementById('crmAiStatus');
       if (!key) { showToast('Pegá tu API key primero'); return; }
@@ -1478,7 +1502,8 @@
         status.textContent = 'Respuesta generada ✓';
       } catch (err) {
         out.textContent = 'Error: ' + err.message;
-        status.textContent = 'Error de conexión';
+        status.textContent = 'Revisá la key o la conexión';
+        document.getElementById('crmKeyRow').classList.remove('hidden');
       }
     });
 

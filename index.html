@@ -244,7 +244,7 @@
               </div>
               <span class="text-xs font-mono font-bold text-emerald-500 bg-emerald-500/10 px-2.5 py-1 rounded-full">CRM + IA</span>
             </div>
-            <h3 class="font-bold text-lg group-hover:text-indigo-400 transition">CRM Pro</h3>
+            <h3 class="font-bold text-lg group-hover:text-indigo-400 transition">CRM Empresarial</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Pipeline de contactos con etapas, métricas y análisis con IA.</p>
             <div class="mt-5 grid grid-cols-3 gap-1.5">
               <span class="h-1.5 rounded-full bg-emerald-500/80"></span>
@@ -279,7 +279,7 @@
             3. Dev Toolbox
           </button>
           <button type="button" data-tab="crm" class="app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-500">
-            4. CRM Pro
+            4. CRM Empresarial
           </button>
         </div>
       </div>
@@ -591,59 +591,85 @@
           </div>
         </div>
 
-        <!-- ====================== APP 4: CRM PRO ====================== -->
+        <!-- ====================== APP 4: CRM EMPRESARIAL ====================== -->
         <div id="panel-crm" class="app-panel hidden">
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
             <div>
-              <h3 class="text-lg font-black">CRM Pro
+              <h3 class="text-lg font-black">CRM Empresarial
                 <span class="text-[10px] font-mono font-bold text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-full align-middle ml-1">100% local</span>
               </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Contactos, oportunidades y pipeline. Tus datos quedan en tu navegador.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Clientes, oportunidades, pipeline y seguimiento. Todo en tu navegador.</p>
             </div>
-            <div class="flex gap-2">
-              <button id="crmExport" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">Exportar CSV</button>
-              <button id="crmExportJson" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">Exportar JSON</button>
-              <button id="crmClear" type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-rose-500 border border-rose-500/30 hover:bg-rose-500/10 transition">Limpiar todo</button>
+            <div class="flex flex-wrap gap-2">
+              <button id="crmExport" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">Exportar CSV</button>
+              <button id="crmExportJson" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">Exportar JSON</button>
+              <button id="crmImportBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">Importar JSON</button>
+              <input id="crmImportFile" type="file" accept=".json,application/json" class="hidden" />
+              <button id="crmDemo" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">Cargar demo</button>
+              <button id="crmClear" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-500 border border-rose-500/30 hover:bg-rose-500/10 transition">Vaciar CRM</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <!-- KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 mb-5">
             <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
-              <div class="text-xs font-semibold text-indigo-500">Contactos</div>
-              <div id="crmCount" class="text-2xl font-black mt-1">0</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-500">Clientes / Leads</div>
+              <div id="crmKpiTotal" class="text-2xl font-black mt-1">0</div>
             </div>
             <div class="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/20">
-              <div class="text-xs font-semibold text-cyan-500">En pipeline</div>
-              <div id="crmPipeline" class="text-2xl font-black mt-1">$0</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-500">Oportunidades abiertas</div>
+              <div id="crmKpiOpen" class="text-2xl font-black mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/20">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-sky-500">Pipeline</div>
+              <div id="crmKpiPipeline" class="text-lg font-black mt-1">$0</div>
             </div>
             <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
-              <div class="text-xs font-semibold text-emerald-500">Ganados</div>
-              <div id="crmWon" class="text-2xl font-black mt-1">$0</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-500">Ventas cerradas</div>
+              <div id="crmKpiWon" class="text-lg font-black mt-1">$0</div>
             </div>
             <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20">
-              <div class="text-xs font-semibold text-amber-500">Tasa de cierre</div>
-              <div id="crmRate" class="text-2xl font-black mt-1">0%</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-500">Conversión</div>
+              <div id="crmKpiRate" class="text-2xl font-black mt-1">0%</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-violet-500/10 border border-violet-500/20">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-violet-500">Seguimiento pendiente</div>
+              <div id="crmKpiFollow" class="text-2xl font-black mt-1">0</div>
             </div>
           </div>
 
-          <form id="crmForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 mb-5">
-            <input id="crmName" required placeholder="Nombre *" class="lg:col-span-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
-            <input id="crmCompany" placeholder="Empresa" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
-            <input id="crmEmail" type="email" placeholder="Email" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
-            <input id="crmPhone" placeholder="Teléfono" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
-            <input id="crmValue" type="number" min="0" step="any" placeholder="Valor $" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
-            <select id="crmStage" class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium">
-              <option value="nuevo">Nuevo</option>
-              <option value="contactado">Contactado</option>
-              <option value="negociacion">Negociación</option>
-              <option value="ganado">Ganado</option>
-              <option value="perdido">Perdido</option>
-            </select>
-            <input id="crmNotes" placeholder="Notas" class="sm:col-span-2 lg:col-span-4 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
-            <button type="submit" class="sm:col-span-2 lg:col-span-1 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">+ Agregar</button>
-          </form>
+          <!-- View switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 gap-1">
+              <button type="button" data-crmview="directorio" class="crm-view-btn px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition">Directorio</button>
+              <button type="button" data-crmview="pipeline" class="crm-view-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">Pipeline</button>
+            </div>
+            <button id="crmNewBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">+ Nuevo cliente</button>
+          </div>
 
-          <div id="crmAiBox" class="p-4 rounded-2xl border border-violet-500/30 bg-violet-500/5 space-y-3 mb-5">
+          <!-- Directorio -->
+          <div id="crmViewDirectorio">
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <input id="crmSearch" placeholder="Buscar por nombre, empresa o email..." class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+              <select id="crmFilterStage" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                <option value="all">Todos los estados</option>
+              </select>
+              <select id="crmSort" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                <option value="recent">Más recientes</option>
+                <option value="value">Mayor monto</option>
+                <option value="name">Nombre A-Z</option>
+              </select>
+            </div>
+            <div id="crmList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Pipeline -->
+          <div id="crmViewPipeline" class="hidden overflow-x-auto">
+            <div id="crmPipeline" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 min-w-[880px] xl:min-w-0"></div>
+          </div>
+
+          <!-- Asistente IA -->
+          <div id="crmAiBox" class="p-4 rounded-2xl border border-violet-500/30 bg-violet-500/5 space-y-3 mt-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-violet-500">Asistente IA · K2 Horizon</span>
               <span id="crmAiStatus" class="text-[11px] font-mono text-slate-400">Preguntale lo que quieras del CRM</span>
@@ -660,17 +686,74 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 mb-4">
-            <input id="crmSearch" placeholder="Buscar por nombre, empresa o email..." class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
-            <button type="button" data-crmfilter="all" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition">Todos</button>
-            <button type="button" data-crmfilter="nuevo" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Nuevo</button>
-            <button type="button" data-crmfilter="contactado" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Contactado</button>
-            <button type="button" data-crmfilter="negociacion" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Negociación</button>
-            <button type="button" data-crmfilter="ganado" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Ganado</button>
-            <button type="button" data-crmfilter="perdido" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Perdido</button>
+          <!-- MODAL: alta / edición -->
+          <div id="crmFormModal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/60">
+            <div class="w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+              <div class="flex items-center justify-between">
+                <h4 id="crmFormTitle" class="text-lg font-black">Nuevo cliente</h4>
+                <button id="crmFormClose" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-rose-500 transition">✕</button>
+              </div>
+              <form id="crmForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="crmName" required placeholder="Nombre *" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+                <input id="crmCompany" placeholder="Empresa" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+                <input id="crmEmail" type="email" placeholder="Email" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+                <input id="crmPhone" placeholder="Teléfono / WhatsApp (ej: 5493705266693)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+                <select id="crmStage" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-medium"></select>
+                <input id="crmValue" type="number" min="0" step="any" placeholder="Valor estimado $" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+                <select id="crmSource" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-medium"></select>
+                <label class="text-[11px] font-semibold text-slate-500">Próximo seguimiento
+                  <input id="crmNext" type="date" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm" />
+                </label>
+                <textarea id="crmNotes" rows="2" placeholder="Notas" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+                <button id="crmFormSubmit" type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">Guardar cliente</button>
+              </form>
+            </div>
           </div>
 
-          <div id="crmList" class="space-y-2.5"></div>
+          <!-- MODAL: ficha del cliente -->
+          <div id="crmDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/60">
+            <div class="w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span id="crmDetailTag" class="text-xs font-bold uppercase tracking-wider text-indigo-500"></span>
+                  <h4 id="crmDetailName" class="text-2xl font-black mt-1"></h4>
+                  <p id="crmDetailMeta" class="text-xs text-slate-500 mt-1"></p>
+                </div>
+                <button id="crmDetailClose" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-rose-500 transition">✕</button>
+              </div>
+              <div id="crmDetailBody" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"></div>
+              <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Historial de actividades</span>
+                  <span id="crmDetailNext" class="text-[11px] font-mono text-slate-400"></span>
+                </div>
+                <ul id="crmActList" class="space-y-2 max-h-48 overflow-y-auto text-xs"></ul>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <select id="crmActType" class="sm:col-span-3 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-semibold">
+                    <option>Llamada</option>
+                    <option>WhatsApp</option>
+                    <option>Email</option>
+                    <option>Reunión</option>
+                    <option>Nota</option>
+                  </select>
+                  <input id="crmActNote" placeholder="Detalle de la actividad..." class="sm:col-span-5 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs" />
+                  <input id="crmActNext" type="date" title="Próximo seguimiento" class="sm:col-span-2 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs" />
+                  <button id="crmActAdd" type="button" class="sm:col-span-2 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">+ Agregar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODAL: confirmación -->
+          <div id="crmConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/60">
+            <div class="w-full max-w-sm rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-2xl space-y-5">
+              <p id="crmConfirmText" class="text-sm font-semibold leading-relaxed">¿Seguro?</p>
+              <div class="flex justify-end gap-2">
+                <button id="crmConfirmCancel" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold hover:border-slate-400 transition">Cancelar</button>
+                <button id="crmConfirmOk" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold transition">Confirmar</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -905,7 +988,7 @@
       { label: 'Abrir Cotizador Pro', hint: 'Presupuestos + PDF', run: () => switchAppTab('cotizador', true) },
       { label: 'Abrir Password Vault', hint: 'Generador + analizador', run: () => switchAppTab('password', true) },
       { label: 'Abrir Dev Toolbox', hint: 'JSON + texto + unidades', run: () => switchAppTab('toolbox', true) },
-      { label: 'Abrir CRM Pro', hint: 'Contactos + IA', run: () => switchAppTab('crm', true) },
+      { label: 'Abrir CRM Empresarial', hint: 'Clientes + pipeline + IA', run: () => switchAppTab('crm', true) },
       { label: 'Cambiar tema (Claro / Oscuro)', hint: 'Apariencia', run: toggleTheme },
       { label: 'Ver proyectos destacados', hint: 'Portafolio', run: () => document.getElementById('proyectos').scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Copiar comando git push', hint: 'Deploy', run: () => copyText(deployCmd, 'Comando git copiado') },
@@ -1309,136 +1392,356 @@
     fillUnits();
 
     // ==========================
-    // APP 4: CRM PRO
+    // APP 4: CRM EMPRESARIAL
     // ==========================
     const CRM_STAGES = {
-      nuevo: { label: 'Nuevo', cls: 'bg-slate-500/10 text-slate-400 border-slate-500/30' },
+      lead: { label: 'Lead', cls: 'bg-slate-500/10 text-slate-400 border-slate-500/30' },
       contactado: { label: 'Contactado', cls: 'bg-cyan-500/10 text-cyan-500 border-cyan-500/30' },
+      propuesta: { label: 'Propuesta', cls: 'bg-sky-500/10 text-sky-500 border-sky-500/30' },
       negociacion: { label: 'Negociación', cls: 'bg-amber-500/10 text-amber-500 border-amber-500/30' },
       ganado: { label: 'Ganado', cls: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30' },
       perdido: { label: 'Perdido', cls: 'bg-rose-500/10 text-rose-500 border-rose-500/30' }
     };
-    let crmContacts = loadLocal('ds_crm', [
-      { id: 1, name: 'Lucía Fernández', company: 'Estudio Norte', email: 'lucia@estudionorte.com', phone: '', value: 850000, stage: 'negociacion', notes: 'Pidió propuesta de landing' },
-      { id: 2, name: 'Martín Sosa', company: 'Constructora Andina', email: 'martin@andina.com', phone: '', value: 420000, stage: 'contactado', notes: 'Reunión el jueves' },
-      { id: 3, name: 'Carla Méndez', company: 'Tech Sur', email: 'carla@techsur.com', phone: '', value: 1500000, stage: 'ganado', notes: 'Proyecto entregado' }
-    ]);
-    let crmFilter = 'all';
+    const CRM_STAGE_ORDER = Object.keys(CRM_STAGES);
+    const CRM_SOURCES = ['Web', 'WhatsApp', 'Referido', 'Redes'];
+    const CRM_LEGACY = { nuevo: 'lead' };
+    const toISO = d => { const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+    const todayISO = () => toISO(new Date());
+    const daysFromNow = n => { const d = new Date(); d.setDate(d.getDate() + n); return toISO(d); };
+    const isOpen = c => c.stage !== 'ganado' && c.stage !== 'perdido';
+
+    function crmDemo() {
+      return [
+        { id: Date.now() + 1, name: 'Lucía Fernández', company: 'Estudio Norte', email: 'lucia@estudionorte.com', phone: '5493705266693', stage: 'negociacion', value: 850000, source: 'Referido', notes: 'Pidió propuesta de landing + branding', next: daysFromNow(-1), activities: [{ id: 1, type: 'Reunión', note: 'Demo del sitio, le gustó', date: new Date().toISOString().slice(0, 16), next: daysFromNow(-1) }] },
+        { id: Date.now() + 2, name: 'Martín Sosa', company: 'Constructora Andina', email: 'martin@andina.com', phone: '', stage: 'contactado', value: 420000, source: 'Web', notes: 'Reunión el jueves', next: daysFromNow(2), activities: [] },
+        { id: Date.now() + 3, name: 'Carla Méndez', company: 'Tech Sur', email: 'carla@techsur.com', phone: '5493705000111', stage: 'ganado', value: 1500000, source: 'WhatsApp', notes: 'Proyecto entregado', next: '', activities: [{ id: 2, type: 'Email', note: 'Enviada la factura final', date: new Date().toISOString().slice(0, 16), next: '' }] },
+        { id: Date.now() + 4, name: 'Diego Ríos', company: 'Logística Patagonia', email: 'diego@lopat.com', phone: '5493705444222', stage: 'propuesta', value: 680000, source: 'Redes', notes: 'Pidió cotización de app interna', next: daysFromNow(0), activities: [] },
+        { id: Date.now() + 5, name: 'Sofía Vidal', company: 'Clínica del Sur', email: 'sofia@clinicasur.com', phone: '', stage: 'lead', value: 300000, source: 'Web', notes: 'Consultó por rediseño', next: '', activities: [] }
+      ];
+    }
+    function crmNormalize(list) {
+      return (Array.isArray(list) ? list : []).map(c => ({
+        id: c.id || Date.now() + Math.random(),
+        name: String(c.name || 'Sin nombre'),
+        company: String(c.company || ''),
+        email: String(c.email || ''),
+        phone: String(c.phone || ''),
+        stage: CRM_STAGES[c.stage] ? c.stage : (CRM_LEGACY[c.stage] || 'lead'),
+        value: Number(c.value) || 0,
+        source: CRM_SOURCES.includes(c.source) ? c.source : 'Web',
+        notes: String(c.notes || ''),
+        next: String(c.next || ''),
+        activities: Array.isArray(c.activities) ? c.activities : [],
+        updatedAt: Number(c.updatedAt) || 0
+      }));
+    }
+    let crmContacts = crmNormalize(loadLocal('ds_crm', null) || crmDemo());
+    let crmFilter = 'all', crmSortMode = 'recent', crmEditingId = null, crmDetailId = null, crmConfirmCb = null;
     const crmList = document.getElementById('crmList');
     const crmSearch = document.getElementById('crmSearch');
+    const crmFilterStage = document.getElementById('crmFilterStage');
+    const crmSort = document.getElementById('crmSort');
     const fmtMoney = n => '$' + (Number(n) || 0).toLocaleString('es-AR');
+    const crmSave = () => saveLocal('ds_crm', crmContacts);
+    const crmById = id => crmContacts.find(c => c.id === id);
+
+    CRM_STAGE_ORDER.forEach(k => {
+      document.getElementById('crmStage').insertAdjacentHTML('beforeend', '<option value="' + k + '">' + CRM_STAGES[k].label + '</option>');
+      crmFilterStage.insertAdjacentHTML('beforeend', '<option value="' + k + '">' + CRM_STAGES[k].label + '</option>');
+    });
+    CRM_SOURCES.forEach(s => document.getElementById('crmSource').insertAdjacentHTML('beforeend', '<option value="' + s + '">' + s + '</option>'));
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    // Confirmación con modal propio (nada de confirm() nativo)
+    const crmConfirmModal = document.getElementById('crmConfirmModal');
+    function crmConfirm(text, cb) {
+      document.getElementById('crmConfirmText').textContent = text;
+      crmConfirmCb = cb;
+      crmConfirmModal.classList.remove('hidden');
+    }
+    document.getElementById('crmConfirmCancel').addEventListener('click', () => { crmConfirmModal.classList.add('hidden'); crmConfirmCb = null; });
+    document.getElementById('crmConfirmOk').addEventListener('click', () => {
+      crmConfirmModal.classList.add('hidden');
+      const cb = crmConfirmCb; crmConfirmCb = null;
+      if (cb) cb();
+    });
+    ['crmFormModal', 'crmDetailModal', 'crmConfirmModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) document.getElementById(id).classList.add('hidden'); });
+    });
 
     function renderCrm() {
+      const open = crmContacts.filter(isOpen);
+      const won = crmContacts.filter(c => c.stage === 'ganado');
+      const lost = crmContacts.filter(c => c.stage === 'perdido');
+      const today = todayISO();
+      document.getElementById('crmKpiTotal').textContent = crmContacts.length;
+      document.getElementById('crmKpiOpen').textContent = open.length;
+      document.getElementById('crmKpiPipeline').textContent = fmtMoney(open.reduce((a, c) => a + c.value, 0));
+      document.getElementById('crmKpiWon').textContent = fmtMoney(won.reduce((a, c) => a + c.value, 0));
+      document.getElementById('crmKpiRate').textContent = (won.length + lost.length ? Math.round((won.length / (won.length + lost.length)) * 100) : 0) + '%';
+      document.getElementById('crmKpiFollow').textContent = crmContacts.filter(c => c.next && c.next <= today && isOpen(c)).length;
+
+      // Directorio
       const q = crmSearch.value.trim().toLowerCase();
       const shown = crmContacts.filter(c =>
         (crmFilter === 'all' || c.stage === crmFilter) &&
-        (c.name + ' ' + (c.company || '') + ' ' + (c.email || '')).toLowerCase().includes(q)
+        (c.name + ' ' + c.company + ' ' + c.email).toLowerCase().includes(q)
+      ).sort((a, b) =>
+        crmSortMode === 'value' ? b.value - a.value :
+        crmSortMode === 'name' ? a.name.localeCompare(b.name) :
+        (b.updatedAt || b.id) - (a.updatedAt || a.id)
       );
       crmList.innerHTML = '';
       if (!shown.length) {
-        crmList.innerHTML = '<div class="p-8 text-center text-sm text-slate-400 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">Sin contactos para mostrar. Agregá uno con el formulario de arriba.</div>';
+        crmList.innerHTML = '<div class="p-8 text-center text-sm text-slate-400 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">Sin clientes para mostrar. Usá "Nuevo cliente" o "Cargar demo".</div>';
       }
       shown.forEach(c => {
         const row = document.createElement('div');
         row.className = 'flex flex-wrap items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800';
         const initials = (c.name.split(' ').map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase();
+        const st = CRM_STAGES[c.stage] || CRM_STAGES.lead;
         row.innerHTML = `
           <div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-white text-xs font-black flex items-center justify-center shrink-0">${esc(initials)}</div>
-          <div class="min-w-[160px] flex-1">
-            <div class="text-sm font-bold truncate">${esc(c.name)}</div>
+          <div class="min-w-[150px] flex-1">
+            <div class="text-sm font-bold truncate">${esc(c.name)} <span class="text-[10px] font-semibold text-slate-400">· ${esc(c.source)}</span></div>
             <div class="text-[11px] text-slate-500 truncate">${esc([c.company, c.email, c.phone].filter(Boolean).join(' · ')) || 'Sin datos de contacto'}</div>
-            ${c.notes ? `<div class="text-[11px] text-slate-400 truncate">📝 ${esc(c.notes)}</div>` : ''}
           </div>
           <div class="font-mono text-sm font-bold text-slate-600 dark:text-slate-300">${fmtMoney(c.value)}</div>
-          <select data-stage="${c.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border ${(CRM_STAGES[c.stage] || CRM_STAGES.nuevo).cls} bg-transparent">
-            ${Object.entries(CRM_STAGES).map(([k, v]) => `<option value="${k}" ${k === c.stage ? 'selected' : ''}>${v.label}</option>`).join('')}
-          </select>
-          <button data-crmdel="${c.id}" class="text-slate-400 hover:text-rose-500 text-sm px-1.5" title="Eliminar">✕</button>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase border ${st.cls}">${st.label}</span>
+          ${c.next ? `<span class="text-[10px] font-mono ${c.next <= today && isOpen(c) ? 'text-rose-500' : 'text-slate-400'}">📅 ${esc(c.next)}</span>` : ''}
+          <div class="flex items-center gap-1">
+            <button data-view="${c.id}" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition" title="Ver ficha">Ficha</button>
+            ${c.phone ? `<button data-wa="${c.id}" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition" title="Abrir WhatsApp">WA</button>` : ''}
+            <button data-edit="${c.id}" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:text-indigo-500 transition" title="Editar">✎</button>
+            <button data-crmdel="${c.id}" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition" title="Eliminar">✕</button>
+          </div>
         `;
-        row.querySelector('[data-stage]').addEventListener('change', e => {
-          c.stage = e.target.value;
-          saveLocal('ds_crm', crmContacts);
-          renderCrm();
-        });
+        row.querySelector('[data-view]').addEventListener('click', () => openDetail(c.id));
+        const wa = row.querySelector('[data-wa]');
+        if (wa) wa.addEventListener('click', () => window.open('https://wa.me/' + c.phone.replace(/\D/g, ''), '_blank', 'noopener'));
+        row.querySelector('[data-edit]').addEventListener('click', () => openForm(c.id));
         row.querySelector('[data-crmdel]').addEventListener('click', () => {
-          crmContacts = crmContacts.filter(x => x.id !== c.id);
-          saveLocal('ds_crm', crmContacts);
-          renderCrm();
-          showToast('Contacto eliminado');
+          crmConfirm('¿Eliminar a ' + c.name + '? Esta acción no se puede deshacer.', () => {
+            crmContacts = crmContacts.filter(x => x.id !== c.id);
+            crmSave(); renderCrm(); showToast('Cliente eliminado');
+          });
         });
         crmList.appendChild(row);
       });
-      const pipeline = crmContacts.filter(c => !['ganado', 'perdido'].includes(c.stage)).reduce((a, c) => a + (Number(c.value) || 0), 0);
-      const won = crmContacts.filter(c => c.stage === 'ganado').reduce((a, c) => a + (Number(c.value) || 0), 0);
-      const wonCount = crmContacts.filter(c => c.stage === 'ganado').length;
-      const lostCount = crmContacts.filter(c => c.stage === 'perdido').length;
-      document.getElementById('crmCount').textContent = crmContacts.length;
-      document.getElementById('crmPipeline').textContent = fmtMoney(pipeline);
-      document.getElementById('crmWon').textContent = fmtMoney(won);
-      document.getElementById('crmRate').textContent = (wonCount + lostCount ? Math.round((wonCount / (wonCount + lostCount)) * 100) : 0) + '%';
+
+      // Pipeline Kanban
+      const pipe = document.getElementById('crmPipeline');
+      pipe.innerHTML = '';
+      CRM_STAGE_ORDER.forEach(k => {
+        const items = crmContacts.filter(c => c.stage === k);
+        const sum = items.reduce((a, c) => a + c.value, 0);
+        const col = document.createElement('div');
+        col.className = 'p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2';
+        col.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider ${CRM_STAGES[k].cls.split(' ')[1]}">${CRM_STAGES[k].label}</span>
+            <span class="text-[10px] font-mono text-slate-400">${items.length} · ${fmtMoney(sum)}</span>
+          </div>
+        `;
+        items.forEach(c => {
+          const idx = CRM_STAGE_ORDER.indexOf(c.stage);
+          const card = document.createElement('div');
+          card.className = 'p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1.5';
+          card.innerHTML = `
+            <div class="text-xs font-bold truncate">${esc(c.name)}</div>
+            <div class="text-[10px] text-slate-500 truncate">${esc(c.company || 'Sin empresa')}</div>
+            <div class="text-[11px] font-mono font-bold text-indigo-500">${fmtMoney(c.value)}</div>
+            <div class="flex items-center justify-between gap-1">
+              <button data-move="${c.id}:-1" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] hover:text-indigo-500 ${idx === 0 ? 'opacity-30 pointer-events-none' : ''}">←</button>
+              <button data-view="${c.id}" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] hover:text-indigo-500">ficha</button>
+              <button data-move="${c.id}:1" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] hover:text-indigo-500 ${idx === CRM_STAGE_ORDER.length - 1 ? 'opacity-30 pointer-events-none' : ''}">→</button>
+            </div>
+          `;
+          card.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click', () => {
+            const parts = b.dataset.move.split(':');
+            const contact = crmById(+parts[0]);
+            const ni = CRM_STAGE_ORDER.indexOf(contact.stage) + (+parts[1]);
+            if (CRM_STAGE_ORDER[ni]) {
+              contact.stage = CRM_STAGE_ORDER[ni];
+              contact.updatedAt = Date.now();
+              crmSave(); renderCrm();
+            }
+          }));
+          card.querySelector('[data-view]').addEventListener('click', () => openDetail(c.id));
+          col.appendChild(card);
+        });
+        pipe.appendChild(col);
+      });
     }
 
+    // Alta / edición (modal propio)
+    const crmFormModal = document.getElementById('crmFormModal');
+    function openForm(id = null) {
+      crmEditingId = id;
+      document.getElementById('crmForm').reset();
+      document.getElementById('crmFormTitle').textContent = id ? 'Editar cliente' : 'Nuevo cliente';
+      if (id) {
+        const c = crmById(id);
+        document.getElementById('crmName').value = c.name;
+        document.getElementById('crmCompany').value = c.company;
+        document.getElementById('crmEmail').value = c.email;
+        document.getElementById('crmPhone').value = c.phone;
+        document.getElementById('crmStage').value = c.stage;
+        document.getElementById('crmValue').value = c.value || '';
+        document.getElementById('crmSource').value = c.source;
+        document.getElementById('crmNext').value = c.next || '';
+        document.getElementById('crmNotes').value = c.notes;
+      }
+      crmFormModal.classList.remove('hidden');
+      document.getElementById('crmName').focus();
+    }
+    document.getElementById('crmNewBtn').addEventListener('click', () => openForm());
+    document.getElementById('crmFormClose').addEventListener('click', () => crmFormModal.classList.add('hidden'));
     document.getElementById('crmForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = document.getElementById('crmName').value.trim();
       if (!name) return;
-      crmContacts.unshift({
-        id: Date.now(),
+      const fields = {
         name,
         company: document.getElementById('crmCompany').value.trim(),
         email: document.getElementById('crmEmail').value.trim(),
         phone: document.getElementById('crmPhone').value.trim(),
-        value: Number(document.getElementById('crmValue').value) || 0,
         stage: document.getElementById('crmStage').value,
-        notes: document.getElementById('crmNotes').value.trim()
-      });
-      e.target.reset();
-      saveLocal('ds_crm', crmContacts);
-      renderCrm();
-      showToast('Contacto agregado al CRM');
+        value: Number(document.getElementById('crmValue').value) || 0,
+        source: document.getElementById('crmSource').value,
+        next: document.getElementById('crmNext').value,
+        notes: document.getElementById('crmNotes').value.trim(),
+        updatedAt: Date.now()
+      };
+      if (crmEditingId) {
+        Object.assign(crmById(crmEditingId), fields);
+        showToast('Cliente actualizado');
+      } else {
+        crmContacts.unshift(Object.assign({ id: Date.now(), activities: [] }, fields));
+        showToast('Cliente agregado');
+      }
+      crmEditingId = null;
+      crmFormModal.classList.add('hidden');
+      crmSave(); renderCrm();
     });
+
+    // Ficha + actividades (modal propio)
+    const crmDetailModal = document.getElementById('crmDetailModal');
+    function openDetail(id) {
+      crmDetailId = id;
+      renderDetail();
+      crmDetailModal.classList.remove('hidden');
+    }
+    function renderDetail() {
+      const c = crmById(crmDetailId);
+      if (!c) { crmDetailModal.classList.add('hidden'); return; }
+      const st = CRM_STAGES[c.stage] || CRM_STAGES.lead;
+      document.getElementById('crmDetailTag').textContent = st.label + ' · ' + c.source;
+      document.getElementById('crmDetailName').textContent = c.name;
+      document.getElementById('crmDetailMeta').textContent = [c.company, c.email, c.phone].filter(Boolean).join(' · ') || 'Sin datos de contacto';
+      document.getElementById('crmDetailBody').innerHTML =
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60"><div class="text-[10px] uppercase font-bold text-slate-400">Valor</div><div class="font-mono font-bold text-sm">' + fmtMoney(c.value) + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60"><div class="text-[10px] uppercase font-bold text-slate-400">Estado</div><div class="text-sm font-bold">' + st.label + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60"><div class="text-[10px] uppercase font-bold text-slate-400">Origen</div><div class="text-sm font-bold">' + esc(c.source) + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60"><div class="text-[10px] uppercase font-bold text-slate-400">Próximo seguimiento</div><div class="text-sm font-bold">' + (c.next ? esc(c.next) : '—') + '</div></div>' +
+        (c.notes ? '<div class="col-span-2 sm:col-span-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60"><div class="text-[10px] uppercase font-bold text-slate-400">Notas</div><div class="text-sm">' + esc(c.notes) + '</div></div>' : '');
+      const today = todayISO();
+      document.getElementById('crmDetailNext').textContent = c.next ? (c.next <= today && isOpen(c) ? '⚠ vencido: ' : 'Próximo: ') + c.next : 'Sin próximo seguimiento';
+      const list = document.getElementById('crmActList');
+      list.innerHTML = '';
+      if (!c.activities.length) list.innerHTML = '<li class="text-slate-400">Sin actividades registradas.</li>';
+      c.activities.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).forEach(a => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800';
+        li.innerHTML = '<div><span class="font-bold text-indigo-500">' + esc(a.type) + '</span> <span>' + esc(a.note || '') + '</span></div><span class="text-[10px] font-mono text-slate-400 shrink-0">' + esc((a.date || '').replace('T', ' ').slice(0, 16)) + '</span>';
+        list.appendChild(li);
+      });
+    }
+    document.getElementById('crmDetailClose').addEventListener('click', () => crmDetailModal.classList.add('hidden'));
+    document.getElementById('crmActAdd').addEventListener('click', () => {
+      const c = crmById(crmDetailId);
+      if (!c) return;
+      const note = document.getElementById('crmActNote').value.trim();
+      const type = document.getElementById('crmActType').value;
+      const next = document.getElementById('crmActNext').value;
+      if (!note && !next) { showToast('Escribí un detalle o una fecha'); return; }
+      c.activities.push({ id: Date.now(), type, note, date: new Date().toISOString().slice(0, 16), next });
+      if (next) c.next = next;
+      c.updatedAt = Date.now();
+      document.getElementById('crmActNote').value = '';
+      document.getElementById('crmActNext').value = '';
+      crmSave(); renderDetail(); renderCrm(); showToast('Actividad registrada');
+    });
+
+    // Vistas
+    document.querySelectorAll('.crm-view-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.crm-view-btn').forEach(x => {
+        x.className = x === b
+          ? 'crm-view-btn px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition'
+          : 'crm-view-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition';
+      });
+      document.getElementById('crmViewDirectorio').classList.toggle('hidden', b.dataset.crmview !== 'directorio');
+      document.getElementById('crmViewPipeline').classList.toggle('hidden', b.dataset.crmview !== 'pipeline');
+    }));
 
     crmSearch.addEventListener('input', renderCrm);
-    document.querySelectorAll('.crm-filter').forEach(btn => {
-      btn.addEventListener('click', () => {
-        crmFilter = btn.dataset.crmfilter;
-        document.querySelectorAll('.crm-filter').forEach(b => {
-          b.className = b === btn
-            ? 'crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition'
-            : 'crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition';
-        });
-        renderCrm();
-      });
-    });
+    crmFilterStage.addEventListener('change', () => { crmFilter = crmFilterStage.value; renderCrm(); });
+    crmSort.addEventListener('change', () => { crmSortMode = crmSort.value; renderCrm(); });
 
+    // Respaldo e intercambio de datos
     document.getElementById('crmExport').addEventListener('click', () => {
-      const head = 'nombre,empresa,email,telefono,etapa,valor,notas';
-      const rows = crmContacts.map(c => [c.name, c.company, c.email, c.phone, c.stage, c.value, c.notes].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
-      const blob = new Blob([head + String.fromCharCode(10) + rows.join(String.fromCharCode(10))], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'crm-contactos.csv';
-      a.click();
-      URL.revokeObjectURL(a.href);
+      const head = ['Nombre', 'Empresa', 'Email', 'Telefono', 'Estado', 'Valor', 'Origen', 'Proximo seguimiento', 'Notas', 'Actividades'];
+      const rows = crmContacts.map(c => [c.name, c.company, c.email, c.phone, (CRM_STAGES[c.stage] || CRM_STAGES.lead).label, c.value, c.source, c.next, c.notes, c.activities.length]);
+      const csv = [head].concat(rows).map(r => r.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join(String.fromCharCode(10));
+      downloadBlob(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' }), 'crm-clientes.csv');
       showToast('CSV exportado');
     });
-
     document.getElementById('crmExportJson').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ schema: 1, updated: new Date().toISOString(), contacts: crmContacts }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'crm-contactos.json';
-      a.click();
-      URL.revokeObjectURL(a.href);
+      downloadBlob(new Blob([JSON.stringify({ schema: 2, updated: new Date().toISOString(), contacts: crmContacts }, null, 2)], { type: 'application/json' }), 'crm-respaldo.json');
       showToast('JSON exportado');
     });
-
+    document.getElementById('crmImportBtn').addEventListener('click', () => document.getElementById('crmImportFile').click());
+    document.getElementById('crmImportFile').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          const list = Array.isArray(data) ? data : data.contacts;
+          if (!Array.isArray(list)) throw new Error('formato inválido');
+          crmConfirm('¿Importar ' + list.length + ' clientes? Se reemplazan los datos actuales.', () => {
+            crmContacts = crmNormalize(list);
+            crmSave(); renderCrm();
+            showToast('Datos importados');
+          });
+        } catch (err) {
+          showToast('JSON inválido: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+    document.getElementById('crmDemo').addEventListener('click', () => {
+      crmConfirm('¿Cargar los 5 clientes de demostración? Se reemplazan los datos actuales.', () => {
+        crmContacts = crmNormalize(crmDemo());
+        crmSave(); renderCrm();
+        showToast('Demo cargada');
+      });
+    });
     document.getElementById('crmClear').addEventListener('click', () => {
-      if (!confirm('¿Borrar todos los contactos del CRM?')) return;
-      crmContacts = [];
-      saveLocal('ds_crm', crmContacts);
-      renderCrm();
-      showToast('CRM vaciado');
+      crmConfirm('¿Vaciar el CRM? Se eliminan todos los clientes y actividades.', () => {
+        crmContacts = [];
+        crmSave(); renderCrm();
+        showToast('CRM vaciado');
+      });
     });
 
     renderCrm();
@@ -1524,7 +1827,7 @@
       { id: 4, cat: 'tool', tag: 'Utilidades', title: 'Dev Toolbox', desc: 'Formateador JSON con validación, conversor Base64/URL y de unidades, todo client-side.', stack: ['JSON', 'Base64', 'Convertidor'] },
       { id: 5, cat: 'tool', tag: 'Android TV', title: 'TV Dimmer UltraLite', desc: 'Utilidad liviana en Kotlin para controlar brillo por overlay en smart TVs con poca memoria RAM.', stack: ['Kotlin', 'XML', 'ADB'] },
       { id: 6, cat: 'web', tag: 'Performance', title: 'Deploy GitHub Pages', desc: 'Arquitectura de un solo archivo lista para publicar gratis con tiempos de carga inferiores al segundo.', stack: ['Git', 'CI/CD', 'SEO'] },
-      { id: 7, cat: 'app', tag: 'Ventas', title: 'CRM Pro con IA', desc: 'Mini CRM client-side con pipeline de 5 etapas, métricas en vivo, export CSV y análisis de cartera con K2 Horizon.', stack: ['Vanilla JS', 'LocalStorage', 'IFM API'] }
+      { id: 7, cat: 'app', tag: 'Ventas', title: 'CRM Empresarial con IA', desc: 'CRM client-side completo: CRUD de clientes, KPIs, pipeline kanban, historial de actividades, import/export JSON-CSV y chat de análisis con K2 Horizon.', stack: ['Vanilla JS', 'LocalStorage', 'IFM API'] }
     ];
 
     const projModal = document.getElementById('projModal');

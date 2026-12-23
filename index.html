@@ -1,1091 +1,1462 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desarrollo de agentes de IA y sistemas RAG | DEV STUDIOS</title>
-<meta name="description" content="Portfolio profesional de agentes de IA, automatización de procesos e integración de sistemas. Argentina y trabajo remoto.">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://dartxxx.github.io/devstudios-web/">
-<meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="DEV STUDIOS">
-<meta property="og:title" content="DEV STUDIOS | Desarrollo de agentes de IA y sistemas RAG">
-<meta property="og:description" content="Portfolio profesional de agentes de IA, automatización de procesos e integración de sistemas.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://dartxxx.github.io/devstudios-web/">
-<meta property="og:image" content="https://dartxxx.github.io/devstudios-web/assets/logo_3d.png">
-<meta property="og:image:alt" content="DEV STUDIOS - soluciones de inteligencia artificial y automatización">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DEV STUDIOS | Desarrollo de agentes de IA y sistemas RAG">
-<meta name="twitter:description" content="Portfolio técnico de agentes de IA, sistemas RAG y automatización empresarial.">
-<meta name="twitter:image" content="https://dartxxx.github.io/devstudios-web/assets/logo_3d.png">
-<meta name="theme-color" content="#181818">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "DEV STUDIOS",
-  "url": "https://dartxxx.github.io/devstudios-web/",
-  "image": "https://dartxxx.github.io/devstudios-web/assets/logo_3d.png",
-  "description": "Diseño e implementación de agentes de inteligencia artificial y automatizaciones empresariales para procesos administrativos y operativos.",
-  "email": "dar.riall@gmail.com",
-  "telephone": "+5493705266693",
-  "areaServed": ["Argentina", "América Latina"],
-  "availableLanguage": ["Spanish"],
-  "serviceType": ["Agentes de inteligencia artificial", "Automatización empresarial", "Integración de sistemas"]
-}
-</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322d3ee'/%3E%3Cpath d='M24 18 14 32l10 14' fill='none' stroke='%2304222a' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M40 18l10 14-10 14' fill='none' stroke='%2304222a' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M28 48 36 16' fill='none' stroke='%2304222a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/modern.css?v=20261212-orderswarm-always-2">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"¿Reemplazan mi ERP o mis sistemas?","acceptedAnswer":{"@type":"Answer","text":"No buscamos reemplazar tu sistema. Evaluamos las opciones de integración disponibles —API, archivos, correo, WhatsApp Business o planillas— según el software y los permisos de cada empresa. Tu sistema puede seguir siendo la fuente de verdad."}},
-    {"@type":"Question","name":"¿Mi sector no está en la lista. Pueden ayudarme?","acceptedAnswer":{"@type":"Answer","text":"La lista son ejemplos, no un límite. Si tu proceso es repetitivo, involucra documentos o cruza áreas, lo evaluamos."}},
-    {"@type":"Question","name":"¿Necesito tener los datos ordenados?","acceptedAnswer":{"@type":"Answer","text":"El diagnóstico incluye una revisión de calidad de datos y una limpieza mínima antes de automatizar. Si los datos no alcanzan, lo indicamos antes de avanzar."}},
-    {"@type":"Question","name":"¿El agente puede decidir solo?","acceptedAnswer":{"@type":"Answer","text":"No en acciones sensibles. Valida, detecta inconsistencias y prepara borradores. Tu equipo aprueba antes de emitir órdenes, adjudicar proveedores o facturar."}},
-    {"@type":"Question","name":"¿Dónde se guardan los datos?","acceptedAnswer":{"@type":"Answer","text":"La ubicación de los datos, el aislamiento, el cifrado, los respaldos y los roles se definen para cada proyecto según los requisitos y la infraestructura disponible."}},
-    {"@type":"Question","name":"¿Cuánto tarda en verse un resultado?","acceptedAnswer":{"@type":"Answer","text":"El diagnóstico suele llevar entre dos y tres semanas. Un piloto puede planificarse en torno a 30 días; el plazo final depende del alcance, las integraciones y la disponibilidad del equipo."}},
-    {"@type":"Question","name":"¿Qué pasa si no hay un caso viable?","acceptedAnswer":{"@type":"Answer","text":"Se informa y no se avanza al piloto. La recomendación es no implementar una automatización que no aporte valor."}},
-    {"@type":"Question","name":"¿Trabajan fuera de Argentina?","acceptedAnswer":{"@type":"Answer","text":"Sí. Atención remota desde Argentina para empresas de todo el país y LATAM, con reuniones en tu franja horaria."}}
-  ]
-}
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevStudios — Estudio Digital & Suite de Micro-Apps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            display: ['Orbitron', 'IBM Plex Mono', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'DM Sans', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Orbitron', 'IBM Plex Mono', sans-serif; letter-spacing: 0.03em; }
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(129, 140, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(129, 140, 248, 0.08) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .aurora {
+      animation: auroraFloat 14s ease-in-out infinite alternate;
+    }
+    @keyframes auroraFloat {
+      0% { transform: translate(-50%, 0) scale(1); }
+      100% { transform: translate(-46%, 24px) scale(1.08); }
+    }
+    .glass {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(99, 102, 241, 0.14), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .ring-progress { transition: stroke-dashoffset 0.4s ease, stroke 0.3s ease; }
+    input[type="range"] { accent-color: #6366f1; }
+    .toast-enter { animation: toastIn 0.25s cubic-bezier(.16,1,.3,1) forwards; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .md-preview h1 { font-size: 1.45rem; font-weight: 800; margin: 0.4rem 0; }
+    .md-preview h2 { font-size: 1.15rem; font-weight: 700; margin: 0.5rem 0 0.25rem; }
+    .md-preview h3 { font-size: 1rem; font-weight: 700; margin: 0.4rem 0 0.2rem; }
+    .md-preview p { margin: 0.35rem 0; line-height: 1.6; }
+    .md-preview ul { list-style: disc; padding-left: 1.25rem; margin: 0.35rem 0; }
+    .md-preview code { font-family: 'IBM Plex Mono', monospace; font-size: 0.85em; padding: 0.12rem 0.35rem; border-radius: 0.35rem; background: rgba(99,102,241,0.14); color: #818cf8; }
+    .md-preview blockquote { border-left: 3px solid #6366f1; padding-left: 0.75rem; opacity: 0.85; margin: 0.4rem 0; }
+    .md-preview hr { border-color: rgba(148,163,184,0.25); margin: 0.75rem 0; }
+  </style>
 </head>
-<body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<div id="progress" aria-hidden="true"><i></i></div>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#050811] dark:text-slate-100 transition-colors duration-300 selection:bg-indigo-500 selection:text-white overflow-x-hidden">
 
-<div class="nav">
-  <div class="nav-inner">
-    <a class="logo" href="#top">
-      <span class="mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="#04222a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 8 5 14l6 6"/><path d="M17 8l6 6-6 6"/><path d="M17.5 7l-7 14"/></svg></span>
-      <span class="wordmark"><b>DEV</b><span>STUDIOS</span></span>
-    </a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="#optimiza">Cómo optimiza</a>
-      <a href="#sectores">Sectores</a>
-      <a href="#metodo">Método</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#faq">Preguntas</a>
-    </nav>
-    <a class="btn sm" href="#contacto">Contanos tu caso</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="overlay"><span></span><span></span><span></span></button>
-  </div>
-</div>
-
-<div class="overlay" id="overlay">
-  <a href="#optimiza">Cómo optimiza</a>
-  <a href="#sectores">Sectores</a>
-  <a href="#metodo">Método</a>
-  <a href="#proyectos">Proyectos</a>
-  <a href="#faq">Preguntas</a>
-  <a href="#contacto">Contanos tu caso</a>
-</div>
-
-<main id="main">
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">Automatización con IA · Argentina y LATAM</span>
-        <h1>Desarrollo agentes de IA<br>para resolver<br>trabajo real</h1>
-        <p>Diseño y construyo agentes, sistemas RAG y automatizaciones para procesos empresariales. Desde herramientas offline hasta integraciones con APIs, con pruebas, trazabilidad y control humano.</p>
-        <div class="actions">
-          <a class="btn" href="#contacto">Contanos tu caso</a>
-          <a class="btn ghost" href="#optimiza">Ver cómo optimiza</a>
-        </div>
-        <div class="proof">
-          <span><b>RAG:</b> respuestas con fuentes</span>
-          <span><b>Automatización:</b> reglas y herramientas</span>
-          <span><b>Control:</b> acciones sensibles bajo aprobación</span>
-        </div>
-      </div>
-
-      <div class="hero-visual reveal" data-delay="1" aria-label="Order Swarm interactivo con partículas y formas animadas">
-        <div class="visual-top">
-          <span>Order Swarm</span>
-          <span class="visual-status">FORM · ATTRACTOR</span>
-        </div>
-        <canvas class="digital-life" id="digitalLife" aria-hidden="true"></canvas>
-        <div class="visual-caption"><span>2.500 partículas</span><span>Score ladder</span></div>
-        <div class="visual-modes" role="group" aria-label="Cambiar forma del enjambre">
-          <button type="button" data-mode="attractor" aria-pressed="true">Attractor</button>
-          <button type="button" data-mode="pressure-sphere" aria-pressed="false">Pressure sphere</button>
-          <button type="button" data-mode="vortex-ring" aria-pressed="false">Vortex ring</button>
-          <button type="button" id="motionToggle">Pausar</button>
-          <button type="button" id="fullscreenToggle">Pantalla completa</button>
-          <button type="button" id="render2kToggle" aria-pressed="false">2K</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="tagline" id="tagline">
-    <div class="wrap">
-      <p data-words>Contanos qué te quita tiempo. Te decimos si la IA lo puede resolver.</p>
-    </div>
+  <!-- Animated Ambient Background -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="aurora absolute -top-48 left-1/2 w-[900px] h-[520px] rounded-full bg-gradient-to-r from-indigo-600/25 via-violet-500/20 to-cyan-500/20 blur-[130px]"></div>
+    <div class="absolute top-[40%] -right-40 w-[500px] h-[500px] rounded-full bg-fuchsia-600/10 blur-[140px]"></div>
+    <div class="absolute bottom-0 -left-40 w-[520px] h-[520px] rounded-full bg-cyan-500/10 blur-[140px]"></div>
   </div>
 
-  <!-- ---------- Problema ---------- -->
-  <section id="problema">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">El problema</span>
-        <h2>El trabajo que no escala</h2>
-        <p>No importa el rubro: el trabajo administrativo vive en correos, planillas, mensajes y documentos. Cada salto manual cuesta horas, errores y decisiones sin datos.</p>
-      </div>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/70 bg-white/75 dark:bg-[#050811]/75 glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight shrink-0">
+        <span class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </span>
+        <span>Dev<span class="bg-gradient-to-r from-indigo-500 to-cyan-400 bg-clip-text text-transparent">Studios</span></span>
+      </a>
 
-      <div class="compare reveal" id="compare">
-        <div class="col bad">
-          <h3>Hoy, a mano</h3>
-          <ul>
-            <li>Leer y cargar facturas, remitos, actas o certificados.</li>
-            <li>Tomar pedidos por WhatsApp o mail sin formato.</li>
-            <li>Copiar datos de un sistema a otro.</li>
-            <li>Perseguir entregas y proveedores.</li>
-            <li>Armar reportes en planillas.</li>
-            <li>Reconciliar números entre áreas.</li>
-          </ul>
-        </div>
-        <div class="arrow" aria-hidden="true"><i class="ph ph-arrow-right"></i></div>
-        <div class="col good">
-          <h3>Con un agente</h3>
-          <ul>
-            <li>Lectura asistida por IA de documentos digitales, archivo ordenado y búsqueda.</li>
-            <li>Captura estandarizada que valida campos obligatorios.</li>
-            <li>Borradores preparados en tu ERP para aprobar.</li>
-            <li>Seguimiento automático y alertas de desvío.</li>
-            <li>Consolidación diaria o semanal con alertas.</li>
-            <li>Cruce automático con diferencias marcadas.</li>
-          </ul>
-        </div>
-      </div>
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#inicio" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-indigo-500 transition">Inicio</a>
+        <a href="#suite" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-indigo-500 transition">Micro-Apps</a>
+        <a href="#proyectos" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-indigo-500 transition">Proyectos</a>
+        <a href="#capacidades" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-indigo-500 transition">Capacidades</a>
+        <a href="#contacto" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-indigo-500 transition">Contacto</a>
+      </nav>
 
-      <div class="card reveal accent-card">
-        <h3 class="flush">La idea en una frase</h3>
-        <p>No cambiamos tu sistema: le damos ojos, memoria y manos al proceso que hoy depende de personas copiando datos.</p>
+      <div class="flex items-center gap-2">
+        <button id="cmdPaletteBtn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-xs font-medium text-slate-500 dark:text-slate-400 hover:border-indigo-400 hover:text-indigo-500 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+          <span>Comandos</span>
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono">Ctrl K</kbd>
+        </button>
+
+        <button id="themeToggle" type="button" aria-label="Cambiar tema" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-500 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="#suite" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 transition">
+          Abrir Suite
+        </a>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Menú" class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
     </div>
-  </section>
 
-  <!-- ---------- Cómo optimiza ---------- -->
-  <section class="section-alt" id="optimiza">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Cómo optimiza</span>
-        <h2>Miralo trabajar</h2>
-        <p>Un ejemplo del flujo que automatizamos: del remito en papel a la decisión registrada. Se repite con facturas, pedidos, órdenes o certificados.</p>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 px-4 py-3 space-y-1 bg-white/95 dark:bg-[#050811]/95">
+      <a href="#inicio" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Inicio</a>
+      <a href="#suite" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Micro-Apps</a>
+      <a href="#proyectos" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Proyectos</a>
+      <a href="#capacidades" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Capacidades</a>
+      <a href="#contacto" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Contacto</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO VISUAL -->
+    <section id="inicio" class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="pointer-events-none absolute inset-0 bg-grid-pattern opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"></div>
+      <canvas id="neuralCanvas" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm mb-7">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+          </span>
+          <span class="text-slate-600 dark:text-slate-300">DevStudios · Suite de Micro-Apps</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-[68px] font-black tracking-tight leading-[1.03] max-w-4xl mx-auto">
+          Todo lo que usás cada día,
+          <span class="block mt-1 bg-gradient-to-r from-indigo-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
+            en una sola web.
+          </span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+          Diseño web de alto nivel y tres herramientas interactivas rápidas, privadas y listas para usar desde cualquier pantalla.
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#suite" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold text-sm shadow-xl shadow-indigo-500/15 hover:scale-[1.02] transition">
+            Comenzar ahora
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <button id="openCmdFromHero" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white/75 dark:bg-slate-900/60 hover:border-indigo-400 font-semibold text-sm transition">
+            <span>Explorar comandos</span>
+            <kbd class="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-slate-500 dark:text-slate-300">Ctrl K</kbd>
+          </button>
+        </div>
+
+        <!-- Visual Triptych Showcase Cards -->
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto text-left">
+          <button type="button" data-quick="pomodoro" class="quick-launch spotlight-card group p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800/90 bg-white/80 dark:bg-slate-900/65 glass shadow-xl shadow-slate-900/5 dark:shadow-black/40 hover:-translate-y-1.5 hover:border-indigo-400/70 transition duration-300">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-400 text-white flex items-center justify-center shadow-lg shadow-rose-500/25">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="text-xs font-mono font-bold text-rose-500 bg-rose-500/10 px-2.5 py-1 rounded-full">25:00</span>
+            </div>
+            <h3 class="font-bold text-lg group-hover:text-indigo-400 transition">Pomodoro Pro</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Enfoque profundo con audio ambiental de lluvia y metas diarias.</p>
+            <div class="mt-5 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-rose-500 to-orange-400"></div>
+            </div>
+          </button>
+
+          <button type="button" data-quick="password" class="quick-launch spotlight-card group p-6 rounded-3xl border border-indigo-500/40 bg-gradient-to-b from-indigo-500/10 via-white/85 to-white/85 dark:from-indigo-500/15 dark:via-slate-900/75 dark:to-slate-900/75 glass shadow-2xl shadow-indigo-500/10 md:-translate-y-3 hover:-translate-y-4 transition duration-300">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/25">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <span class="text-xs font-mono font-bold text-emerald-500 bg-emerald-500/10 px-2.5 py-1 rounded-full">128 bits</span>
+            </div>
+            <h3 class="font-bold text-lg group-hover:text-indigo-400 transition">Password Vault</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Claves seguras, frases de paso y analizador de fortaleza en vivo.</p>
+            <div class="mt-5 flex gap-1.5">
+              <span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
+              <span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
+              <span class="h-1.5 flex-1 rounded-full bg-emerald-500"></span>
+              <span class="h-1.5 flex-1 rounded-full bg-cyan-400"></span>
+            </div>
+          </button>
+
+          <button type="button" data-quick="workspace" class="quick-launch spotlight-card group p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800/90 bg-white/80 dark:bg-slate-900/65 glass shadow-xl shadow-slate-900/5 dark:shadow-black/40 hover:-translate-y-1.5 hover:border-indigo-400/70 transition duration-300">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+                </svg>
+              </div>
+              <span class="text-xs font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full">Kanban + MD</span>
+            </div>
+            <h3 class="font-bold text-lg group-hover:text-indigo-400 transition">Notas &amp; Kanban</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Tablero visual de tareas y editor Markdown con vista previa real.</p>
+            <div class="mt-5 grid grid-cols-3 gap-1.5">
+              <span class="h-1.5 rounded-full bg-amber-400/80"></span>
+              <span class="h-1.5 rounded-full bg-indigo-500/80"></span>
+              <span class="h-1.5 rounded-full bg-emerald-400/80"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUITE DE MICRO-APPS PRO -->
+    <section id="suite" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-500">Suite Interactiva</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">3 Micro-Apps Pro en un solo lugar</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+            Cada herramienta funciona sin servidor, guarda automáticamente tu progreso en local y tiene atajos rápidos.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="inline-flex p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 shadow-sm overflow-x-auto gap-1">
+          <button type="button" data-tab="pomodoro" class="app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-indigo-600 text-white shadow-md shadow-indigo-500/25">
+            1. Pomodoro Pro
+          </button>
+          <button type="button" data-tab="password" class="app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-500">
+            2. Password Vault
+          </button>
+          <button type="button" data-tab="workspace" class="app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-500">
+            3. Markdown &amp; Kanban
+          </button>
+        </div>
       </div>
 
-      <div class="demo">
-        <div class="console reveal" id="console">
-          <div class="console-bar">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="ttl">agente · demo</span>
-            <div class="console-tabs" role="tablist" aria-label="Escenario de la demo">
-              <button role="tab" aria-selected="true" data-scenario="entregas" type="button">Entregas</button>
-              <button role="tab" aria-selected="false" data-scenario="compras" type="button">Compras</button>
-              <button role="tab" aria-selected="false" data-scenario="docs" type="button">Documentos</button>
+      <!-- Main Panel -->
+      <div class="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#0b1020]/90 glass shadow-2xl shadow-slate-900/5 dark:shadow-black/50 p-5 sm:p-8 lg:p-10">
+
+        <!-- ====================== APP 1: POMODORO PRO ====================== -->
+        <div id="panel-pomodoro" class="app-panel">
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+            <!-- Left: Clock -->
+            <div class="xl:col-span-5 flex flex-col items-center p-6 rounded-2xl bg-slate-100/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+              <div class="inline-flex p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mb-6 gap-1">
+                <button type="button" data-mode="focus" class="pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Enfoque</button>
+                <button type="button" data-mode="short" class="pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition">Corto</button>
+                <button type="button" data-mode="long" class="pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition">Largo</button>
+              </div>
+
+              <div class="relative w-64 h-64 flex items-center justify-center">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 240 240">
+                  <circle cx="120" cy="120" r="106" stroke="currentColor" stroke-width="11" fill="none" class="text-slate-200 dark:text-slate-800" />
+                  <circle id="pomoRing" cx="120" cy="120" r="106" stroke="#6366f1" stroke-width="11" stroke-linecap="round" fill="none" class="ring-progress" stroke-dasharray="666.02" stroke-dashoffset="0" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="pomoTime" class="text-5xl font-black font-mono tabular-nums tracking-tight">25:00</span>
+                  <span id="pomoLabel" class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mt-1.5">Listo para enfocarte</span>
+                </div>
+              </div>
+
+              <div class="mt-6 flex items-center gap-2.5 w-full max-w-xs">
+                <button id="pomoToggle" type="button" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-lg shadow-indigo-500/25 transition">
+                  Iniciar
+                </button>
+                <button id="pomoReset" type="button" class="px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-indigo-400 font-semibold transition text-sm">
+                  Reset
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-3">Tip: pulsá <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">Espacio</kbd> para iniciar/pausar</p>
+            </div>
+
+            <!-- Right: Focus Controls, Ambient Sound & History -->
+            <div class="xl:col-span-7 space-y-6">
+              <!-- Active Task Tag -->
+              <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40">
+                <label for="pomoTaskInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">¿En qué estás trabajando ahora?</label>
+                <input id="pomoTaskInput" type="text" placeholder="Ej: Rediseñar landing page de DevStudios..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+              </div>
+
+              <!-- Daily Goal & Stats -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
+                  <div class="text-xs font-semibold text-indigo-500">Sesiones</div>
+                  <div id="pomoSessions" class="text-3xl font-black mt-1">0</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+                  <div class="text-xs font-semibold text-emerald-500">Minutos hoy</div>
+                  <div id="pomoMinutes" class="text-3xl font-black mt-1">0m</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/20">
+                  <div class="flex items-center justify-between text-xs font-semibold text-cyan-500">
+                    <span>Meta diaria</span>
+                    <span id="pomoGoalText">0/6</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 mt-3 overflow-hidden">
+                    <div id="pomoGoalBar" class="h-full bg-cyan-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ambient Sound Generator (Web Audio API) -->
+              <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sonido ambiental de concentración</span>
+                  <span id="ambientStatus" class="text-xs font-mono text-slate-400">Apagado</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-sound="off" class="ambient-btn py-2 px-3 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">Silencio</button>
+                  <button type="button" data-sound="rain" class="ambient-btn py-2 px-3 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">🌧 Lluvia suave</button>
+                  <button type="button" data-sound="white" class="ambient-btn py-2 px-3 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">🌊 Ruido foco</button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-slate-500">Volumen</span>
+                  <input id="ambientVol" type="range" min="0" max="100" value="35" class="flex-1" />
+                </div>
+              </div>
+
+              <!-- Durations + Log -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Duración (minutos)</div>
+                  <div class="grid grid-cols-3 gap-2">
+                    <label class="text-[11px] font-medium text-slate-500">Enfoque
+                      <input id="durFocus" type="number" min="1" max="90" value="25" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold" />
+                    </label>
+                    <label class="text-[11px] font-medium text-slate-500">Corto
+                      <input id="durShort" type="number" min="1" max="30" value="5" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold" />
+                    </label>
+                    <label class="text-[11px] font-medium text-slate-500">Largo
+                      <input id="durLong" type="number" min="1" max="60" value="15" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Registro reciente</span>
+                    <button id="pomoClearLog" type="button" class="text-[11px] text-rose-500 hover:underline font-semibold">Limpiar</button>
+                  </div>
+                  <ul id="pomoLogList" class="space-y-1.5 max-h-24 overflow-y-auto text-xs"></ul>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="console-body">
-            <div class="log" id="log" aria-live="polite"></div>
-            <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+        </div>
+
+        <!-- ====================== APP 2: PASSWORD VAULT ====================== -->
+        <div id="panel-password" class="app-panel hidden">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 gap-1">
+              <button type="button" data-pwmode="gen" class="pw-subtab px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition">Generador Aleatorio</button>
+              <button type="button" data-pwmode="phrase" class="pw-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">Frase de Paso</button>
+              <button type="button" data-pwmode="analyze" class="pw-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">Analizador en Vivo</button>
+            </div>
+            <span class="text-xs font-mono text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full">100% local · crypto API</span>
           </div>
-          <div class="console-foot">
-            <span class="stamp" id="stamp">Procesando</span>
-            <button class="replay" id="replay" type="button"><i class="ph ph-arrow-clockwise"></i> Repetir</button>
+
+          <!-- Generator & Passphrase Shared Output -->
+          <div id="pwGenArea" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="p-6 rounded-2xl bg-slate-950 text-slate-100 border border-slate-800 shadow-inner">
+                <div class="flex items-center justify-between gap-3">
+                  <div id="pwOutput" class="font-mono text-xl sm:text-2xl font-bold tracking-wide break-all select-all text-cyan-300"></div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button id="pwRefresh" type="button" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition" title="Regenerar">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                      </svg>
+                    </button>
+                    <button id="pwCopy" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">Copiar</button>
+                  </div>
+                </div>
+
+                <div class="mt-5 grid grid-cols-2 gap-4 text-xs">
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span class="text-slate-400">Fortaleza</span>
+                      <span id="pwStrengthLabel" class="font-bold text-emerald-400">Muy fuerte</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                      <div id="pwStrengthBar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-slate-400">Tiempo estimado de crackeo</div>
+                    <div id="pwCrackTime" class="font-mono font-bold text-white mt-0.5">Siglos</div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Bóveda temporal de sesión (clic para copiar)</div>
+                <div id="pwHistory" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-5">
+              <div id="pwRandomOpts" class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-sm font-semibold mb-1.5">
+                    <span>Longitud</span>
+                    <span id="pwLengthVal" class="font-mono text-indigo-500">18</span>
+                  </div>
+                  <input id="pwLength" type="range" min="8" max="64" value="18" class="w-full" />
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 text-sm">
+                  <label class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                    <span>A-Z</span><input id="optUpper" type="checkbox" checked class="w-4 h-4 accent-indigo-600" />
+                  </label>
+                  <label class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                    <span>a-z</span><input id="optLower" type="checkbox" checked class="w-4 h-4 accent-indigo-600" />
+                  </label>
+                  <label class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                    <span>0-9</span><input id="optNumbers" type="checkbox" checked class="w-4 h-4 accent-indigo-600" />
+                  </label>
+                  <label class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                    <span>!@#$</span><input id="optSymbols" type="checkbox" checked class="w-4 h-4 accent-indigo-600" />
+                  </label>
+                </div>
+                <label class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer text-xs font-medium">
+                  <span>Evitar caracteres ambiguos (0, O, l, 1)</span>
+                  <input id="optNoAmbiguous" type="checkbox" class="w-4 h-4 accent-indigo-600" />
+                </label>
+              </div>
+
+              <div id="pwPhraseOpts" class="hidden space-y-4">
+                <div>
+                  <div class="flex justify-between text-sm font-semibold mb-1.5">
+                    <span>Cantidad de palabras</span>
+                    <span id="phraseWordsVal" class="font-mono text-indigo-500">4</span>
+                  </div>
+                  <input id="phraseWords" type="range" min="3" max="7" value="4" class="w-full" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1.5">Separador</label>
+                  <select id="phraseSep" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+                    <option value="-">Guion (-)</option>
+                    <option value="_">Guion bajo (_)</option>
+                    <option value=".">Punto (.)</option>
+                    <option value=" ">Espacio</option>
+                  </select>
+                </div>
+                <label class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer text-xs font-medium">
+                  <span>Agregar número al final</span>
+                  <input id="phraseNum" type="checkbox" checked class="w-4 h-4 accent-indigo-600" />
+                </label>
+              </div>
+
+              <button id="pwGenerateBtn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white font-bold shadow-lg shadow-indigo-500/20 transition">
+                Generar nueva clave segura
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Password Analyzer -->
+          <div id="pwAnalyzeArea" class="hidden max-w-2xl mx-auto space-y-5 py-4">
+            <div>
+              <h3 class="text-xl font-bold">Analizador de seguridad en vivo</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Escribí cualquier contraseña para verificar su entropía y recomendaciones (no se envía a ningún lado).</p>
+            </div>
+            <input id="analyzeInput" type="text" placeholder="Probá una contraseña acá..." class="w-full px-4 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-lg focus:outline-none focus:border-indigo-500" />
+            <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold">Nivel de protección: <strong id="anLevel" class="text-slate-400">—</strong></span>
+                <span id="anCrack" class="text-xs font-mono text-indigo-500">0 bits</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div id="anBar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div id="anChecks" class="grid grid-cols-2 gap-2 text-xs"></div>
+            </div>
           </div>
         </div>
 
-        <div class="demo-side">
-          <div class="mini reveal" data-delay="1">
-            <div class="big" data-count="100" data-suffix="%">0%</div>
-            <b>de las acciones sensibles con aprobación humana</b>
-            <span>El agente prepara. Tu equipo decide.</span>
+        <!-- ====================== APP 3: MARKDOWN & KANBAN ====================== -->
+        <div id="panel-workspace" class="app-panel hidden">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 gap-1">
+              <button type="button" data-wsmode="kanban" class="ws-subtab px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition">Tablero Kanban</button>
+              <button type="button" data-wsmode="markdown" class="ws-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">Editor Markdown</button>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Autoguardado instantáneo en tu navegador</span>
           </div>
-          <div class="mini reveal" data-delay="2">
-            <div class="big" data-count="5">0</div>
-            <b>pasos registrados por cada acción</b>
-            <span>Entrada, salida, fecha, aprobador y resultado.</span>
+
+          <!-- KANBAN BOARD -->
+          <div id="wsKanban" class="space-y-6">
+            <form id="kanbanForm" class="flex flex-col sm:flex-row gap-2.5">
+              <input id="kanbanInput" type="text" placeholder="Nueva tarea para el tablero..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+              <select id="kanbanPriority" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-medium">
+                <option value="alta">Prioridad Alta</option>
+                <option value="media" selected>Prioridad Media</option>
+                <option value="baja">Prioridad Baja</option>
+              </select>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition shrink-0">
+                + Añadir tarea
+              </button>
+            </form>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-500">Por hacer</span>
+                  <span id="cntTodo" class="text-xs font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500">0</span>
+                </div>
+                <div id="colTodo" class="space-y-2.5 min-h-[180px]"></div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">En progreso</span>
+                  <span id="cntDoing" class="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500">0</span>
+                </div>
+                <div id="colDoing" class="space-y-2.5 min-h-[180px]"></div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-500">Completado</span>
+                  <span id="cntDone" class="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500">0</span>
+                </div>
+                <div id="colDone" class="space-y-2.5 min-h-[180px]"></div>
+              </div>
+            </div>
           </div>
-          <div class="mini reveal" data-delay="3">
-            <div class="big">0</div>
-            <b>migraciones de ERP</b>
-            <span>Nos conectamos a lo que ya usás.</span>
+
+          <!-- MARKDOWN EDITOR -->
+          <div id="wsMarkdown" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-3 space-y-3">
+              <button id="newNoteBtn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">+ Nueva nota</button>
+              <div id="notesSidebar" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+            </div>
+            <div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex flex-col">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Markdown</span>
+                  <span id="mdStats" class="text-[11px] font-mono text-slate-400">0 palabras</span>
+                </div>
+                <textarea id="mdInput" class="flex-1 min-h-[290px] w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-xs leading-relaxed focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Vista previa</span>
+                  <div class="flex gap-2">
+                    <button id="copyMdBtn" type="button" class="text-[11px] text-indigo-500 hover:underline font-semibold">Copiar</button>
+                    <button id="delNoteBtn" type="button" class="text-[11px] text-rose-500 hover:underline font-semibold">Eliminar</button>
+                  </div>
+                </div>
+                <div id="mdPreview" class="md-preview flex-1 min-h-[290px] p-4 rounded-2xl bg-slate-100/70 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-sm overflow-y-auto"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ---------- Beneficios ---------- -->
-  <section id="beneficios">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Beneficios</span>
-        <h2>Lo que gana tu equipo</h2>
-        <p>Menos tiempo en tareas repetitivas, menos errores y decisiones con evidencia.</p>
-      </div>
-      <div class="stats">
-        <div class="stat reveal"><div class="v">3</div><div class="k">etapas: diagnóstico, piloto y escala.</div></div>
-        <div class="stat reveal" data-delay="1"><div class="v">30</div><div class="k">días como referencia para planificar un piloto, según alcance.</div></div>
-        <div class="stat reveal" data-delay="2"><div class="v">100%</div><div class="k">de las acciones sensibles con aprobación humana registrada.</div></div>
-        <div class="stat reveal" data-delay="3"><div class="v">0</div><div class="k">reemplazos de ERP como objetivo: integrar antes que migrar.</div></div>
-      </div>
-      <div class="cards three">
-        <div class="card reveal"><div class="ico" aria-hidden="true"><i class="ph ph-clock"></i></div><h3>Más tiempo para lo importante</h3><p>El agente se come la captura, el cruce y la preparación. Tu equipo se queda con las excepciones y la estrategia.</p></div>
-        <div class="card reveal" data-delay="1"><div class="ico" aria-hidden="true"><i class="ph ph-shield-check"></i></div><h3>Menos errores</h3><p>Validación de campos, topes y reglas de negocio antes de que el dato llegue al sistema.</p></div>
-        <div class="card reveal" data-delay="2"><div class="ico" aria-hidden="true"><i class="ph ph-list-checks"></i></div><h3>Todo trazable</h3><p>Cada acción con usuario, fecha y aprobador en una bitácora exportable para auditoría.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- Calculadora ---------- -->
-  <section id="ahorro">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Calculadora</span>
-        <h2>¿Cuánto te cuesta el trabajo manual?</h2>
-        <p>Mové los valores y mirá el número. Es una estimación ilustrativa: el ahorro real se mide en el diagnóstico.</p>
-      </div>
-      <div class="roi reveal">
-        <div class="roi-controls">
-          <div class="range">
-            <label for="rDocs">Documentos o pedidos por mes <output id="oDocs" for="rDocs">600</output></label>
-            <input id="rDocs" type="range" min="100" max="5000" step="50" value="600">
-          </div>
-          <div class="range">
-            <label for="rMin">Minutos por documento <output id="oMin" for="rMin">8</output></label>
-            <input id="rMin" type="range" min="1" max="30" step="1" value="8">
-          </div>
-          <div class="range">
-            <label for="rCost">Costo por hora (USD) <output id="oCost" for="rCost">12</output></label>
-            <input id="rCost" type="range" min="5" max="50" step="1" value="12">
-          </div>
-          <small class="tiny">Supuesto de referencia: 60% del trabajo repetitivo se puede automatizar. No es una promesa de resultado.</small>
+    <!-- SHOWCASE / PROJECTS WITH FILTER -->
+    <section id="proyectos" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-500">Portafolio</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">Proyectos destacados</h2>
         </div>
-        <div class="roi-result" aria-live="polite">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-pfilter="all" class="proj-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition">Todos</button>
+          <button type="button" data-pfilter="web" class="proj-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Web</button>
+          <button type="button" data-pfilter="app" class="proj-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Apps</button>
+          <button type="button" data-pfilter="tool" class="proj-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Herramientas</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- BENTO CAPABILITIES -->
+    <section id="capacidades" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-violet-500">Estándar DevStudios</span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">Diseñado para impresionar y rendir</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="spotlight-card md:col-span-2 p-7 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60">
+          <div class="text-xs font-bold text-indigo-500 uppercase tracking-wider mb-2">Arquitectura Zero-Bloat</div>
+          <h3 class="text-2xl font-bold">Velocidad extrema en cualquier pantalla</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-xl leading-relaxed">
+            Sin frameworks pesados ni dependencias innecesarias. Todo corre directo en el navegador del usuario con transiciones suaves, soporte para modo oscuro/claro y publicación instantánea en GitHub Pages.
+          </p>
+        </div>
+        <div class="spotlight-card p-7 rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-indigo-600 to-violet-700 text-white">
+          <div class="text-xs font-bold text-indigo-200 uppercase tracking-wider mb-2">Atajos de teclado</div>
+          <h3 class="text-2xl font-bold">Flujo estilo Raycast</h3>
+          <p class="text-sm text-indigo-100 mt-2 leading-relaxed">
+            Navegá por toda la web, cambiá de micro-app o alterná el tema con <kbd class="px-1.5 py-0.5 rounded bg-white/20 font-mono">Ctrl+K</kbd>.
+          </p>
+        </div>
+        <div class="spotlight-card p-7 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60">
+          <div class="text-xs font-bold text-emerald-500 uppercase tracking-wider mb-2">Privacidad total</div>
+          <h3 class="text-xl font-bold">Tus datos no salen</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+            Contraseñas, notas y tareas viven únicamente en tu navegador mediante APIs locales seguras.
+          </p>
+        </div>
+        <div class="spotlight-card md:col-span-2 p-7 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <div class="big" id="roiYear">US$ 11.520</div>
-            <div class="lbl">costo estimado del trabajo manual por año</div>
+            <div class="text-xs font-bold text-cyan-500 uppercase tracking-wider mb-2">Deploy en 1 minuto</div>
+            <h3 class="text-xl font-bold">Listo para GitHub Pages</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Reemplazá tu <code class="font-mono text-indigo-500">index.html</code> y hacé push. Sin paso de compilación.</p>
           </div>
-          <div class="rows">
-            <div class="row"><span>Horas por mes</span><b id="roiHours">80 h</b></div>
-            <div class="row"><span>Costo por mes</span><b id="roiMonth">US$ 960</b></div>
-            <div class="row"><span>Ahorro potencial por año (60%)</span><b id="roiSave" style="color:var(--green)">US$ 6.912</b></div>
-          </div>
+          <button id="copyDeployBtn2" type="button" class="px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm hover:opacity-90 transition shrink-0">
+            Copiar comandos git
+          </button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ---------- Sectores ---------- -->
-  <section class="section-alt" id="sectores">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Alcance</span>
-        <h2>Una misma base, adaptada a cada sector</h2>
-        <p>La arquitectura es la misma: capturar información, entenderla, cruzarla y preparar la acción. Cambia el proceso, los documentos y el sistema de cada empresa.</p>
-      </div>
-      <div class="sector-toolbar reveal">
-        <label for="sectorSearch">Filtrar sectores o procesos</label>
-        <input id="sectorSearch" type="search" placeholder="Ej: salud, remitos, conciliación…" autocomplete="off">
-      </div>
-      <div class="sectors" id="sectorGrid">
-        <div class="sector reveal"><h3>Logística y transporte</h3><p><span class="ex">Dolor:</span> pedidos dispersos, remitos en papel, conciliación tardía.<br><span class="ex">Agente:</span> POD digital, seguimiento y conciliación con la orden de compra.</p></div>
-        <div class="sector reveal" data-delay="1"><h3>Comercio y distribución</h3><p><span class="ex">Dolor:</span> stock sin control, precios desactualizados, cotizaciones a mano.<br><span class="ex">Agente:</span> reposición, listas de precios y cotizador multi ítem.</p></div>
-        <div class="sector reveal" data-delay="2"><h3>Industria y energía</h3><p><span class="ex">Dolor:</span> partes diarios, remitos, órdenes de compra y reportes manuales.<br><span class="ex">Agente:</span> captura de campo, compras y reportes operativos.</p></div>
-        <div class="sector reveal"><h3>Servicios profesionales</h3><p><span class="ex">Dolor:</span> presupuestos, facturación y contratos en carpetas sueltas.<br><span class="ex">Agente:</span> presupuestos estandarizados, documentación ordenada y recordatorios.</p></div>
-        <div class="sector reveal" data-delay="1"><h3>Salud y bienestar</h3><p><span class="ex">Dolor:</span> admisión, certificados y obra social con carga manual.<br><span class="ex">Agente:</span> lectura de documentación, verificaciones y archivo trazable.</p></div>
-        <div class="sector reveal" data-delay="2"><h3>Educación y capacitación</h3><p><span class="ex">Dolor:</span> legajos, certificados y notas en planillas.<br><span class="ex">Agente:</span> generación y control de certificados, reportes y asistencia.</p></div>
-        <div class="sector reveal"><h3>Construcción e inmobiliaria</h3><p><span class="ex">Dolor:</span> certificaciones de obra, actas y compras por correo.<br><span class="ex">Agente:</span> control de certificaciones, órdenes y documentación de obra.</p></div>
-        <div class="sector reveal" data-delay="1"><h3>Administración y sector público</h3><p><span class="ex">Dolor:</span> expedientes, altas y reportes con doble carga.<br><span class="ex">Agente:</span> clasificación documental, control de datos y tableros.</p></div>
-        <div class="sector reveal" data-delay="2"><h3>PyMEs y emprendedores</h3><p><span class="ex">Dolor:</span> todo se calcula a mano en Excel o en el teléfono.<br><span class="ex">Agente:</span> micro apps offline de IVA, sueldos, márgenes e inventario.</p></div>
-      </div>
-      <p class="sector-empty" id="sectorEmpty" hidden>No hay una coincidencia. Buscá otro término o contanos tu proceso.</p>
-      <div class="card reveal accent-card">
-        <h3 class="flush">¿No está tu sector?</h3>
-        <p>Es lo esperable: cada empresa es distinta. Si el proceso es repetitivo, involucra documentos o cruza áreas, lo evaluamos. Escribinos y te decimos con franqueza si hay una oportunidad real.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- Método ---------- -->
-  <section id="metodo">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Metodología</span>
-        <h2>Tres etapas, empezando por lo acotado</h2>
-        <p>No arrancamos con un proyecto de un año. Elegimos un proceso, lo medimos y recién después escalamos.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal">
-          <div class="n">01</div>
-          <h3>Diagnóstico</h3>
-          <p>Dos a tres semanas: entrevistas con los referentes, mapa de procesos candidatos y priorización por impacto y factibilidad. Te llevás un informe con el caso recomendado y el retorno estimado.</p>
-          <div class="tags"><span>Informe ejecutivo</span><span>Mapa de procesos</span><span>Matriz de prioridad</span></div>
+    <!-- CONTACT -->
+    <section id="contacto" class="max-w-7xl mx-auto px-4 sm:px-6 pb-24 pt-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/65 p-6 sm:p-10 shadow-xl">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-500">Contacto</span>
+          <h2 class="text-3xl font-black tracking-tight">¿Tenés una idea o proyecto?</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Contame qué querés construir —una web moderna, una herramienta interna o una app rápida— y te respondo con una propuesta concreta.
+          </p>
+          <div class="pt-2 space-y-2 text-sm">
+            <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Disponible para proyectos nuevos
+            </div>
+            <button id="copyRepoUrl" type="button" class="inline-flex items-center gap-2 text-indigo-500 font-semibold hover:underline">
+              github.io/devstudios-web (copiar URL)
+            </button>
+            <a href="mailto:dar.riall@gmail.com" class="flex items-center gap-2 text-indigo-500 font-semibold hover:underline">
+              dar.riall@gmail.com
+            </a>
+            <a href="https://github.com/dartxxx" target="_blank" rel="noopener" class="flex items-center gap-2 text-indigo-500 font-semibold hover:underline">
+              github.com/dartxxx
+            </a>
+          </div>
         </div>
-        <div class="step reveal" data-delay="1">
-          <div class="n">02</div>
-          <h3>Piloto</h3>
-          <p>Como referencia, planificamos un piloto de hasta 30 días, con usuarios y alcance acordados, ajustes periódicos y métricas contra una línea base. Si no hay caso viable, te lo decimos y no avanzamos.</p>
-          <div class="tags"><span>Agente en producción</span><span>Tablero</span><span>Bitácora</span></div>
-        </div>
-        <div class="step reveal" data-delay="2">
-          <div class="n">03</div>
-          <h3>Escala</h3>
-          <p>Si el piloto valida, se suman módulos sobre la misma base: documentos, compras, entregas, reportes o coordinación de turnos.</p>
-          <div class="tags"><span>Módulos</span><span>Soporte</span><span>Hoja de ruta</span></div>
-        </div>
-      </div>
 
-      <div class="cards three margin-top-200">
-        <div class="card reveal"><h3 class="flush">Un responsable</h3><p>Una persona con disponibilidad real para responder dudas y aprobar.</p></div>
-        <div class="card reveal" data-delay="1"><h3 class="flush">Accesos de lectura</h3><p>A los datos o sistemas del proceso elegido. Nada más.</p></div>
-        <div class="card reveal" data-delay="2"><h3 class="flush">Media hora por semana</h3><p>Para revisar avances y decidir ajustes con nosotros.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- Seguridad ---------- -->
-  <section class="section-alt" id="seguridad">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Confianza</span>
-        <h2>Seguridad, control y trazabilidad</h2>
-        <p>Pensado para las áreas de Tecnología y Administración que necesitan saber quién hizo qué, cuándo y con qué dato.</p>
-      </div>
-      <div class="cards">
-        <div class="card reveal"><h3 class="flush">Permisos mínimos</h3><p>Cada agente opera solo con las credenciales del proceso asignado. Lectura donde alcanza.</p></div>
-        <div class="card reveal" data-delay="1"><h3 class="flush">Bitácora auditable</h3><p>Cada entrada, salida, fecha UTC y aprobador queda registrado y se puede exportar.</p></div>
-        <div class="card reveal" data-delay="2"><h3 class="flush">Datos resguardados</h3><p>La arquitectura de cada proyecto define dónde se procesan y almacenan los datos, los permisos, el cifrado y los respaldos. Estos controles se documentan y validan antes de poner cada solución en producción.</p></div>
-        <div class="card reveal" data-delay="3"><h3 class="flush">Acceso controlado</h3><p>Los roles, la autenticación corporativa y el doble factor se definen y validan según la infraestructura y los requisitos de cada implementación.</p></div>
-      </div>
-
-      <div class="sec-head reveal margin-top-400">
-        <h2>Cómo se gobierna una acción sensible</h2>
-      </div>
-      <div class="gov">
-        <div class="g reveal"><b>1. Detecta</b>El agente ve una acción posible: enviar, emitir, pagar, adjudicar.<span class="who">Agente</span></div>
-        <div class="g reveal" data-delay="1"><b>2. Valida</b>Datos, reglas de negocio, topes y documentos.<span class="who">Agente</span></div>
-        <div class="g reveal" data-delay="2"><b>3. Prepara</b>El borrador con la evidencia adjunta.<span class="who">Agente</span></div>
-        <div class="g reveal" data-delay="3"><b>4. Aprueba</b>Tu equipo revisa y acepta, o rechaza con motivo.<span class="who">Tu equipo</span></div>
-        <div class="g reveal" data-delay="4"><b>5. Ejecuta</b>Registra usuario, fecha, aprobador y resultado.<span class="who">Sistema</span></div>
-      </div>
-      <div class="cards margin-top-200">
-        <div class="card reveal"><h3 class="flush">Cumplimiento</h3><p>Diseñamos los procesos considerando la Ley 25.326 y buenas prácticas de seguridad inspiradas en ISO/IEC 27001. Esto no implica una certificación ISO ni reemplaza una evaluación legal o de seguridad específica.</p></div>
-        <div class="card reveal" data-delay="1"><h3 class="flush">Privacidad por diseño</h3><p>El agente no necesita acceso total: usa lo mínimo necesario y solo lectura donde alcanza.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- Capacidades ---------- -->
-  <section id="capacidades">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Capacidades</span>
-        <h2>Qué se puede automatizar</h2>
-        <p>Se activan por etapas, según lo que el diagnóstico priorice. No hace falta todo: hace falta lo que mueve la aguja en tu operación.</p>
-      </div>
-      <div class="cards">
-        <div class="card reveal"><div class="ico" aria-hidden="true"><i class="ph ph-file-text"></i></div><h3>Documentos</h3><p>Facturas, remitos, actas, certificados y partes diarios: lectura asistida por IA de documentos digitales, archivo ordenado, búsqueda y exportación.</p></div>
-        <div class="card reveal" data-delay="1"><div class="ico" aria-hidden="true"><i class="ph ph-truck"></i></div><h3>Entregas y POD</h3><p>Prueba de entrega digital con foto, hora y ubicación; conciliación contra orden y remito; alertas antes de facturar.</p></div>
-        <div class="card reveal" data-delay="2"><div class="ico" aria-hidden="true"><i class="ph ph-package"></i></div><h3>Compras</h3><p>Solicitudes completas, pedidos de cotización a proveedores, comparación de condiciones y borrador de orden de compra.</p></div>
-        <div class="card reveal" data-delay="3"><div class="ico" aria-hidden="true"><i class="ph ph-chart-bar"></i></div><h3>Reportes</h3><p>Consolidación diaria o semanal de operación, finanzas o mantenimiento, con alertas por umbral.</p></div>
-        <div class="card reveal"><div class="ico" aria-hidden="true"><i class="ph ph-warning-circle"></i></div><h3>Excepciones</h3><p>Bandeja única con responsable, prioridad y fecha para todo lo que no entra en la regla.</p></div>
-        <div class="card reveal" data-delay="1"><div class="ico" aria-hidden="true"><i class="ph ph-clock"></i></div><h3>Coordinación</h3><p>Pendientes entre turnos o áreas con responsable y fecha, para que nada se pierda en el traspaso.</p></div>
-      </div>
-
-      <div class="metrics">
-        <div class="metric reveal"><h3>Operación</h3><ul><li>Tiempo por tarea.</li><li>Errores y demoras.</li><li>Documentos completos.</li></ul></div>
-        <div class="metric reveal" data-delay="1"><h3>Administración y compras</h3><ul><li>Días del ciclo.</li><li>Reingresos evitados.</li><li>Documentos conciliados.</li></ul></div>
-        <div class="metric reveal" data-delay="2"><h3>Personas</h3><ul><li>Horas liberadas.</li><li>Usuarios activos.</li><li>Aprobaciones trazadas.</li></ul></div>
-      </div>
-
-      <div class="card reveal margin-top-200">
-        <h3 class="flush">Un punto de entrada simple: micro apps offline</h3>
-        <p>Además de los agentes, desarrollamos herramientas de bolsillo que funcionan sin internet ni instalación: IVA, sueldos, márgenes, inventario, fechas y conversiones. También construimos cotizadores B2B y aplicaciones internas adaptadas a cada operación. Las demostraciones se presentan de forma privada.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- Proyecto demostrable ---------- -->
-  <section id="proyectos">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Producto propio</span>
-        <h2>Proyectos y productos desarrollados</h2>
-        <p>Experiencia aplicada en productos propios y soluciones para procesos reales. Las demostraciones completas y el detalle técnico se comparten en entrevistas o presentaciones privadas.</p>
-      </div>
-      <div class="cards">
-        <article class="card reveal">
-          <div class="ico" aria-hidden="true"><i class="ph ph-file-text"></i></div>
-          <h3 class="flush">Cotizador B2B offline</h3>
-          <p>Herramienta comercial para preparar presupuestos con varios productos y reglas de cálculo configurables, pensada para agilizar tareas de venta y administración.</p>
-          <p><strong>Presentación:</strong> demostración privada disponible para entrevistas y reuniones con clientes.</p>
-        </article>
-
-        <article class="card reveal" data-delay="1">
-          <div class="ico" aria-hidden="true"><i class="ph ph-magnifying-glass"></i></div>
-          <h3 class="flush">Agente empresarial con IA</h3>
-          <p>Asistente documental que consulta información interna y genera respuestas respaldadas por sus fuentes, con supervisión humana en los pasos sensibles.</p>
-          <p><strong>Presentación:</strong> demostración técnica y detalles de implementación disponibles de forma privada.</p>
-        </article>
-        <article class="card reveal" data-delay="1">
-          <div class="ico" aria-hidden="true"><i class="ph ph-kanban"></i></div>
-          <h3 class="flush">Desarrollo orientado al proceso</h3>
-          <p>Partimos de una tarea real, definimos qué información entra, qué reglas deben respetarse y qué resultado necesita el equipo.</p>
-          <ul>
-            <li>Alcance y criterios de aceptación claros.</li>
-            <li>Pruebas antes de poner en uso.</li>
-            <li>Supervisión humana en acciones sensibles.</li>
-            <li>Documentación de límites y funciones pendientes.</li>
-          </ul>
-          <p><a class="inline-cta" href="#contacto">Contarnos un proceso para automatizar →</a></p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- FAQ ---------- -->
-  <section class="section-alt" id="faq">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">Preguntas</span>
-        <h2>Antes de escribirnos</h2>
-      </div>
-      <div class="faq">
-        <details class="reveal"><summary>¿Reemplazan mi ERP o mis sistemas?<span class="plus" aria-hidden="true">+</span></summary><div class="a">No buscamos reemplazar tu sistema. Evaluamos las opciones de integración disponibles —API, archivos, correo, WhatsApp Business o planillas— según el software y los permisos de cada empresa. Tu sistema puede seguir siendo la fuente de verdad.</div></details>
-        <details class="reveal"><summary>¿Mi sector no está en la lista. Pueden ayudarme?<span class="plus" aria-hidden="true">+</span></summary><div class="a">La lista son ejemplos, no un límite. Si tu proceso es repetitivo, involucra documentos o cruza áreas, lo evaluamos. Contanos el caso y te respondemos con franqueza.</div></details>
-        <details class="reveal"><summary>¿Necesito tener los datos ordenados?<span class="plus" aria-hidden="true">+</span></summary><div class="a">Es lo habitual que no lo estén. El diagnóstico incluye una revisión de calidad de datos y una limpieza mínima antes de automatizar. Si los datos no alcanzan, te lo decimos antes de avanzar.</div></details>
-        <details class="reveal"><summary>¿El agente puede decidir solo?<span class="plus" aria-hidden="true">+</span></summary><div class="a">No en acciones sensibles. Valida, detecta inconsistencias y prepara borradores. Tu equipo aprueba antes de emitir órdenes, adjudicar proveedores o facturar.</div></details>
-        <details class="reveal"><summary>¿Dónde se guardan los datos?<span class="plus" aria-hidden="true">+</span></summary><div class="a">La ubicación de los datos, el aislamiento, el cifrado, los respaldos y los roles se definen para cada proyecto según los requisitos y la infraestructura disponible.</div></details>
-        <details class="reveal"><summary>¿Cuánto tarda en verse un resultado?<span class="plus" aria-hidden="true">+</span></summary><div class="a">Como referencia, el diagnóstico suele llevar 2 a 3 semanas. Un piloto puede planificarse en torno a 30 días; el plazo real depende del alcance, las integraciones y la disponibilidad del equipo. El escalado depende de los resultados y de tu decisión.</div></details>
-        <details class="reveal"><summary>¿Qué pasa si no hay un caso viable?<span class="plus" aria-hidden="true">+</span></summary><div class="a">Te lo decimos y no avanzamos al piloto. Te quedás con el informe, el mapa de procesos y la priorización. Preferimos eso a venderte algo que no rinde.</div></details>
-        <details class="reveal"><summary>¿Trabajan fuera de Argentina?<span class="plus" aria-hidden="true">+</span></summary><div class="a">Sí. Atención remota desde Argentina para empresas de todo el país y LATAM, con reuniones en tu franja horaria.</div></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- Contacto ---------- -->
-  <section id="contacto">
-    <div class="wrap contact">
-      <div class="reveal">
-        <div class="sec-head" style="margin-bottom:24px">
-          <span class="kicker">Contacto</span>
-          <h2>Contanos tu caso</h2>
-          <p>No hace falta que tengas todo claro. Con estos datos podemos evaluar si hay una oportunidad concreta.</p>
-        </div>
-        <form class="form" id="contactForm" novalidate>
-          <div class="field" id="f-name">
-            <label for="name">Nombre</label>
-            <input id="name" name="name" autocomplete="name" placeholder="Tu nombre">
-            <span class="err">Escribí tu nombre.</span>
-          </div>
-          <div class="field" id="f-email">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.com">
-            <span class="err">Ingresá un email válido.</span>
-          </div>
-          <div class="field" id="f-company">
-            <label for="company">Empresa</label>
-            <input id="company" name="company" autocomplete="organization" placeholder="Nombre de la empresa">
-            <span class="err">Escribí el nombre de la empresa.</span>
-          </div>
-          <div class="field" id="f-process">
-            <label for="process">¿Qué proceso querés mejorar?</label>
-            <input id="process" name="process" placeholder="Ej: carga de remitos y órdenes de compra">
-            <span class="err">Contanos en una línea qué querés resolver.</span>
-          </div>
-          <div class="field" id="f-volume">
-            <label for="volume">Volumen aproximado (opcional)</label>
-            <input id="volume" name="volume" placeholder="Ej: 800 documentos por mes">
-          </div>
-          <div class="field" id="f-systems">
-            <label for="systems">Sistemas que usás (opcional)</label>
-            <input id="systems" name="systems" placeholder="Ej: Tango, Excel, Gmail">
-          </div>
-          <button class="btn" type="submit">Enviar consulta</button>
-          <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+        <form id="contactForm" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input id="cName" type="text" required placeholder="Tu nombre" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+          <input id="cEmail" type="email" required placeholder="Tu email" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+          <textarea id="cMsg" rows="4" required placeholder="Contame brevemente sobre tu proyecto..." class="sm:col-span-2 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+          <button type="submit" class="sm:col-span-2 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white font-bold shadow-lg shadow-indigo-500/25 transition">
+            Enviar consulta (demo local)
+          </button>
         </form>
       </div>
-      <aside class="contact-side reveal">
-        <div class="item"><div><b>Email</b><span><a href="mailto:dar.riall@gmail.com">dar.riall@gmail.com</a></span></div></div>
-        <div class="item"><div><b>Teléfono / WhatsApp</b><span><a href="https://wa.me/5493705266693" target="_blank" rel="noopener">+54 9 370 526 6693</a></span></div></div>
-        <div class="item"><div><b>Sitio</b><span><a href="https://dartxxx.github.io/devstudios-web/" target="_blank" rel="noopener">dartxxx.github.io/devstudios-web</a></span></div></div>
-        <div class="item"><div><b>Base operativa</b><span>Argentina · cobertura nacional y LATAM</span></div></div>
-        <div class="item"><div><b>Primer contacto</b><span>Contanos tu necesidad y coordinamos una evaluación inicial</span></div></div>
-      </aside>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
 
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <div class="brandline"><span class="mark"><svg viewBox="0 0 28 28" width="18" height="18" fill="none" stroke="#04222a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 8 5 14l6 6"/><path d="M17 8l6 6-6 6"/><path d="M17.5 7l-7 14"/></svg></span>DEV STUDIOS</div>
-        <div style="margin-top:8px">Argentina · cobertura remota nacional y LATAM · +54 9 370 526 6693</div>
-      </div>
-      <div style="display:flex;gap:24px;flex-wrap:wrap">
-        <a href="#optimiza">Cómo optimiza</a>
-        <a href="#sectores">Sectores</a>
-        <a href="#metodo">Método</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#faq">Preguntas</a>
-        <a href="#contacto">Contacto</a>
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p>© <span id="year"></span> <strong class="text-slate-800 dark:text-slate-200">DevStudios</strong> · Dario Rial. Plataforma v3.0.</p>
+      <div class="flex items-center gap-6">
+        <a href="#suite" class="hover:text-indigo-500 transition">Micro-Apps</a>
+        <a href="#proyectos" class="hover:text-indigo-500 transition">Proyectos</a>
+        <a href="#contacto" class="hover:text-indigo-500 transition">Contacto</a>
       </div>
     </div>
-    <div class="legal">
-      <details>
-        <summary>Privacidad y términos</summary>
-        <p>Los datos que enviás por el formulario se usan solo para responder tu consulta. No se comparten con terceros. Las cotizaciones del sitio son informativas y no constituyen oferta vinculante: el alcance y los términos finales se formalizan por acuerdo escrito. Este sitio no usa cookies de rastreo.</p>
-      </details>
-      <div style="margin-top:16px">© <span id="year">2026</span> DEV STUDIOS. Todos los derechos reservados.</div>    </div>
+  </footer>
+
+  <!-- COMMAND PALETTE MODAL -->
+  <div id="cmdModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-24 px-4 bg-black/60 glass">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-700 bg-slate-900 text-slate-100 shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-800">
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+        <input id="cmdSearch" type="text" placeholder="Buscar acción o micro-app..." class="flex-1 bg-transparent text-sm focus:outline-none" />
+        <button id="cmdClose" type="button" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 hover:text-white">ESC</button>
+      </div>
+      <div id="cmdList" class="p-2 max-h-72 overflow-y-auto space-y-1"></div>
+    </div>
   </div>
-</footer>
 
-<button class="chat-launch" id="chatLaunch" type="button" aria-expanded="false" aria-controls="chatPanel">
-  <span class="dot" aria-hidden="true"></span> ¿Hablamos?
-</button>
-<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat con el asistente de DEV STUDIOS" aria-hidden="true">
-  <div class="chat-head">
-    <div class="av" aria-hidden="true"><i class="ph ph-robot"></i></div>
-    <div><b>Asistente DEV STUDIOS</b><span id="chatStatus">en línea · ventas y consultas</span></div>
-    <button class="x" id="chatClose" type="button" aria-label="Cerrar chat"><i class="ph ph-x"></i></button>
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="projModal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/65 glass">
+    <div class="w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="pmTag" class="text-xs font-bold uppercase tracking-wider text-indigo-500"></span>
+          <h3 id="pmTitle" class="text-2xl font-black mt-1"></h3>
+        </div>
+        <button id="pmClose" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-rose-500 transition">✕</button>
+      </div>
+      <p id="pmDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div id="pmStack" class="flex flex-wrap gap-2 pt-1"></div>
+      <div class="pt-3 flex justify-end">
+        <button id="pmAction" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">Cerrar vista previa</button>
+      </div>
+    </div>
   </div>
-  <div class="chat-body" id="chatBody" role="log" aria-live="polite" aria-label="Conversación"></div>
-  <div class="chips" id="chatChips"></div>
-  <form class="chat-input" id="chatForm">
-    <input id="chatText" autocomplete="off" placeholder="Escribí tu consulta…" aria-label="Mensaje">
-    <button type="submit" aria-label="Enviar mensaje"><i class="ph ph-paper-plane-tilt"></i></button>
-  </form>
-</div>
 
-<script>
-(function(){
-  'use strict';
-  var reduce = false; // Animaciones siempre activas en este sitio.
+  <!-- TOASTS -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  document.getElementById('year').textContent = String(new Date().getFullYear());
+  <script>
+    // Safe storage
+    const saveLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const loadLocal = (k, f) => { try { const r = localStorage.getItem(k); return r !== null ? JSON.parse(r) : f; } catch (e) { return f; } };
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
-  /* ---------- Barra de progreso ---------- */
-  var progBar = document.querySelector('#progress i');
-  var ticking = false;
-  function onScroll(){
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function(){
-      var h = document.documentElement.scrollHeight - window.innerHeight;
-      var p = h > 0 ? (window.scrollY / h) * 100 : 0;
-      progBar.style.width = Math.min(Math.max(p, 0), 100) + '%';
-      ticking = false;
-    });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ---------- Tilt 3D del cubo con el mouse ---------- */
-  var heroEl = document.getElementById('top');
-  var cubeWrap = document.querySelector('.logo3d');
-  if (heroEl && cubeWrap && !reduce) {
-    heroEl.addEventListener('mousemove', function(e){
-      var r = heroEl.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - .5;
-      var y = (e.clientY - r.top) / r.height - .5;
-      cubeWrap.style.setProperty('--ty', (x * 20).toFixed(1) + 'deg');
-      cubeWrap.style.setProperty('--tx', (-y * 14).toFixed(1) + 'deg');
-    });
-    heroEl.addEventListener('mouseleave', function(){
-      cubeWrap.style.setProperty('--ty', '0deg');
-      cubeWrap.style.setProperty('--tx', '0deg');
-    });
-  }
-
-  /* ---------- Efecto al pasar el puntero en tarjetas ---------- */
-  document.querySelectorAll('.card, .sector, .stat, .metric, .mini').forEach(function(el){
-    el.classList.add('tilt');
-    el.addEventListener('mousemove', function(e){
-      var r = el.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - .5;
-      var y = (e.clientY - r.top) / r.height - .5;
-      el.style.transform = 'perspective(800px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 5).toFixed(2) + 'deg) translateY(-2px)';
-    });
-    el.addEventListener('mouseleave', function(){
-      el.classList.add('leaving');
-      el.style.transform = '';
-      setTimeout(function(){ el.classList.remove('leaving'); }, 700);
-    });
-  });
-
-  /* ---------- Brillo en botones ---------- */
-  document.querySelectorAll('.btn').forEach(function(b){
-    var s = document.createElement('span');
-    s.className = 'shine';
-    s.setAttribute('aria-hidden', 'true');
-    b.appendChild(s);
-  });
-
-  /* ---------- Menú móvil ---------- */
-  var btn = document.getElementById('menuBtn');
-  function closeMenu(){ document.body.classList.remove('menu-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú'); }
-  btn.addEventListener('click', function(){
-    var open = document.body.classList.toggle('menu-open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-  });
-  document.querySelectorAll('#overlay a').forEach(function(a){ a.addEventListener('click', closeMenu); });
-
-  /* ---------- Reveal ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    reveals.forEach(function(el){ el.classList.add('in'); });
-    document.querySelectorAll('.step').forEach(function(el){ el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          if (e.target.classList.contains('step')) e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-    reveals.forEach(function(el){ io.observe(el); });
-  }
-
-  /* ---------- Comparativa ---------- */
-  var compare = document.getElementById('compare');
-  if (compare) {
-    if (reduce || !('IntersectionObserver' in window)) compare.classList.add('in');
-    else {
-      var ioC = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if (e.isIntersecting) { compare.classList.add('in'); ioC.disconnect(); } });
-      }, { threshold: 0.2 });
-      ioC.observe(compare);
+    // Toast
+    function showToast(msg) {
+      const c = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast-enter pointer-events-auto px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-2xl border border-slate-700/40 dark:border-slate-200';
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; setTimeout(() => el.remove(), 250); }, 2400);
     }
-  }
 
-  /* ---------- Tagline palabra por palabra ---------- */
-  var tagP = document.querySelector('[data-words]');
-  function activateWords(){
-    if (!tagP) return;
-    tagP.querySelectorAll('.w').forEach(function(s){ s.classList.add('on'); });
-  }
-  if (tagP) {
-    var words = tagP.textContent.trim().split(/\s+/);
-    tagP.textContent = '';
-    words.forEach(function(w, ix){
-      var s = document.createElement('span');
-      s.className = 'w';
-      s.textContent = w + (ix < words.length - 1 ? ' ' : '');
-      s.style.transitionDelay = Math.min(ix * 55, 900) + 'ms';
-      tagP.appendChild(s);
-    });
-    if (reduce || !('IntersectionObserver' in window)) {
-      tagP.querySelectorAll('.w').forEach(function(s){ s.classList.add('on'); });
-    } else {
-      var io2 = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if (e.isIntersecting) {
-            activateWords();
-            io2.disconnect();
-          }
-        });
-      }, { threshold: 0.35 });
-      io2.observe(tagP);
+    function copyText(text, msg = 'Copiado al portapapeles') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
     }
-    // Si el usuario salta con un enlace a una sección posterior, la frase quedó atrás: la activamos igual.
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){
-      a.addEventListener('click', function(){
-        setTimeout(function(){
-          if (tagP.getBoundingClientRect().bottom < 0) activateWords();
-        }, 700);
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Error al copiar'); }
+      ta.remove();
+    }
+
+    // Spotlight mouse glow
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
       });
     });
-  }
 
-  /* ---------- Contadores ---------- */
-  function animateCount(el){
-    var target = Number(el.getAttribute('data-count'));
-    var suffix = el.getAttribute('data-suffix') || '';
-    if (reduce) { el.textContent = target + suffix; return; }
-    var start = null;
-    function frame(ts){
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / 1100, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-  var counters = document.querySelectorAll('[data-count]');
-  if (counters.length) {
-    if (reduce || !('IntersectionObserver' in window)) counters.forEach(animateCount);
-    else {
-      var ioN = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if (e.isIntersecting) { animateCount(e.target); ioN.unobserve(e.target); } });
-      }, { threshold: 0.5 });
-      counters.forEach(function(el){ ioN.observe(el); });
-    }
-  }
-
-  /* ---------- Consola animada ---------- */
-  var SCENARIOS = {
-    entregas: {
-      stamp: 'Conciliado',
-      lines: [
-        { k: 'in',    t: 'Recibí un remito del chofer.' },
-        { k: 'read',  t: 'Leí número, fecha, monto y receptor.' },
-        { k: 'read',  t: 'Lo crucé con la orden de compra OC 1042.' },
-        { k: 'warn',  t: 'Detecté una diferencia de $ 12.400.' },
-        { k: 'in',    t: 'Preparé la excepción con la evidencia.' },
-        { k: 'human', t: 'Esperando aprobación humana…' },
-        { k: 'ok',    t: 'Aprobado por M. Gómez. Registrado en la bitácora.' },
-        { k: 'ok',    t: 'Listo para facturar. Sin reingreso manual.' }
-      ]
-    },
-    compras: {
-      stamp: 'OC preparada',
-      lines: [
-        { k: 'in',    t: 'Recibí una solicitud de compra.' },
-        { k: 'read',  t: 'Validé código, especificación y urgencia.' },
-        { k: 'in',    t: 'Envié el pedido de cotización a 5 proveedores.' },
-        { k: 'read',  t: 'Comparé precio, plazo y certificaciones.' },
-        { k: 'warn',  t: 'Una oferta está 18% arriba del histórico.' },
-        { k: 'in',    t: 'Preparé el borrador de orden de compra.' },
-        { k: 'human', t: 'Esperando aprobación humana…' },
-        { k: 'ok',    t: 'Aprobado. Orden registrada en el ERP.' }
-      ]
-    },
-    docs: {
-      stamp: 'Archivado',
-      lines: [
-        { k: 'in',    t: 'Recibí una factura en PDF.' },
-        { k: 'read',  t: 'Extraje CUIT, fecha, importe y CAE.' },
-        { k: 'read',  t: 'La crucé con el remito y la orden de compra.' },
-        { k: 'ok',    t: 'Coincide todo: importe, cantidad y proveedor.' },
-        { k: 'in',    t: 'La archivé y actualicé el sistema.' },
-        { k: 'human', t: 'Esperando aprobación humana…' },
-        { k: 'ok',    t: 'Aprobado por tesorería.' },
-        { k: 'ok',    t: 'Lista para pago.' }
-      ]
-    }
-  };
-  var current = 'entregas';
-  var LOG = SCENARIOS[current].lines;
-  var logEl = document.getElementById('log');
-  var barEl = document.getElementById('bar');
-  var stampEl = document.getElementById('stamp');
-  var consoleEl = document.getElementById('console');
-  var replayBtn = document.getElementById('replay');
-  var runToken = 0, running = false;
-
-  function addLine(line){
-    var d = document.createElement('div');
-    d.className = 'line ' + line.k;
-    var tick = document.createElement('span');
-    tick.className = 'tick';
-    tick.textContent = line.k === 'human' ? '…' : '✓';
-    var txt = document.createElement('span');
-    txt.className = 'txt';
-    txt.textContent = line.t;
-    d.appendChild(tick); d.appendChild(txt);
-    logEl.appendChild(d);
-  }
-  function runConsole(){
-    if (running) return;
-    running = true;
-    var my = ++runToken;
-    logEl.textContent = '';
-    barEl.style.width = '0%';
-    stampEl.classList.remove('done');
-    stampEl.textContent = 'Procesando';
-    if (reduce) {
-      LOG.forEach(addLine);
-      barEl.style.width = '100%';
-      stampEl.classList.add('done');
-      stampEl.textContent = SCENARIOS[current].stamp;
-      running = false;
-      return;
-    }
-    var i = 0;
-    (function next(){
-      if (my !== runToken) return;
-      if (i >= LOG.length) {
-        stampEl.classList.add('done');
-        stampEl.textContent = SCENARIOS[current].stamp;
-        running = false;
-        return;
-      }
-      addLine(LOG[i]);
-      i++;
-      barEl.style.width = Math.round(i / LOG.length * 100) + '%';
-      setTimeout(next, (LOG[i - 1] && LOG[i - 1].k === 'human') ? 1400 : 900);
-    })();
-  }
-  if (consoleEl) {
-    replayBtn.addEventListener('click', function(){
-      if (running) { runToken++; running = false; }
-      runConsole();
-    });
-    document.querySelectorAll('.console-tabs button').forEach(function(b){
-      b.addEventListener('click', function(){
-        document.querySelectorAll('.console-tabs button').forEach(function(x){
-          x.setAttribute('aria-selected', x === b ? 'true' : 'false');
-        });
-        current = b.getAttribute('data-scenario');
-        LOG = SCENARIOS[current].lines;
-        runToken++; running = false;
-        runConsole();
-      });
-    });
-    if (reduce || !('IntersectionObserver' in window)) runConsole();
-    else {
-      var ioD = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if (e.isIntersecting) { runConsole(); ioD.disconnect(); } });
-      }, { threshold: 0.35 });
-      ioD.observe(consoleEl);
-    }
-  }
-
-  /* ---------- Calculadora de ahorro ---------- */
-  var rDocs = document.getElementById('rDocs');
-  if (rDocs) {
-    var rMin = document.getElementById('rMin'), rCost = document.getElementById('rCost');
-    var oDocs = document.getElementById('oDocs'), oMin = document.getElementById('oMin'), oCost = document.getElementById('oCost');
-    var roiHours = document.getElementById('roiHours'), roiMonth = document.getElementById('roiMonth');
-    var roiYear = document.getElementById('roiYear'), roiSave = document.getElementById('roiSave');
-    var nf0 = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 });
-    var nf1 = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 });
-    var money0 = function(n){ return 'US$ ' + nf0.format(Math.round(n)); };
-    var updateRoi = function(){
-      var docs = +rDocs.value, mins = +rMin.value, cost = +rCost.value;
-      oDocs.textContent = docs; oMin.textContent = mins; oCost.textContent = cost;
-      var hours = docs * mins / 60;
-      var month = hours * cost;
-      var year = month * 12;
-      roiHours.textContent = nf1.format(hours) + ' h';
-      roiMonth.textContent = money0(month);
-      roiYear.textContent = money0(year);
-      roiSave.textContent = money0(year * .6);
+    // Init basics
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const htmlEl = document.documentElement;
+    if (loadLocal('ds_theme', 'dark') === 'light') htmlEl.classList.remove('dark');
+    const toggleTheme = () => {
+      htmlEl.classList.toggle('dark');
+      saveLocal('ds_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      showToast(htmlEl.classList.contains('dark') ? 'Modo oscuro activado' : 'Modo claro activado');
     };
-    [rDocs, rMin, rCost].forEach(function(el){
-      el.addEventListener('input', updateRoi);
-      el.addEventListener('change', updateRoi);
-    });
-    updateRoi();
-  }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 
-  /* ---------- Formulario ---------- */
-  var form = document.getElementById('contactForm');
-  var status = document.getElementById('formStatus');
-  function setInvalid(id, bad){
-    var f = document.getElementById('f-' + id);
-    if (f) f.classList.toggle('invalid', bad);
-    return !bad;
-  }
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var name = document.getElementById('name').value.trim();
-    var email = document.getElementById('email').value.trim();
-    var company = document.getElementById('company').value.trim();
-    var process = document.getElementById('process').value.trim();
-    var volume = document.getElementById('volume').value.trim();
-    var systems = document.getElementById('systems').value.trim();
-    var ok = true;
-    ok = setInvalid('name', !name) && ok;
-    ok = setInvalid('email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) && ok;
-    ok = setInvalid('company', !company) && ok;
-    ok = setInvalid('process', !process) && ok;
-    if (!ok) { status.textContent = 'Revisá los campos marcados.'; return; }
-    var subject = 'Consulta IA: ' + company;
-    var body = 'Nombre: ' + name + '\nEmail: ' + email + '\nEmpresa: ' + company + '\nProceso: ' + process +
-      (volume ? '\nVolumen: ' + volume : '') + (systems ? '\nSistemas: ' + systems : '');
-    status.textContent = 'Abriendo tu correo con la consulta lista…';
-    window.location.href = 'mailto:dar.riall@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  });
-  form.addEventListener('input', function(e){
-    var f = e.target.closest('.field');
-    if (f) f.classList.remove('invalid');
-  });
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-  /* ---------- Chat comercial con base de datos ---------- */
-  var chatLaunch = document.getElementById('chatLaunch');
-  if (chatLaunch) {
-    var chatPanel = document.getElementById('chatPanel');
-    var chatBody = document.getElementById('chatBody');
-    var chatChips = document.getElementById('chatChips');
-    var chatForm = document.getElementById('chatForm');
-    var chatText = document.getElementById('chatText');
-    var chatCloseBtn = document.getElementById('chatClose');
-    var PHONE = '+54 9 370 526 6693';
-    var TEL = 'tel:+5493705266693';
-    var WA = 'https://wa.me/5493705266693';
-    var MAIL = 'mailto:dar.riall@gmail.com';
-    var chatOpened = false, lastTopic = null, llmReady = false, history = [];
+    const deployCmd = 'git add index.html && git commit -m "Rediseño DevStudios v3 Pro" && git push';
+    document.getElementById('copyDeployBtn2').addEventListener('click', () => copyText(deployCmd, 'Comando git copiado'));
+    document.getElementById('copyRepoUrl').addEventListener('click', () => copyText('https://dartxxx.github.io/devstudios-web/', 'URL copiada'));
 
-    var KB = [
-      { tags: ['documento','documentos','factura','facturas','remito','remitos','pdf','ocr','acta','certificado','archivo','papel'], topic: 'documentos',
-        answer: 'Procesamos documentos digitales compatibles con IA: organizamos la información, facilitamos la búsqueda y preparamos datos para exportar a tu ERP. ¿Cuántos documentos manejás por mes?',
-        chips: ['Menos de 500', '500 a 2.000', 'Más de 2.000'] },
-      { tags: ['compra','compras','proveedor','proveedores','cotizacion','cotización','rfq','orden','oc','abastecimiento'], topic: 'compras',
-        answer: 'Automatizamos el ciclo de compras: solicitudes completas, pedidos de cotización a proveedores homologados, comparación con historial y borrador de orden de compra en tu ERP. ¿Usás algún ERP hoy?',
-        chips: ['Tango', 'Bejerman', 'SAP', 'Otro'] },
-      { tags: ['entrega','entregas','pod','chofer','camion','transporte','logistica','logística','seguimiento'], topic: 'entregas',
-        answer: 'Digitalizamos la prueba de entrega: foto del remito con fecha, hora y ubicación, conciliación contra la orden de compra y alertas antes de facturar. ¿Cuántas entregas tenés por mes?',
-        chips: ['Hasta 500', '500 a 2.000', 'Más de 2.000'] },
-      { tags: ['cotizacion','cotización','presupuesto','presupuestos','ventas','cotizador'], topic: 'cotizaciones',
-        answer: 'Armamos cotizadores con varios ítems, descuentos, IVA, historial e impresión. La demostración se comparte en una presentación privada. ¿Querés coordinarla?',
-        chips: ['Sí, mostrame', 'Ya la vi'] },
-      { tags: ['precio','precios','cuesta','cuanto','cuánto','tarifa','inversion','inversión','plata','sale'], topic: 'precio',
-        answer: 'Se cotiza por proceso y alcance, no por hora. No publico precios porque dependen de la integración y el volumen, pero el diagnóstico es un monto fijo y chico: si no hay caso viable, no se avanza.',
-        chips: ['Quiero el diagnóstico', 'Prefiero más info'] },
-      { tags: ['dato','datos','seguridad','privacidad','servidor','nube','cloud','confidencial','iso','ley'], topic: 'seguridad',
-        answer: 'La seguridad se define por proyecto: permisos mínimos, controles de acceso, trazabilidad y resguardo de datos. Consideramos la Ley 25.326 y buenas prácticas inspiradas en ISO/IEC 27001, sin afirmar una certificación.',
-        chips: ['Me interesa', 'Tengo dudas de datos'] },
-      { tags: ['tiempo','tarda','demora','cuando','cuándo','plazo','entrega'], topic: 'tiempo',
-        answer: 'Como referencia, diagnóstico de 2 a 3 semanas y piloto planificado en torno a 30 días. Los plazos y usuarios de prueba se acuerdan según el alcance.',
-        chips: ['Sí, agendemos', 'Primero quiero entender'] },
-      { tags: ['erp','sistema','integracion','integración','api','tango','sap','bejerman','odoo','excel'], topic: 'erp',
-        answer: 'No reemplazamos tu ERP. Evaluamos la integración posible por API, archivos, correo, WhatsApp Business o planillas. La compatibilidad con Tango, Bejerman, SAP, Odoo u otro sistema se confirma caso por caso.',
-        chips: ['Uso Tango', 'Uso otro', 'No tengo ERP'] },
-      { tags: ['sector','sectores','industria','comercio','salud','educacion','educación','construccion','construcción','pyme','público','publico'], topic: 'sectores',
-        answer: 'Trabajamos con cualquier sector: logística, comercio, industria, servicios, salud, educación, construcción, sector público y PyMEs. La base es la misma; cambia el proceso.',
-        chips: ['Mi caso es distinto', 'Te cuento mi proceso'] },
-      { tags: ['micro','microapp','microapps','calculadora','calculadoras','apps'], topic: 'microapps',
-        answer: 'Desarrollamos micro apps offline en español para tareas concretas y un cotizador B2B. Consultanos por las herramientas disponibles y las opciones de adaptación para tu equipo.',
-        chips: ['Quiero ver el cotizador', 'Me interesa licenciarlas'] },
-      { tags: ['quien','quién','devstudios','dev','estudio','empresa','vos','usted','experiencia'], topic: 'empresa',
-        answer: 'DEV STUDIOS es un estudio de software e IA que brinda atención remota en Argentina y LATAM. Construimos producto propio y agentes a medida para empresas.',
-        chips: ['Ver servicios', 'Hablar con alguien'] }
+    // Main Suite Tabs
+    function switchAppTab(name, scroll = false) {
+      document.querySelectorAll('.app-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('panel-' + name);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.app-tab').forEach(btn => {
+        const active = btn.dataset.tab === name;
+        btn.className = active
+          ? 'app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-indigo-600 text-white shadow-md shadow-indigo-500/25'
+          : 'app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-500';
+      });
+      if (scroll) document.getElementById('suite').scrollIntoView({ behavior: 'smooth' });
+    }
+    document.querySelectorAll('.app-tab').forEach(b => b.addEventListener('click', () => switchAppTab(b.dataset.tab)));
+    document.querySelectorAll('.quick-launch').forEach(b => b.addEventListener('click', () => switchAppTab(b.dataset.quick, true)));
+
+    // ==========================
+    // COMMAND PALETTE (Ctrl + K)
+    // ==========================
+    const cmdModal = document.getElementById('cmdModal');
+    const cmdSearch = document.getElementById('cmdSearch');
+    const cmdList = document.getElementById('cmdList');
+    const commands = [
+      { label: 'Abrir Pomodoro Pro', hint: 'Enfoque + audio', run: () => switchAppTab('pomodoro', true) },
+      { label: 'Abrir Password Vault', hint: 'Generador + analizador', run: () => switchAppTab('password', true) },
+      { label: 'Abrir Markdown & Kanban', hint: 'Notas + tablero', run: () => switchAppTab('workspace', true) },
+      { label: 'Cambiar tema (Claro / Oscuro)', hint: 'Apariencia', run: toggleTheme },
+      { label: 'Ver proyectos destacados', hint: 'Portafolio', run: () => document.getElementById('proyectos').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Copiar comando git push', hint: 'Deploy', run: () => copyText(deployCmd, 'Comando git copiado') },
+      { label: 'Ir a Contacto', hint: 'Formulario', run: () => document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' }) }
     ];
 
-    function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
-    function fmtBot(t){
-      return esc(t)
-        .replace(/\{\{PHONE\}\}/g, '<a href="' + TEL + '">' + PHONE + '</a>')
-        .replace(/\{\{WA\}\}/g, '<a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a>')
-        .replace(/\{\{MAIL\}\}/g, '<a href="' + MAIL + '">dar.riall@gmail.com</a>');
-    }
-    function addMsg(text, who){
-      var d = document.createElement('div');
-      d.className = 'msg ' + who;
-      if (who === 'bot') d.innerHTML = fmtBot(text);
-      else d.textContent = text;
-      chatBody.appendChild(d);
-      chatBody.scrollTop = chatBody.scrollHeight;
-      return d;
-    }
-    function setChips(list){
-      chatChips.textContent = '';
-      (list || []).forEach(function(label){
-        var b = document.createElement('button');
+    function renderCommands(q = '') {
+      const f = commands.filter(c => (c.label + ' ' + c.hint).toLowerCase().includes(q.toLowerCase()));
+      cmdList.innerHTML = '';
+      if (!f.length) {
+        cmdList.innerHTML = '<div class="p-4 text-xs text-slate-400 text-center">Sin resultados</div>';
+        return;
+      }
+      f.forEach(c => {
+        const b = document.createElement('button');
         b.type = 'button';
-        b.textContent = label;
-        b.addEventListener('click', function(){ send(label); });
-        chatChips.appendChild(b);
+        b.className = 'w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm hover:bg-indigo-600/20 text-left transition';
+        b.innerHTML = `<span>${esc(c.label)}</span><span class="text-[11px] text-slate-400">${esc(c.hint)}</span>`;
+        b.addEventListener('click', () => { cmdModal.classList.add('hidden'); c.run(); });
+        cmdList.appendChild(b);
       });
     }
-    function closeSale(){
-      return 'Perfecto. Para verlo en concreto, hablá directo con Darío: {{PHONE}} ({{WA}}) o {{MAIL}}. Contale brevemente qué necesitás y coordinamos el siguiente paso.';
-    }
-    function normalize(s){
-      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    }
-    function localReply(text){
-      var t = normalize(text), best = null, bestScore = 0;
-      KB.forEach(function(entry){
-        var score = 0;
-        entry.tags.forEach(function(tag){ if (t.indexOf(normalize(tag)) > -1) score += normalize(tag).length; });
-        if (score > bestScore) { bestScore = score; best = entry; }
-      });
-      var closeIntent = /(precio|cuesta|cuanto|contrat|quiero|interesa|pasame|hablar|llamar|telefono|whatsapp|contacto|empezar|arrancar|comprar|agend)/.test(t);
-      var affirm = /^(si|dale|ok|okay|bueno|claro|perfecto|de una|mostrame)/.test(t);
-      if (best && (best.topic === 'precio' || best.topic === 'tiempo')) {
-        lastTopic = best.topic;
-        return { text: best.answer + '\n\n' + closeSale(), chips: ['Quiero el diagnóstico', 'Prefiero más info'] };
-      }
-      if (best) {
-        lastTopic = best.topic;
-        return { text: best.answer, chips: best.chips };
-      }
-      if (closeIntent || (affirm && lastTopic)) {
-        return { text: closeSale(), chips: ['Quiero el diagnóstico', 'Escribir por mail'] };
-      }
-      return { text: 'No tengo eso en mi base todavía. Puedo contarte de documentos, compras, entregas, cotizaciones, seguridad o tiempos.', chips: ['Documentos', 'Compras', 'Entregas', 'Seguridad', 'Tiempos'] };
-    }
-    function send(text){
-      text = String(text || '').trim();
-      if (!text) return;
-      addMsg(text, 'user');
-      history.push({ role: 'user', content: text });
-      chatText.value = '';
-      setChips([]);
-      var typing = document.createElement('div');
-      typing.className = 'msg bot';
-      typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
-      chatBody.appendChild(typing);
-      chatBody.scrollTop = chatBody.scrollHeight;
-      var finish = function(reply){
-        typing.remove();
-        addMsg(reply.text, 'bot');
-        history.push({ role: 'assistant', content: reply.text });
-        setChips(reply.chips || []);
-      };
-      if (llmReady) {
-        fetch('api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: history.slice(-12) })
-        })
-          .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-          .then(function(d){ var local = localReply(text); finish({ text: d.reply || local.text, chips: local.chips }); })
-          .catch(function(){ finish(localReply(text)); });
-      } else {
-        setTimeout(function(){ finish(localReply(text)); }, 420);
-      }
-    }
-    function openChat(){
-      chatPanel.classList.add('open');
-      chatPanel.setAttribute('aria-hidden', 'false');
-      chatLaunch.setAttribute('aria-expanded', 'true');
-      chatLaunch.style.display = 'none';
-      if (!chatOpened) {
-        chatOpened = true;
-        addMsg('Hola 👋 Soy el asistente de DEV STUDIOS. ¿Qué querés automatizar?', 'bot');
-        setChips(['Documentos', 'Compras', 'Entregas', 'Cotizaciones', 'Hablar con Darío']);
-        // Solo probamos el proxy de IA cuando corremos en el servidor local (chat_server.js, puerto 8787).
-        if (location.port === '8787') {
-          fetch('api/health', { method: 'GET' })
-            .then(function(r){ llmReady = r.ok; })
-            .catch(function(){ llmReady = false; });
+    const openCmd = () => { cmdModal.classList.remove('hidden'); cmdSearch.value = ''; renderCommands(); setTimeout(() => cmdSearch.focus(), 40); };
+    document.getElementById('cmdPaletteBtn').addEventListener('click', openCmd);
+    document.getElementById('openCmdFromHero').addEventListener('click', openCmd);
+    document.getElementById('cmdClose').addEventListener('click', () => cmdModal.classList.add('hidden'));
+    cmdModal.addEventListener('click', e => { if (e.target === cmdModal) cmdModal.classList.add('hidden'); });
+    cmdSearch.addEventListener('input', () => renderCommands(cmdSearch.value));
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      if (e.key === 'Escape') { cmdModal.classList.add('hidden'); projModal.classList.add('hidden'); }
+      if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        if (!document.getElementById('panel-pomodoro').classList.contains('hidden')) {
+          e.preventDefault();
+          document.getElementById('pomoToggle').click();
         }
       }
-      chatText.focus();
+    });
+
+    // ==========================
+    // APP 1: POMODORO PRO
+    // ==========================
+    const CIRC = 2 * Math.PI * 106;
+    const pomoRing = document.getElementById('pomoRing');
+    const pomoTime = document.getElementById('pomoTime');
+    const pomoLabel = document.getElementById('pomoLabel');
+    const pomoToggle = document.getElementById('pomoToggle');
+    const durFocus = document.getElementById('durFocus');
+    const durShort = document.getElementById('durShort');
+    const durLong = document.getElementById('durLong');
+    const pomoTaskInput = document.getElementById('pomoTaskInput');
+    const pomoLogList = document.getElementById('pomoLogList');
+
+    let pomoMode = 'focus', pomoInterval = null;
+    let pomoData = loadLocal('ds_pomo_pro', { sessions: 0, minutes: 0, log: [] });
+    let pomoTotal = 25 * 60, pomoLeft = pomoTotal;
+
+    function getDur(m) {
+      return (m === 'focus' ? Math.max(1, +durFocus.value || 25) : m === 'short' ? Math.max(1, +durShort.value || 5) : Math.max(1, +durLong.value || 15)) * 60;
     }
-    function closeChat(){
-      chatPanel.classList.remove('open');
-      chatPanel.setAttribute('aria-hidden', 'true');
-      chatLaunch.setAttribute('aria-expanded', 'false');
-      chatLaunch.style.display = '';
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = f; o.type = 'sine';
+          g.gain.setValueAtTime(0.06, now + i * 0.12);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.4);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + i * 0.12); o.stop(now + i * 0.12 + 0.4);
+        });
+      } catch (e) {}
     }
-    chatLaunch.addEventListener('click', openChat);
-    chatCloseBtn.addEventListener('click', closeChat);
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && chatPanel.classList.contains('open')) closeChat(); });
-    chatForm.addEventListener('submit', function(e){ e.preventDefault(); send(chatText.value); });
-  }
-})();
-</script>
-<script src="assets/redesign.js?v=20261212-orderswarm-always-2" defer></script>
-<script src="assets/digital-life.js?v=20261212-orderswarm-always-2" defer></script>
+
+    function renderPomo() {
+      const m = String(Math.floor(pomoLeft / 60)).padStart(2, '0');
+      const s = String(pomoLeft % 60).padStart(2, '0');
+      pomoTime.textContent = `${m}:${s}`;
+      const prog = pomoTotal ? (pomoTotal - pomoLeft) / pomoTotal : 0;
+      pomoRing.style.strokeDashoffset = (CIRC * (1 - prog)).toFixed(2);
+      pomoRing.style.stroke = pomoMode === 'focus' ? '#6366f1' : pomoMode === 'short' ? '#10b981' : '#06b6d4';
+      document.getElementById('pomoSessions').textContent = pomoData.sessions;
+      document.getElementById('pomoMinutes').textContent = `${pomoData.minutes}m`;
+      document.getElementById('pomoGoalText').textContent = `${Math.min(pomoData.sessions, 6)}/6`;
+      document.getElementById('pomoGoalBar').style.width = `${Math.min(100, (pomoData.sessions / 6) * 100)}%`;
+
+      pomoLogList.innerHTML = '';
+      if (!pomoData.log.length) {
+        pomoLogList.innerHTML = '<li class="text-slate-400">Sin sesiones todavía.</li>';
+      } else {
+        pomoData.log.slice(0, 6).forEach(entry => {
+          const li = document.createElement('li');
+          li.className = 'flex justify-between gap-2 text-slate-600 dark:text-slate-300';
+          li.innerHTML = `<span class="truncate">✓ ${esc(entry.task)}</span><span class="font-mono text-slate-400 shrink-0">${esc(entry.time)}</span>`;
+          pomoLogList.appendChild(li);
+        });
+      }
+    }
+
+    function setPomoMode(mode) {
+      clearInterval(pomoInterval); pomoInterval = null;
+      pomoToggle.textContent = 'Iniciar';
+      pomoMode = mode; pomoTotal = getDur(mode); pomoLeft = pomoTotal;
+      pomoLabel.textContent = mode === 'focus' ? 'Listo para enfocarte' : 'Listo para descansar';
+      document.querySelectorAll('.pomo-mode').forEach(b => {
+        b.className = b.dataset.mode === mode
+          ? 'pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
+          : 'pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition';
+      });
+      renderPomo();
+    }
+    document.querySelectorAll('.pomo-mode').forEach(b => b.addEventListener('click', () => setPomoMode(b.dataset.mode)));
+    [durFocus, durShort, durLong].forEach(i => i.addEventListener('change', () => { if (!pomoInterval) { pomoTotal = getDur(pomoMode); pomoLeft = pomoTotal; renderPomo(); } }));
+
+    pomoToggle.addEventListener('click', () => {
+      if (pomoInterval) {
+        clearInterval(pomoInterval); pomoInterval = null;
+        pomoToggle.textContent = 'Continuar'; pomoLabel.textContent = 'En pausa';
+      } else {
+        pomoToggle.textContent = 'Pausar'; pomoLabel.textContent = pomoMode === 'focus' ? 'Enfoque activo' : 'Descansando';
+        pomoInterval = setInterval(() => {
+          pomoLeft--;
+          if (pomoLeft <= 0) {
+            clearInterval(pomoInterval); pomoInterval = null; playChime();
+            if (pomoMode === 'focus') {
+              pomoData.sessions += 1;
+              pomoData.minutes += Math.round(pomoTotal / 60);
+              const t = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+              pomoData.log.unshift({ task: pomoTaskInput.value.trim() || 'Bloque de enfoque', time: t });
+              saveLocal('ds_pomo_pro', pomoData);
+              showToast('¡Sesión completada y registrada!');
+              setPomoMode('short');
+            } else {
+              showToast('¡Descanso terminado!');
+              setPomoMode('focus');
+            }
+          } else renderPomo();
+        }, 1000);
+      }
+    });
+    document.getElementById('pomoReset').addEventListener('click', () => setPomoMode(pomoMode));
+    document.getElementById('pomoClearLog').addEventListener('click', () => {
+      pomoData = { sessions: 0, minutes: 0, log: [] };
+      saveLocal('ds_pomo_pro', pomoData); renderPomo(); showToast('Registro limpiado');
+    });
+
+    // Ambient noise (Web Audio API)
+    let ambCtx = null, ambGain = null, ambSource = null;
+    function stopAmbient() {
+      if (ambSource) { try { ambSource.stop(); } catch (e) {} ambSource = null; }
+      document.getElementById('ambientStatus').textContent = 'Apagado';
+    }
+    function startAmbient(type) {
+      stopAmbient();
+      if (type === 'off') return;
+      try {
+        ambCtx = ambCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const len = ambCtx.sampleRate * 2;
+        const buf = ambCtx.createBuffer(1, len, ambCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          if (type === 'rain') { data[i] = (last + 0.04 * white) / 1.04; last = data[i]; data[i] *= 3; }
+          else data[i] = white * 0.4;
+        }
+        const src = ambCtx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const filter = ambCtx.createBiquadFilter();
+        filter.type = 'lowpass'; filter.frequency.value = type === 'rain' ? 900 : 1800;
+        ambGain = ambCtx.createGain();
+        ambGain.gain.value = (document.getElementById('ambientVol').value / 100) * 0.25;
+        src.connect(filter); filter.connect(ambGain); ambGain.connect(ambCtx.destination);
+        src.start(); ambSource = src;
+        document.getElementById('ambientStatus').textContent = type === 'rain' ? 'Lluvia activa' : 'Ruido activo';
+      } catch (e) { showToast('Audio no disponible en este navegador'); }
+    }
+    document.querySelectorAll('.ambient-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.ambient-btn').forEach(x => {
+          x.className = x === b
+            ? 'ambient-btn py-2 px-3 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
+            : 'ambient-btn py-2 px-3 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition';
+        });
+        startAmbient(b.dataset.sound);
+      });
+    });
+    document.getElementById('ambientVol').addEventListener('input', e => {
+      if (ambGain) ambGain.gain.value = (e.target.value / 100) * 0.25;
+    });
+    renderPomo();
+
+    // ==========================
+    // APP 2: PASSWORD VAULT
+    // ==========================
+    const WORDS = ['rayo','nube','cafe','tigre','monte','faro','luna','brisa','pluma','codigo','verde','pulso','roca','fuego','delta','clave','canto','marea','cielo','norte','atlas','tronco','prisma','llave','torre','valle','campo','verso','viento','barco'];
+    let pwMode = 'gen', pwHist = [];
+
+    function randInt(max) {
+      const a = new Uint32Array(1);
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+      else a[0] = Math.floor(Math.random() * 0xffffffff);
+      return a[0] % max;
+    }
+
+    function crackLabel(entropy) {
+      if (entropy < 35) return 'Segundos';
+      if (entropy < 50) return 'Minutos / Horas';
+      if (entropy < 65) return 'Meses';
+      if (entropy < 80) return 'Decenas de años';
+      return 'Siglos';
+    }
+
+    function evalStrength(str) {
+      let pool = 0;
+      if (/[a-z]/.test(str)) pool += 26;
+      if (/[A-Z]/.test(str)) pool += 26;
+      if (/[0-9]/.test(str)) pool += 10;
+      if (/[^a-zA-Z0-9]/.test(str)) pool += 32;
+      const entropy = str.length && pool ? Math.round(str.length * Math.log2(pool)) : 0;
+      return { entropy, pool };
+    }
+
+    function renderPwHist() {
+      const el = document.getElementById('pwHistory');
+      el.innerHTML = '';
+      pwHist.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs flex items-center justify-between gap-2 hover:border-indigo-400 transition';
+        b.innerHTML = `<span class="truncate">${esc(p)}</span><span class="text-[10px] font-sans font-bold text-indigo-500">Copiar</span>`;
+        b.addEventListener('click', () => copyText(p, 'Clave copiada'));
+        el.appendChild(b);
+      });
+    }
+
+    function generatePw(pushHist = true) {
+      let pwd = '';
+      if (pwMode === 'gen') {
+        const len = +document.getElementById('pwLength').value;
+        document.getElementById('pwLengthVal').textContent = len;
+        let chars = '';
+        if (document.getElementById('optUpper').checked) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        if (document.getElementById('optLower').checked) chars += 'abcdefghijklmnopqrstuvwxyz';
+        if (document.getElementById('optNumbers').checked) chars += '0123456789';
+        if (document.getElementById('optSymbols').checked) chars += '!@#$%^&*()-_=+[]{}<>?';
+        if (!chars) { document.getElementById('optLower').checked = true; chars = 'abcdefghijklmnopqrstuvwxyz'; }
+        if (document.getElementById('optNoAmbiguous').checked) chars = chars.replace(/[0Ol1I]/g, '');
+        for (let i = 0; i < len; i++) pwd += chars[randInt(chars.length)];
+      } else {
+        const wc = +document.getElementById('phraseWords').value;
+        document.getElementById('phraseWordsVal').textContent = wc;
+        const sep = document.getElementById('phraseSep').value;
+        const picked = [];
+        for (let i = 0; i < wc; i++) {
+          const w = WORDS[randInt(WORDS.length)];
+          picked.push(w[0].toUpperCase() + w.slice(1));
+        }
+        pwd = picked.join(sep) + (document.getElementById('phraseNum').checked ? sep + (10 + randInt(89)) : '');
+      }
+      document.getElementById('pwOutput').textContent = pwd;
+      const { entropy } = evalStrength(pwd);
+      const bar = document.getElementById('pwStrengthBar');
+      const lbl = document.getElementById('pwStrengthLabel');
+      let t = 'Débil', c = 'bg-rose-500', tc = 'text-rose-400', w = '25%';
+      if (entropy >= 80) { t = 'Muy fuerte'; c = 'bg-emerald-500'; tc = 'text-emerald-400'; w = '100%'; }
+      else if (entropy >= 60) { t = 'Fuerte'; c = 'bg-cyan-500'; tc = 'text-cyan-400'; w = '75%'; }
+      else if (entropy >= 40) { t = 'Media'; c = 'bg-amber-500'; tc = 'text-amber-400'; w = '50%'; }
+      bar.className = `h-full rounded-full transition-all duration-300 ${c}`; bar.style.width = w;
+      lbl.textContent = `${t} (${entropy} bits)`; lbl.className = `font-bold ${tc}`;
+      document.getElementById('pwCrackTime').textContent = crackLabel(entropy);
+      if (pushHist) { pwHist = [pwd, ...pwHist.filter(x => x !== pwd)].slice(0, 6); renderPwHist(); }
+    }
+
+    document.querySelectorAll('.pw-subtab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = btn.dataset.pwmode;
+        document.querySelectorAll('.pw-subtab').forEach(b => {
+          b.className = b === btn
+            ? 'pw-subtab px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition'
+            : 'pw-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition';
+        });
+        if (m === 'analyze') {
+          document.getElementById('pwGenArea').classList.add('hidden');
+          document.getElementById('pwAnalyzeArea').classList.remove('hidden');
+        } else {
+          pwMode = m;
+          document.getElementById('pwAnalyzeArea').classList.add('hidden');
+          document.getElementById('pwGenArea').classList.remove('hidden');
+          document.getElementById('pwRandomOpts').classList.toggle('hidden', m !== 'gen');
+          document.getElementById('pwPhraseOpts').classList.toggle('hidden', m !== 'phrase');
+          generatePw(true);
+        }
+      });
+    });
+
+    ['pwLength','phraseWords'].forEach(id => document.getElementById(id).addEventListener('input', () => generatePw(false)));
+    ['optUpper','optLower','optNumbers','optSymbols','optNoAmbiguous','phraseSep','phraseNum'].forEach(id => document.getElementById(id).addEventListener('change', () => generatePw(true)));
+    document.getElementById('pwRefresh').addEventListener('click', () => generatePw(true));
+    document.getElementById('pwGenerateBtn').addEventListener('click', () => generatePw(true));
+    document.getElementById('pwCopy').addEventListener('click', () => copyText(document.getElementById('pwOutput').textContent, 'Contraseña copiada'));
+    generatePw(true);
+
+    // Live analyzer
+    document.getElementById('analyzeInput').addEventListener('input', e => {
+      const s = e.target.value;
+      const { entropy } = evalStrength(s);
+      document.getElementById('anCrack').textContent = `${entropy} bits · ${crackLabel(entropy)}`;
+      const bar = document.getElementById('anBar'), lv = document.getElementById('anLevel');
+      const pct = Math.min(100, entropy);
+      bar.style.width = `${pct}%`;
+      if (!s) { lv.textContent = '—'; lv.className = 'text-slate-400'; bar.className = 'h-full bg-indigo-500 transition-all'; }
+      else if (entropy >= 80) { lv.textContent = 'Muy fuerte'; lv.className = 'text-emerald-500'; bar.className = 'h-full bg-emerald-500 transition-all'; }
+      else if (entropy >= 60) { lv.textContent = 'Fuerte'; lv.className = 'text-cyan-500'; bar.className = 'h-full bg-cyan-500 transition-all'; }
+      else if (entropy >= 40) { lv.textContent = 'Media'; lv.className = 'text-amber-500'; bar.className = 'h-full bg-amber-500 transition-all'; }
+      else { lv.textContent = 'Débil'; lv.className = 'text-rose-500'; bar.className = 'h-full bg-rose-500 transition-all'; }
+
+      const checks = [
+        ['12+ caracteres', s.length >= 12],
+        ['Mayúsculas', /[A-Z]/.test(s)],
+        ['Números', /[0-9]/.test(s)],
+        ['Símbolos', /[^a-zA-Z0-9]/.test(s)]
+      ];
+      document.getElementById('anChecks').innerHTML = checks.map(([t, ok]) =>
+        `<div class="px-2.5 py-1.5 rounded-lg ${ok ? 'bg-emerald-500/10 text-emerald-500' : 'bg-slate-200/70 dark:bg-slate-800 text-slate-500'}">${ok ? '✓' : '○'} ${t}</div>`
+      ).join('');
+    });
+
+    // ==========================
+    // APP 3: KANBAN & MARKDOWN
+    // ==========================
+    document.querySelectorAll('.ws-subtab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = btn.dataset.wsmode;
+        document.querySelectorAll('.ws-subtab').forEach(b => {
+          b.className = b === btn
+            ? 'ws-subtab px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition'
+            : 'ws-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition';
+        });
+        document.getElementById('wsKanban').classList.toggle('hidden', m !== 'kanban');
+        document.getElementById('wsMarkdown').classList.toggle('hidden', m !== 'markdown');
+      });
+    });
+
+    let kbTasks = loadLocal('ds_kanban', [
+      { id: 1, title: 'Subir nuevo index.html a Git', prio: 'alta', col: 'todo' },
+      { id: 2, title: 'Probar modo oscuro y Ctrl+K', prio: 'media', col: 'doing' },
+      { id: 3, title: 'Rediseño DevStudios v3.0', prio: 'alta', col: 'done' }
+    ]);
+
+    function renderKanban() {
+      const cols = { todo: document.getElementById('colTodo'), doing: document.getElementById('colDoing'), done: document.getElementById('colDone') };
+      Object.values(cols).forEach(c => c.innerHTML = '');
+      const counts = { todo: 0, doing: 0, done: 0 };
+      const pStyle = { alta: 'bg-rose-500/10 text-rose-500', media: 'bg-amber-500/10 text-amber-500', baja: 'bg-emerald-500/10 text-emerald-500' };
+
+      kbTasks.forEach(t => {
+        counts[t.col]++;
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-sm font-medium leading-snug ${t.col === 'done' ? 'line-through text-slate-400' : ''}">${esc(t.title)}</span>
+            <button data-del="${t.id}" class="text-slate-400 hover:text-rose-500 text-xs shrink-0">✕</button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${pStyle[t.prio]}">${t.prio}</span>
+            <div class="flex gap-1">
+              ${t.col !== 'todo' ? `<button data-mv="${t.id}:prev" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:text-indigo-500">←</button>` : ''}
+              ${t.col !== 'done' ? `<button data-mv="${t.id}:next" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:text-indigo-500">→</button>` : ''}
+            </div>
+          </div>
+        `;
+        card.querySelector('[data-del]').addEventListener('click', () => {
+          kbTasks = kbTasks.filter(x => x.id !== t.id);
+          saveLocal('ds_kanban', kbTasks); renderKanban();
+        });
+        card.querySelectorAll('[data-mv]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dir = btn.dataset.mv.split(':')[1];
+            const order = ['todo', 'doing', 'done'];
+            const idx = order.indexOf(t.col) + (dir === 'next' ? 1 : -1);
+            if (order[idx]) t.col = order[idx];
+            saveLocal('ds_kanban', kbTasks); renderKanban();
+          });
+        });
+        cols[t.col].appendChild(card);
+      });
+      document.getElementById('cntTodo').textContent = counts.todo;
+      document.getElementById('cntDoing').textContent = counts.doing;
+      document.getElementById('cntDone').textContent = counts.done;
+    }
+
+    document.getElementById('kanbanForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = document.getElementById('kanbanInput').value.trim();
+      if (!v) return;
+      kbTasks.unshift({ id: Date.now(), title: v, prio: document.getElementById('kanbanPriority').value, col: 'todo' });
+      document.getElementById('kanbanInput').value = '';
+      saveLocal('ds_kanban', kbTasks); renderKanban(); showToast('Tarea añadida al Kanban');
+    });
+    renderKanban();
+
+    // Markdown Notes
+    let mdNotes = loadLocal('ds_md_notes', [
+      { id: 1, title: 'Bienvenido a DevStudios', body: '# DevStudios Notes\n\nEscribí **negrita**, *cursiva*, `código` o listas:\n\n- Idea 1: Mejorar SEO\n- Idea 2: Agregar más micro-apps\n\n> Todo se guarda solo en tu navegador.' }
+    ]);
+    let activeNoteId = mdNotes[0]?.id;
+    const mdInput = document.getElementById('mdInput');
+    const mdPreview = document.getElementById('mdPreview');
+
+    function parseMd(src) {
+      let s = esc(src);
+      s = s.replace(/^### (.+)$/gm, '<h3>$1</h3>')
+           .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+           .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+           .replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>')
+           .replace(/^---$/gm, '<hr/>')
+           .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+           .replace(/\*(.+?)\*/g, '<em>$1</em>')
+           .replace(/`([^`]+)`/g, '<code>$1</code>')
+           .replace(/^- (.+)$/gm, '<li>$1</li>');
+      s = s.replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
+      return s.split('\n\n').map(b => /^<(h[1-3]|ul|blockquote|hr)/.test(b.trim()) ? b : `<p>${b.replace(/\n/g, '<br/>')}</p>`).join('');
+    }
+
+    function renderNotes() {
+      const side = document.getElementById('notesSidebar');
+      side.innerHTML = '';
+      mdNotes.forEach(n => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold truncate border transition ${n.id === activeNoteId ? 'bg-indigo-600/15 border-indigo-500 text-indigo-400' : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 hover:border-indigo-400/50'}`;
+        b.textContent = n.title || 'Sin título';
+        b.addEventListener('click', () => { activeNoteId = n.id; renderNotes(); });
+        side.appendChild(b);
+      });
+      const cur = mdNotes.find(n => n.id === activeNoteId) || mdNotes[0];
+      if (cur) {
+        activeNoteId = cur.id;
+        mdInput.value = cur.body;
+        mdPreview.innerHTML = parseMd(cur.body);
+        const w = cur.body.trim() ? cur.body.trim().split(/\s+/).length : 0;
+        document.getElementById('mdStats').textContent = `${w} palabras`;
+      } else {
+        mdInput.value = ''; mdPreview.innerHTML = '<p class="text-slate-400">Creá una nota nueva.</p>'; document.getElementById('mdStats').textContent = '0 palabras';
+      }
+    }
+
+    mdInput.addEventListener('input', () => {
+      const cur = mdNotes.find(n => n.id === activeNoteId);
+      if (!cur) return;
+      cur.body = mdInput.value;
+      const firstLine = cur.body.split('\n')[0].replace(/^#+\s*/, '').trim();
+      cur.title = firstLine.slice(0, 32) || 'Sin título';
+      mdPreview.innerHTML = parseMd(cur.body);
+      const w = cur.body.trim() ? cur.body.trim().split(/\s+/).length : 0;
+      document.getElementById('mdStats').textContent = `${w} palabras`;
+      saveLocal('ds_md_notes', mdNotes);
+      const sideBtns = document.querySelectorAll('#notesSidebar button');
+      const idx = mdNotes.findIndex(n => n.id === activeNoteId);
+      if (sideBtns[idx]) sideBtns[idx].textContent = cur.title;
+    });
+
+    document.getElementById('newNoteBtn').addEventListener('click', () => {
+      const n = { id: Date.now(), title: 'Nueva nota', body: '# Nueva nota\n\nEmpezá a escribir acá...' };
+      mdNotes.unshift(n); activeNoteId = n.id;
+      saveLocal('ds_md_notes', mdNotes); renderNotes();
+    });
+    document.getElementById('delNoteBtn').addEventListener('click', () => {
+      if (!mdNotes.length) return;
+      mdNotes = mdNotes.filter(n => n.id !== activeNoteId);
+      activeNoteId = mdNotes[0]?.id;
+      saveLocal('ds_md_notes', mdNotes); renderNotes(); showToast('Nota eliminada');
+    });
+    document.getElementById('copyMdBtn').addEventListener('click', () => copyText(mdInput.value, 'Markdown copiado'));
+    renderNotes();
+
+    // ==========================
+    // PROJECTS SHOWCASE
+    // ==========================
+    const projects = [
+      { id: 1, cat: 'web', tag: 'Web Studio', title: 'Landing DevStudios v3', desc: 'Rediseño completo con paleta de comandos Ctrl+K, animaciones fluidas, diseño Bento y modo oscuro/claro persistente.', stack: ['HTML5', 'Tailwind', 'Vanilla JS'] },
+      { id: 2, cat: 'app', tag: 'Productividad', title: 'Pomodoro Pro + Audio', desc: 'Temporizador de enfoque con anillo SVG, síntesis de lluvia/ruido blanco en tiempo real y registro de metas diarias.', stack: ['Web Audio API', 'SVG', 'LocalStorage'] },
+      { id: 3, cat: 'tool', tag: 'Seguridad', title: 'Password Vault', desc: 'Generador criptográfico de contraseñas y frases de paso en español con estimación real de tiempo de crackeo.', stack: ['Crypto API', 'Entropía', 'Zero-Server'] },
+      { id: 4, cat: 'app', tag: 'Organización', title: 'Workspace Markdown', desc: 'Editor dividido con vista previa instantánea y tablero Kanban de 3 columnas con prioridades configurables.', stack: ['Markdown', 'Kanban', 'Auto-Save'] },
+      { id: 5, cat: 'tool', tag: 'Android TV', title: 'TV Dimmer UltraLite', desc: 'Utilidad liviana en Kotlin para controlar brillo por overlay en smart TVs con poca memoria RAM.', stack: ['Kotlin', 'XML', 'ADB'] },
+      { id: 6, cat: 'web', tag: 'Performance', title: 'Deploy GitHub Pages', desc: 'Arquitectura de un solo archivo lista para publicar gratis con tiempos de carga inferiores al segundo.', stack: ['Git', 'CI/CD', 'SEO'] }
+    ];
+
+    const projModal = document.getElementById('projModal');
+    function openProject(p) {
+      document.getElementById('pmTag').textContent = p.tag;
+      document.getElementById('pmTitle').textContent = p.title;
+      document.getElementById('pmDesc').textContent = p.desc;
+      document.getElementById('pmStack').innerHTML = p.stack.map(s => `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-500">${esc(s)}</span>`).join('');
+      projModal.classList.remove('hidden');
+    }
+    document.getElementById('pmClose').addEventListener('click', () => projModal.classList.add('hidden'));
+    document.getElementById('pmAction').addEventListener('click', () => projModal.classList.add('hidden'));
+    projModal.addEventListener('click', e => { if (e.target === projModal) projModal.classList.add('hidden'); });
+
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projectsGrid');
+      grid.innerHTML = '';
+      projects.filter(p => filter === 'all' || p.cat === filter).forEach(p => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'spotlight-card text-left p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 hover:-translate-y-1 hover:border-indigo-400/70 transition duration-200 flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-500">${esc(p.tag)}</span>
+            <h3 class="text-lg font-extrabold mt-1">${esc(p.title)}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">${esc(p.desc)}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.stack.map(s => `<span class="text-[11px] px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-slate-500 dark:text-slate-300">${esc(s)}</span>`).join('')}
+          </div>
+        `;
+        card.addEventListener('click', () => openProject(p));
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+        grid.appendChild(card);
+      });
+    }
+    document.querySelectorAll('.proj-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.proj-filter').forEach(b => {
+          b.className = b === btn
+            ? 'proj-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition'
+            : 'proj-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition';
+        });
+        renderProjects(btn.dataset.pfilter);
+      });
+    });
+    renderProjects();
+
+    // Contact form demo
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      showToast('Consulta registrada (modo demo local)');
+      e.target.reset();
+    });
+
+    // ==========================
+    // NEURAL NETWORK ANIMATION
+    // ==========================
+    (function initNeuralCanvas() {
+      const canvas = document.getElementById('neuralCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const hero = document.getElementById('inicio');
+      let width = 0, height = 0, nodes = [], mouse = { x: null, y: null, radius: 150 };
+
+      function resize() {
+        const rect = hero.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.max(38, Math.min(82, Math.floor((width * height) / 14000)));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
+          r: Math.random() * 1.8 + 1.1,
+          pulse: Math.random() * Math.PI * 2
+        }));
+      }
+
+      hero.addEventListener('mousemove', e => {
+        const rect = hero.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      hero.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+      window.addEventListener('resize', resize);
+      resize();
+
+      function frame() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+        const nodeRGB = isDark ? '129, 140, 248' : '79, 70, 229';
+        const accentRGB = isDark ? '34, 211, 238' : '6, 182, 212';
+        const maxDist = 135;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          n.pulse += 0.025;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          // Mouse subtle attraction/glow
+          let boost = 0;
+          if (mouse.x !== null) {
+            const dx = mouse.x - n.x;
+            const dy = mouse.y - n.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < mouse.radius) {
+              boost = 1 - dist / mouse.radius;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(${accentRGB}, ${boost * (isDark ? 0.38 : 0.25)})`;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+
+          // Connect nearby nodes
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * (isDark ? 0.28 : 0.18);
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(${nodeRGB}, ${alpha})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+
+          // Draw node dot
+          const radius = n.r + Math.sin(n.pulse) * 0.4 + boost * 1.4;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = boost > 0.2
+            ? `rgba(${accentRGB}, ${isDark ? 0.9 : 0.75})`
+            : `rgba(${nodeRGB}, ${isDark ? 0.65 : 0.45})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
 </body>
 </html>

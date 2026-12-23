@@ -181,7 +181,7 @@
         </div>
 
         <!-- Visual Triptych Showcase Cards -->
-        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto text-left">
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 max-w-6xl mx-auto text-left">
           <button type="button" data-quick="pomodoro" class="quick-launch spotlight-card group p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800/90 bg-white/80 dark:bg-slate-900/65 glass shadow-xl shadow-slate-900/5 dark:shadow-black/40 hover:-translate-y-1.5 hover:border-indigo-400/70 transition duration-300">
             <div class="flex items-center justify-between mb-5">
               <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-400 text-white flex items-center justify-center shadow-lg shadow-rose-500/25">
@@ -217,21 +217,39 @@
             </div>
           </button>
 
-          <button type="button" data-quick="workspace" class="quick-launch spotlight-card group p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800/90 bg-white/80 dark:bg-slate-900/65 glass shadow-xl shadow-slate-900/5 dark:shadow-black/40 hover:-translate-y-1.5 hover:border-indigo-400/70 transition duration-300">
+          <button type="button" data-quick="toolbox" class="quick-launch spotlight-card group p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800/90 bg-white/80 dark:bg-slate-900/65 glass shadow-xl shadow-slate-900/5 dark:shadow-black/40 hover:-translate-y-1.5 hover:border-indigo-400/70 transition duration-300">
             <div class="flex items-center justify-between mb-5">
               <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                 </svg>
               </div>
-              <span class="text-xs font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full">Kanban + MD</span>
+              <span class="text-xs font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full">JSON + Texto</span>
             </div>
-            <h3 class="font-bold text-lg group-hover:text-indigo-400 transition">Notas &amp; Kanban</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Tablero visual de tareas y editor Markdown con vista previa real.</p>
+            <h3 class="font-bold text-lg group-hover:text-indigo-400 transition">Dev Toolbox</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Formateá JSON, convertí Base64/URL y unidades al instante.</p>
             <div class="mt-5 grid grid-cols-3 gap-1.5">
-              <span class="h-1.5 rounded-full bg-amber-400/80"></span>
               <span class="h-1.5 rounded-full bg-indigo-500/80"></span>
-              <span class="h-1.5 rounded-full bg-emerald-400/80"></span>
+              <span class="h-1.5 rounded-full bg-cyan-400/80"></span>
+              <span class="h-1.5 rounded-full bg-violet-500/80"></span>
+            </div>
+          </button>
+
+          <button type="button" data-quick="crm" class="quick-launch spotlight-card group p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800/90 bg-white/80 dark:bg-slate-900/65 glass shadow-xl shadow-slate-900/5 dark:shadow-black/40 hover:-translate-y-1.5 hover:border-indigo-400/70 transition duration-300">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/25">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm6-4a3 3 0 11-3-3" />
+                </svg>
+              </div>
+              <span class="text-xs font-mono font-bold text-emerald-500 bg-emerald-500/10 px-2.5 py-1 rounded-full">CRM + IA</span>
+            </div>
+            <h3 class="font-bold text-lg group-hover:text-indigo-400 transition">CRM Pro</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">Pipeline de contactos con etapas, métricas y análisis con IA.</p>
+            <div class="mt-5 grid grid-cols-3 gap-1.5">
+              <span class="h-1.5 rounded-full bg-emerald-500/80"></span>
+              <span class="h-1.5 rounded-full bg-teal-400/80"></span>
+              <span class="h-1.5 rounded-full bg-violet-500/80"></span>
             </div>
           </button>
         </div>
@@ -243,7 +261,7 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-indigo-500">Suite Interactiva</span>
-          <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">3 Micro-Apps Pro en un solo lugar</h2>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">4 Micro-Apps Pro en un solo lugar</h2>
           <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
             Cada herramienta funciona sin servidor, guarda automáticamente tu progreso en local y tiene atajos rápidos.
           </p>
@@ -257,8 +275,11 @@
           <button type="button" data-tab="password" class="app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-500">
             2. Password Vault
           </button>
-          <button type="button" data-tab="workspace" class="app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-500">
-            3. Markdown &amp; Kanban
+          <button type="button" data-tab="toolbox" class="app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-500">
+            3. Dev Toolbox
+          </button>
+          <button type="button" data-tab="crm" class="app-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-indigo-500">
+            4. CRM Pro
           </button>
         </div>
       </div>
@@ -502,81 +523,169 @@
           </div>
         </div>
 
-        <!-- ====================== APP 3: MARKDOWN & KANBAN ====================== -->
-        <div id="panel-workspace" class="app-panel hidden">
+        <!-- ====================== APP 3: DEV TOOLBOX ====================== -->
+        <div id="panel-toolbox" class="app-panel hidden">
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 gap-1">
-              <button type="button" data-wsmode="kanban" class="ws-subtab px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition">Tablero Kanban</button>
-              <button type="button" data-wsmode="markdown" class="ws-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">Editor Markdown</button>
+              <button type="button" data-tbmode="json" class="tb-subtab px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition">JSON</button>
+              <button type="button" data-tbmode="text" class="tb-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">Texto &amp; Encoding</button>
+              <button type="button" data-tbmode="units" class="tb-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">Unidades</button>
             </div>
-            <span class="text-xs text-slate-500 dark:text-slate-400">Autoguardado instantáneo en tu navegador</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Todo se procesa local, sin servidores</span>
           </div>
 
-          <!-- KANBAN BOARD -->
-          <div id="wsKanban" class="space-y-6">
-            <form id="kanbanForm" class="flex flex-col sm:flex-row gap-2.5">
-              <input id="kanbanInput" type="text" placeholder="Nueva tarea para el tablero..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
-              <select id="kanbanPriority" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-medium">
-                <option value="alta">Prioridad Alta</option>
-                <option value="media" selected>Prioridad Media</option>
-                <option value="baja">Prioridad Baja</option>
-              </select>
-              <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition shrink-0">
-                + Añadir tarea
-              </button>
-            </form>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-bold uppercase tracking-wider text-amber-500">Por hacer</span>
-                  <span id="cntTodo" class="text-xs font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500">0</span>
-                </div>
-                <div id="colTodo" class="space-y-2.5 min-h-[180px]"></div>
-              </div>
-              <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">En progreso</span>
-                  <span id="cntDoing" class="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500">0</span>
-                </div>
-                <div id="colDoing" class="space-y-2.5 min-h-[180px]"></div>
-              </div>
-              <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-500">Completado</span>
-                  <span id="cntDone" class="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500">0</span>
-                </div>
-                <div id="colDone" class="space-y-2.5 min-h-[180px]"></div>
-              </div>
+          <!-- JSON FORMATTER -->
+          <div id="tbJson" class="tb-subpanel space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="jsonFormatBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">Formatear</button>
+              <button id="jsonMinifyBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold transition">Minificar</button>
+              <button id="jsonSampleBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">Ejemplo</button>
+              <span id="jsonStatus" class="ml-auto text-xs font-mono text-slate-400">Esperando JSON...</span>
             </div>
-          </div>
-
-          <!-- MARKDOWN EDITOR -->
-          <div id="wsMarkdown" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-3 space-y-3">
-              <button id="newNoteBtn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">+ Nueva nota</button>
-              <div id="notesSidebar" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
-            </div>
-            <div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div class="flex flex-col">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Markdown</span>
-                  <span id="mdStats" class="text-[11px] font-mono text-slate-400">0 palabras</span>
-                </div>
-                <textarea id="mdInput" class="flex-1 min-h-[290px] w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-xs leading-relaxed focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Entrada</span>
+                <textarea id="jsonInput" spellcheck="false" placeholder='{"nombre": "DevStudios", "apps": ["pomodoro", "password", "toolbox"]}' class="min-h-[280px] w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-xs leading-relaxed focus:outline-none focus:border-indigo-500 resize-none"></textarea>
               </div>
               <div class="flex flex-col">
                 <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Vista previa</span>
-                  <div class="flex gap-2">
-                    <button id="copyMdBtn" type="button" class="text-[11px] text-indigo-500 hover:underline font-semibold">Copiar</button>
-                    <button id="delNoteBtn" type="button" class="text-[11px] text-rose-500 hover:underline font-semibold">Eliminar</button>
-                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Resultado</span>
+                  <button id="jsonCopyBtn" type="button" class="text-[11px] text-indigo-500 hover:underline font-semibold">Copiar</button>
                 </div>
-                <div id="mdPreview" class="md-preview flex-1 min-h-[290px] p-4 rounded-2xl bg-slate-100/70 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-sm overflow-y-auto"></div>
+                <pre id="jsonOutput" class="min-h-[280px] w-full p-4 rounded-2xl bg-slate-100/70 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 font-mono text-xs leading-relaxed overflow-auto"></pre>
               </div>
             </div>
           </div>
+
+          <!-- TEXT & ENCODING -->
+          <div id="tbText" class="tb-subpanel hidden space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" data-textop="upper" class="text-op px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:text-indigo-500 transition">MAYÚSCULAS</button>
+              <button type="button" data-textop="lower" class="text-op px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:text-indigo-500 transition">minúsculas</button>
+              <button type="button" data-textop="title" class="text-op px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:text-indigo-500 transition">Título</button>
+              <button type="button" data-textop="reverse" class="text-op px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:text-indigo-500 transition">Invertir</button>
+              <button type="button" data-textop="b64enc" class="text-op px-3 py-2 rounded-xl bg-indigo-500/10 text-indigo-500 text-xs font-semibold hover:bg-indigo-500/20 transition">Base64 →</button>
+              <button type="button" data-textop="b64dec" class="text-op px-3 py-2 rounded-xl bg-indigo-500/10 text-indigo-500 text-xs font-semibold hover:bg-indigo-500/20 transition">← Base64</button>
+              <button type="button" data-textop="urlenc" class="text-op px-3 py-2 rounded-xl bg-cyan-500/10 text-cyan-500 text-xs font-semibold hover:bg-cyan-500/20 transition">URL →</button>
+              <button type="button" data-textop="urldec" class="text-op px-3 py-2 rounded-xl bg-cyan-500/10 text-cyan-500 text-xs font-semibold hover:bg-cyan-500/20 transition">← URL</button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="flex flex-col">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Entrada</span>
+                <textarea id="textInput" spellcheck="false" placeholder="Pegá cualquier texto acá..." class="min-h-[220px] w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-xs leading-relaxed focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Resultado</span>
+                  <button id="textCopyBtn" type="button" class="text-[11px] text-indigo-500 hover:underline font-semibold">Copiar</button>
+                </div>
+                <pre id="textOutput" class="min-h-[220px] w-full p-4 rounded-2xl bg-slate-100/70 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 font-mono text-xs leading-relaxed overflow-auto whitespace-pre-wrap break-words"></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- UNITS CONVERTER -->
+          <div id="tbUnits" class="tb-subpanel hidden">
+            <div class="max-w-3xl mx-auto p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-5">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-unitcat="length" class="unit-cat px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">Longitud</button>
+                <button type="button" data-unitcat="mass" class="unit-cat px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 transition">Masa</button>
+                <button type="button" data-unitcat="temp" class="unit-cat px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 transition">Temperatura</button>
+                <button type="button" data-unitcat="data" class="unit-cat px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 transition">Datos</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <label class="text-xs font-semibold text-slate-500">Valor
+                  <input id="unitValue" type="number" value="1" step="any" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold focus:outline-none focus:border-indigo-500" />
+                </label>
+                <label class="text-xs font-semibold text-slate-500">De
+                  <select id="unitFrom" class="mt-1 w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium"></select>
+                </label>
+                <label class="text-xs font-semibold text-slate-500">A
+                  <select id="unitTo" class="mt-1 w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium"></select>
+                </label>
+              </div>
+              <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-between gap-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">Resultado</span>
+                <span id="unitResult" class="text-2xl font-black font-mono text-indigo-500">1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====================== APP 4: CRM PRO ====================== -->
+        <div id="panel-crm" class="app-panel hidden">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <h3 class="text-lg font-black">CRM Pro
+                <span class="text-[10px] font-mono font-bold text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-full align-middle ml-1">100% local</span>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Contactos, oportunidades y pipeline. Tus datos quedan en tu navegador.</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="crmExport" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">Exportar CSV</button>
+              <button id="crmClear" type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-rose-500 border border-rose-500/30 hover:bg-rose-500/10 transition">Limpiar todo</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+            <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
+              <div class="text-xs font-semibold text-indigo-500">Contactos</div>
+              <div id="crmCount" class="text-2xl font-black mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/20">
+              <div class="text-xs font-semibold text-cyan-500">En pipeline</div>
+              <div id="crmPipeline" class="text-2xl font-black mt-1">$0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+              <div class="text-xs font-semibold text-emerald-500">Ganados</div>
+              <div id="crmWon" class="text-2xl font-black mt-1">$0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20">
+              <div class="text-xs font-semibold text-amber-500">Tasa de cierre</div>
+              <div id="crmRate" class="text-2xl font-black mt-1">0%</div>
+            </div>
+          </div>
+
+          <form id="crmForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 mb-5">
+            <input id="crmName" required placeholder="Nombre *" class="lg:col-span-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+            <input id="crmCompany" placeholder="Empresa" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+            <input id="crmEmail" type="email" placeholder="Email" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+            <input id="crmPhone" placeholder="Teléfono" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+            <input id="crmValue" type="number" min="0" step="any" placeholder="Valor $" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+            <select id="crmStage" class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium">
+              <option value="nuevo">Nuevo</option>
+              <option value="contactado">Contactado</option>
+              <option value="negociacion">Negociación</option>
+              <option value="ganado">Ganado</option>
+              <option value="perdido">Perdido</option>
+            </select>
+            <input id="crmNotes" placeholder="Notas" class="sm:col-span-2 lg:col-span-4 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+            <button type="submit" class="sm:col-span-2 lg:col-span-1 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">+ Agregar</button>
+          </form>
+
+          <div class="p-4 rounded-2xl border border-violet-500/30 bg-violet-500/5 space-y-3 mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-violet-500">Asistente IA · K2 Horizon</span>
+              <span id="crmAiStatus" class="text-[11px] font-mono text-slate-400">La key se guarda solo en tu navegador</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="crmApiKey" type="password" autocomplete="off" placeholder="Pegá tu API key (IFM-v1_...)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-violet-500" />
+              <button id="crmAiBtn" type="button" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold transition shrink-0">Analizar cartera</button>
+            </div>
+            <div id="crmAiOut" class="hidden p-4 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-sm leading-relaxed whitespace-pre-wrap"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <input id="crmSearch" placeholder="Buscar por nombre, empresa o email..." class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+            <button type="button" data-crmfilter="all" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition">Todos</button>
+            <button type="button" data-crmfilter="nuevo" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Nuevo</button>
+            <button type="button" data-crmfilter="contactado" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Contactado</button>
+            <button type="button" data-crmfilter="negociacion" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Negociación</button>
+            <button type="button" data-crmfilter="ganado" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Ganado</button>
+            <button type="button" data-crmfilter="perdido" class="crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">Perdido</button>
+          </div>
+
+          <div id="crmList" class="space-y-2.5"></div>
         </div>
       </div>
     </section>
@@ -674,7 +783,7 @@
           <input id="cEmail" type="email" required placeholder="Tu email" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
           <textarea id="cMsg" rows="4" required placeholder="Contame brevemente sobre tu proyecto..." class="sm:col-span-2 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500 resize-none"></textarea>
           <button type="submit" class="sm:col-span-2 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white font-bold shadow-lg shadow-indigo-500/25 transition">
-            Enviar consulta (demo local)
+            Enviar por WhatsApp
           </button>
         </form>
       </div>
@@ -810,7 +919,8 @@
     const commands = [
       { label: 'Abrir Pomodoro Pro', hint: 'Enfoque + audio', run: () => switchAppTab('pomodoro', true) },
       { label: 'Abrir Password Vault', hint: 'Generador + analizador', run: () => switchAppTab('password', true) },
-      { label: 'Abrir Markdown & Kanban', hint: 'Notas + tablero', run: () => switchAppTab('workspace', true) },
+      { label: 'Abrir Dev Toolbox', hint: 'JSON + texto + unidades', run: () => switchAppTab('toolbox', true) },
+      { label: 'Abrir CRM Pro', hint: 'Contactos + IA', run: () => switchAppTab('crm', true) },
       { label: 'Cambiar tema (Claro / Oscuro)', hint: 'Apariencia', run: toggleTheme },
       { label: 'Ver proyectos destacados', hint: 'Portafolio', run: () => document.getElementById('proyectos').scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Copiar comando git push', hint: 'Deploy', run: () => copyText(deployCmd, 'Comando git copiado') },
@@ -865,9 +975,22 @@
     const pomoTaskInput = document.getElementById('pomoTaskInput');
     const pomoLogList = document.getElementById('pomoLogList');
 
-    let pomoMode = 'focus', pomoInterval = null;
-    let pomoData = loadLocal('ds_pomo_pro', { sessions: 0, minutes: 0, log: [] });
+    let pomoMode = 'focus', pomoInterval = null, pomoEndAt = 0;
+    let pomoData = loadLocal('ds_pomo_pro', { day: '', sessions: 0, minutes: 0, log: [] });
     let pomoTotal = 25 * 60, pomoLeft = pomoTotal;
+    const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+    function ensurePomoDay() {
+      if (pomoData.day !== todayKey()) {
+        pomoData = { day: todayKey(), sessions: 0, minutes: 0, log: [] };
+        saveLocal('ds_pomo_pro', pomoData);
+      }
+    }
+    ensurePomoDay();
+    function pomoSaveState() {
+      saveLocal('ds_pomo_state', { mode: pomoMode, left: pomoLeft, endAt: pomoEndAt, running: !!pomoInterval });
+    }
+    window.addEventListener('beforeunload', pomoSaveState);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pomoSaveState(); });
 
     function getDur(m) {
       return (m === 'focus' ? Math.max(1, +durFocus.value || 25) : m === 'short' ? Math.max(1, +durShort.value || 5) : Math.max(1, +durLong.value || 15)) * 60;
@@ -889,6 +1012,7 @@
     }
 
     function renderPomo() {
+      ensurePomoDay();
       const m = String(Math.floor(pomoLeft / 60)).padStart(2, '0');
       const s = String(pomoLeft % 60).padStart(2, '0');
       pomoTime.textContent = `${m}:${s}`;
@@ -928,35 +1052,46 @@
     document.querySelectorAll('.pomo-mode').forEach(b => b.addEventListener('click', () => setPomoMode(b.dataset.mode)));
     [durFocus, durShort, durLong].forEach(i => i.addEventListener('change', () => { if (!pomoInterval) { pomoTotal = getDur(pomoMode); pomoLeft = pomoTotal; renderPomo(); } }));
 
-    pomoToggle.addEventListener('click', () => {
-      if (pomoInterval) {
-        clearInterval(pomoInterval); pomoInterval = null;
-        pomoToggle.textContent = 'Continuar'; pomoLabel.textContent = 'En pausa';
+    function pomoStart() {
+      pomoEndAt = Date.now() + pomoLeft * 1000;
+      pomoToggle.textContent = 'Pausar';
+      pomoLabel.textContent = pomoMode === 'focus' ? 'Enfoque activo' : 'Descansando';
+      clearInterval(pomoInterval);
+      pomoInterval = setInterval(pomoTick, 250);
+      pomoSaveState();
+    }
+    function pomoPause() {
+      clearInterval(pomoInterval); pomoInterval = null;
+      pomoLeft = Math.max(0, Math.round((pomoEndAt - Date.now()) / 1000));
+      pomoToggle.textContent = 'Continuar'; pomoLabel.textContent = 'En pausa';
+      renderPomo(); pomoSaveState();
+    }
+    function pomoTick() {
+      pomoLeft = Math.max(0, Math.round((pomoEndAt - Date.now()) / 1000));
+      if (pomoLeft <= 0) { pomoFinish(); return; }
+      renderPomo();
+    }
+    function pomoFinish() {
+      clearInterval(pomoInterval); pomoInterval = null; playChime();
+      ensurePomoDay();
+      if (pomoMode === 'focus') {
+        pomoData.sessions += 1;
+        pomoData.minutes += Math.round(pomoTotal / 60);
+        const t = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+        pomoData.log.unshift({ task: pomoTaskInput.value.trim() || 'Bloque de enfoque', time: t });
+        pomoData.log = pomoData.log.slice(0, 20);
+        saveLocal('ds_pomo_pro', pomoData);
+        showToast('¡Sesión completada y registrada!');
+        setPomoMode('short');
       } else {
-        pomoToggle.textContent = 'Pausar'; pomoLabel.textContent = pomoMode === 'focus' ? 'Enfoque activo' : 'Descansando';
-        pomoInterval = setInterval(() => {
-          pomoLeft--;
-          if (pomoLeft <= 0) {
-            clearInterval(pomoInterval); pomoInterval = null; playChime();
-            if (pomoMode === 'focus') {
-              pomoData.sessions += 1;
-              pomoData.minutes += Math.round(pomoTotal / 60);
-              const t = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
-              pomoData.log.unshift({ task: pomoTaskInput.value.trim() || 'Bloque de enfoque', time: t });
-              saveLocal('ds_pomo_pro', pomoData);
-              showToast('¡Sesión completada y registrada!');
-              setPomoMode('short');
-            } else {
-              showToast('¡Descanso terminado!');
-              setPomoMode('focus');
-            }
-          } else renderPomo();
-        }, 1000);
+        showToast('¡Descanso terminado!');
+        setPomoMode('focus');
       }
-    });
+    }
+    pomoToggle.addEventListener('click', () => { if (pomoInterval) pomoPause(); else pomoStart(); });
     document.getElementById('pomoReset').addEventListener('click', () => setPomoMode(pomoMode));
     document.getElementById('pomoClearLog').addEventListener('click', () => {
-      pomoData = { sessions: 0, minutes: 0, log: [] };
+      pomoData = { day: todayKey(), sessions: 0, minutes: 0, log: [] };
       saveLocal('ds_pomo_pro', pomoData); renderPomo(); showToast('Registro limpiado');
     });
 
@@ -1006,16 +1141,40 @@
     });
     renderPomo();
 
+    // Restore pomodoro state after reload
+    (function pomoRestore() {
+      const st = loadLocal('ds_pomo_state', null);
+      if (!st) return;
+      if (['focus', 'short', 'long'].includes(st.mode)) {
+        pomoMode = st.mode; pomoTotal = getDur(pomoMode);
+        document.querySelectorAll('.pomo-mode').forEach(b => {
+          b.className = b.dataset.mode === pomoMode
+            ? 'pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
+            : 'pomo-mode px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition';
+        });
+      }
+      const left = st.running && st.endAt ? Math.round((st.endAt - Date.now()) / 1000) : st.left;
+      if (left > 0 && left < pomoTotal) {
+        pomoLeft = left;
+        renderPomo();
+        if (st.running && st.endAt) pomoStart();
+      }
+    })();
+
     // ==========================
     // APP 2: PASSWORD VAULT
     // ==========================
-    const WORDS = ['rayo','nube','cafe','tigre','monte','faro','luna','brisa','pluma','codigo','verde','pulso','roca','fuego','delta','clave','canto','marea','cielo','norte','atlas','tronco','prisma','llave','torre','valle','campo','verso','viento','barco'];
+    const WORDS = ['rayo','nube','cafe','tigre','monte','faro','luna','brisa','pluma','codigo','verde','pulso','roca','fuego','delta','clave','canto','marea','cielo','norte','atlas','tronco','prisma','llave','torre','valle','campo','verso','viento','barco','sombra','piedra','estrella','rio','mar','sol','hielo','nieve','arena','bosque','hoja','flor','raiz','semilla','fruto','trigo','miel','sal','pan','vino','acero','hierro','cobre','plata','oro','cristal','espejo','luz','chispa','llama','humo','ceniza','trueno','relampago','tormenta','lluvia','granizo','arco','flecha','espada','escudo','yunque','martillo','motor','rueda','engranaje','cable','nodo','byte','dato','senal','onda','radar','laser','pixel','vector','matriz','binario','algebra','fractal','jaguar','condor','puma','lobo','zorro','buho','halcon','ballena','delfin','pulpo','abeja','hormiga','gato','perro','caballo','dragon','fenix','ciudad','puente','calle','plaza','muro','ventana','puerta','techo','hogar','mesa','silla','libro','lapiz','papel','mapa','brujula','reloj','esfera','galaxia','cometa','orbita','satelite','planeta','astro','eclipse','aurora','horizonte','desierto','volcan','glaciar','isla','costa','ola','coral','perla','concha','duna','oasis','jungla','modem','router','kernel','buffer','indice','enlace','grafo','curva','espiral','hexagono','numero','signo','ritmo','tono','acorde','eco','silencio','voz','grito','susurro','alba','ocaso','mediodia','invierno','verano','otono','primavera','minuto','instante','ciclo','origen','destino','viaje','camino','sendero','cruce','legado','enigma','secreto','acertijo','magia','hechizo','dado','ficha','tablero','pieza','rombo','tinta','mascara','fantasma'];
     let pwMode = 'gen', pwHist = [];
 
     function randInt(max) {
+      if (max <= 0) return 0;
+      const lim = Math.floor(0xffffffff / max) * max;
       const a = new Uint32Array(1);
-      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
-      else a[0] = Math.floor(Math.random() * 0xffffffff);
+      do {
+        if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+        else a[0] = Math.floor(Math.random() * 0xffffffff);
+      } while (a[0] >= lim);
       return a[0] % max;
     }
 
@@ -1075,7 +1234,9 @@
         pwd = picked.join(sep) + (document.getElementById('phraseNum').checked ? sep + (10 + randInt(89)) : '');
       }
       document.getElementById('pwOutput').textContent = pwd;
-      const { entropy } = evalStrength(pwd);
+      const entropy = pwMode === 'gen'
+        ? evalStrength(pwd).entropy
+        : Math.round(+document.getElementById('phraseWords').value * Math.log2(WORDS.length) + (document.getElementById('phraseNum').checked ? Math.log2(90) : 0));
       const bar = document.getElementById('pwStrengthBar');
       const lbl = document.getElementById('pwStrengthLabel');
       let t = 'Débil', c = 'bg-rose-500', tc = 'text-rose-400', w = '25%';
@@ -1143,154 +1304,289 @@
     });
 
     // ==========================
-    // APP 3: KANBAN & MARKDOWN
+    // APP 3: DEV TOOLBOX
     // ==========================
-    document.querySelectorAll('.ws-subtab').forEach(btn => {
+    document.querySelectorAll('.tb-subtab').forEach(btn => {
       btn.addEventListener('click', () => {
-        const m = btn.dataset.wsmode;
-        document.querySelectorAll('.ws-subtab').forEach(b => {
+        const m = btn.dataset.tbmode;
+        document.querySelectorAll('.tb-subtab').forEach(b => {
           b.className = b === btn
-            ? 'ws-subtab px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition'
-            : 'ws-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition';
+            ? 'tb-subtab px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition'
+            : 'tb-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition';
         });
-        document.getElementById('wsKanban').classList.toggle('hidden', m !== 'kanban');
-        document.getElementById('wsMarkdown').classList.toggle('hidden', m !== 'markdown');
+        ['json', 'text', 'units'].forEach(k => document.getElementById('tb' + k[0].toUpperCase() + k.slice(1)).classList.toggle('hidden', k !== m));
       });
     });
 
-    let kbTasks = loadLocal('ds_kanban', [
-      { id: 1, title: 'Subir nuevo index.html a Git', prio: 'alta', col: 'todo' },
-      { id: 2, title: 'Probar modo oscuro y Ctrl+K', prio: 'media', col: 'doing' },
-      { id: 3, title: 'Rediseño DevStudios v3.0', prio: 'alta', col: 'done' }
-    ]);
-
-    function renderKanban() {
-      const cols = { todo: document.getElementById('colTodo'), doing: document.getElementById('colDoing'), done: document.getElementById('colDone') };
-      Object.values(cols).forEach(c => c.innerHTML = '');
-      const counts = { todo: 0, doing: 0, done: 0 };
-      const pStyle = { alta: 'bg-rose-500/10 text-rose-500', media: 'bg-amber-500/10 text-amber-500', baja: 'bg-emerald-500/10 text-emerald-500' };
-
-      kbTasks.forEach(t => {
-        counts[t.col]++;
-        const card = document.createElement('div');
-        card.className = 'p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5';
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <span class="text-sm font-medium leading-snug ${t.col === 'done' ? 'line-through text-slate-400' : ''}">${esc(t.title)}</span>
-            <button data-del="${t.id}" class="text-slate-400 hover:text-rose-500 text-xs shrink-0">✕</button>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${pStyle[t.prio]}">${t.prio}</span>
-            <div class="flex gap-1">
-              ${t.col !== 'todo' ? `<button data-mv="${t.id}:prev" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:text-indigo-500">←</button>` : ''}
-              ${t.col !== 'done' ? `<button data-mv="${t.id}:next" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:text-indigo-500">→</button>` : ''}
-            </div>
-          </div>
-        `;
-        card.querySelector('[data-del]').addEventListener('click', () => {
-          kbTasks = kbTasks.filter(x => x.id !== t.id);
-          saveLocal('ds_kanban', kbTasks); renderKanban();
-        });
-        card.querySelectorAll('[data-mv]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const dir = btn.dataset.mv.split(':')[1];
-            const order = ['todo', 'doing', 'done'];
-            const idx = order.indexOf(t.col) + (dir === 'next' ? 1 : -1);
-            if (order[idx]) t.col = order[idx];
-            saveLocal('ds_kanban', kbTasks); renderKanban();
-          });
-        });
-        cols[t.col].appendChild(card);
-      });
-      document.getElementById('cntTodo').textContent = counts.todo;
-      document.getElementById('cntDoing').textContent = counts.doing;
-      document.getElementById('cntDone').textContent = counts.done;
-    }
-
-    document.getElementById('kanbanForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const v = document.getElementById('kanbanInput').value.trim();
-      if (!v) return;
-      kbTasks.unshift({ id: Date.now(), title: v, prio: document.getElementById('kanbanPriority').value, col: 'todo' });
-      document.getElementById('kanbanInput').value = '';
-      saveLocal('ds_kanban', kbTasks); renderKanban(); showToast('Tarea añadida al Kanban');
-    });
-    renderKanban();
-
-    // Markdown Notes
-    let mdNotes = loadLocal('ds_md_notes', [
-      { id: 1, title: 'Bienvenido a DevStudios', body: '# DevStudios Notes\n\nEscribí **negrita**, *cursiva*, `código` o listas:\n\n- Idea 1: Mejorar SEO\n- Idea 2: Agregar más micro-apps\n\n> Todo se guarda solo en tu navegador.' }
-    ]);
-    let activeNoteId = mdNotes[0]?.id;
-    const mdInput = document.getElementById('mdInput');
-    const mdPreview = document.getElementById('mdPreview');
-
-    function parseMd(src) {
-      let s = esc(src);
-      s = s.replace(/^### (.+)$/gm, '<h3>$1</h3>')
-           .replace(/^## (.+)$/gm, '<h2>$1</h2>')
-           .replace(/^# (.+)$/gm, '<h1>$1</h1>')
-           .replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>')
-           .replace(/^---$/gm, '<hr/>')
-           .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-           .replace(/\*(.+?)\*/g, '<em>$1</em>')
-           .replace(/`([^`]+)`/g, '<code>$1</code>')
-           .replace(/^- (.+)$/gm, '<li>$1</li>');
-      s = s.replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
-      return s.split('\n\n').map(b => /^<(h[1-3]|ul|blockquote|hr)/.test(b.trim()) ? b : `<p>${b.replace(/\n/g, '<br/>')}</p>`).join('');
-    }
-
-    function renderNotes() {
-      const side = document.getElementById('notesSidebar');
-      side.innerHTML = '';
-      mdNotes.forEach(n => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = `w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold truncate border transition ${n.id === activeNoteId ? 'bg-indigo-600/15 border-indigo-500 text-indigo-400' : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 hover:border-indigo-400/50'}`;
-        b.textContent = n.title || 'Sin título';
-        b.addEventListener('click', () => { activeNoteId = n.id; renderNotes(); });
-        side.appendChild(b);
-      });
-      const cur = mdNotes.find(n => n.id === activeNoteId) || mdNotes[0];
-      if (cur) {
-        activeNoteId = cur.id;
-        mdInput.value = cur.body;
-        mdPreview.innerHTML = parseMd(cur.body);
-        const w = cur.body.trim() ? cur.body.trim().split(/\s+/).length : 0;
-        document.getElementById('mdStats').textContent = `${w} palabras`;
-      } else {
-        mdInput.value = ''; mdPreview.innerHTML = '<p class="text-slate-400">Creá una nota nueva.</p>'; document.getElementById('mdStats').textContent = '0 palabras';
+    // JSON formatter / validator
+    const jsonInput = document.getElementById('jsonInput');
+    const jsonOutput = document.getElementById('jsonOutput');
+    const jsonStatus = document.getElementById('jsonStatus');
+    function jsonRun(minify) {
+      const raw = jsonInput.value.trim();
+      if (!raw) {
+        jsonOutput.textContent = '';
+        jsonStatus.textContent = 'Esperando JSON...';
+        jsonStatus.className = 'ml-auto text-xs font-mono text-slate-400';
+        return;
+      }
+      try {
+        const val = JSON.parse(raw);
+        jsonOutput.textContent = minify ? JSON.stringify(val) : JSON.stringify(val, null, 2);
+        jsonStatus.textContent = `✓ JSON válido (${jsonOutput.textContent.length} chars)`;
+        jsonStatus.className = 'ml-auto text-xs font-mono text-emerald-500';
+      } catch (e) {
+        jsonOutput.textContent = '';
+        jsonStatus.textContent = '✗ ' + e.message;
+        jsonStatus.className = 'ml-auto text-xs font-mono text-rose-500';
       }
     }
-
-    mdInput.addEventListener('input', () => {
-      const cur = mdNotes.find(n => n.id === activeNoteId);
-      if (!cur) return;
-      cur.body = mdInput.value;
-      const firstLine = cur.body.split('\n')[0].replace(/^#+\s*/, '').trim();
-      cur.title = firstLine.slice(0, 32) || 'Sin título';
-      mdPreview.innerHTML = parseMd(cur.body);
-      const w = cur.body.trim() ? cur.body.trim().split(/\s+/).length : 0;
-      document.getElementById('mdStats').textContent = `${w} palabras`;
-      saveLocal('ds_md_notes', mdNotes);
-      const sideBtns = document.querySelectorAll('#notesSidebar button');
-      const idx = mdNotes.findIndex(n => n.id === activeNoteId);
-      if (sideBtns[idx]) sideBtns[idx].textContent = cur.title;
+    document.getElementById('jsonFormatBtn').addEventListener('click', () => jsonRun(false));
+    document.getElementById('jsonMinifyBtn').addEventListener('click', () => jsonRun(true));
+    document.getElementById('jsonCopyBtn').addEventListener('click', () => copyText(jsonOutput.textContent, 'JSON copiado'));
+    document.getElementById('jsonSampleBtn').addEventListener('click', () => {
+      jsonInput.value = JSON.stringify({ studio: 'DevStudios', version: '3.0', apps: ['Pomodoro', 'Password Vault', 'Dev Toolbox', 'CRM'], deploy: { host: 'GitHub Pages', https: true } }, null, 2);
+      jsonRun(false);
     });
 
-    document.getElementById('newNoteBtn').addEventListener('click', () => {
-      const n = { id: Date.now(), title: 'Nueva nota', body: '# Nueva nota\n\nEmpezá a escribir acá...' };
-      mdNotes.unshift(n); activeNoteId = n.id;
-      saveLocal('ds_md_notes', mdNotes); renderNotes();
+    // Text & encoding
+    const textInput = document.getElementById('textInput');
+    const textOutput = document.getElementById('textOutput');
+    const b64enc = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+    const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.trim()), c => c.charCodeAt(0)));
+    const textOps = {
+      upper: s => s.toUpperCase(),
+      lower: s => s.toLowerCase(),
+      title: s => s.replace(/\p{L}[\p{L}']*/gu, w => w[0].toUpperCase() + w.slice(1).toLowerCase()),
+      reverse: s => [...s].reverse().join(''),
+      b64enc, b64dec,
+      urlenc: s => encodeURIComponent(s),
+      urldec: s => decodeURIComponent(s)
+    };
+    document.querySelectorAll('.text-op').forEach(btn => {
+      btn.addEventListener('click', () => {
+        try { textOutput.textContent = textOps[btn.dataset.textop](textInput.value); }
+        catch (e) { textOutput.textContent = 'Error: ' + e.message; showToast('Entrada inválida para esa operación'); }
+      });
     });
-    document.getElementById('delNoteBtn').addEventListener('click', () => {
-      if (!mdNotes.length) return;
-      mdNotes = mdNotes.filter(n => n.id !== activeNoteId);
-      activeNoteId = mdNotes[0]?.id;
-      saveLocal('ds_md_notes', mdNotes); renderNotes(); showToast('Nota eliminada');
+    document.getElementById('textCopyBtn').addEventListener('click', () => copyText(textOutput.textContent, 'Texto copiado'));
+
+    // Units converter
+    const UNIT_CATS = {
+      length: { units: { 'Metro (m)': 1, 'Kilómetro (km)': 1000, 'Centímetro (cm)': 0.01, 'Milímetro (mm)': 0.001, 'Milla (mi)': 1609.344, 'Yarda (yd)': 0.9144, 'Pie (ft)': 0.3048, 'Pulgada (in)': 0.0254 } },
+      mass: { units: { 'Kilogramo (kg)': 1, 'Gramo (g)': 0.001, 'Tonelada (t)': 1000, 'Libra (lb)': 0.45359237, 'Onza (oz)': 0.028349523125 } },
+      temp: { units: { 'Celsius (°C)': 'c', 'Fahrenheit (°F)': 'f', 'Kelvin (K)': 'k' } },
+      data: { units: { 'Byte (B)': 1, 'KB': 1024, 'MB': 1024 ** 2, 'GB': 1024 ** 3, 'TB': 1024 ** 4 } }
+    };
+    let unitCat = 'length';
+    const unitFrom = document.getElementById('unitFrom');
+    const unitTo = document.getElementById('unitTo');
+    function fillUnits() {
+      const units = UNIT_CATS[unitCat].units;
+      const opts = Object.keys(units).map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join('');
+      unitFrom.innerHTML = opts; unitTo.innerHTML = opts;
+      unitTo.selectedIndex = Math.min(1, unitTo.options.length - 1);
+      convertUnits();
+    }
+    function convertUnits() {
+      const v = parseFloat(document.getElementById('unitValue').value) || 0;
+      const units = UNIT_CATS[unitCat].units;
+      let out;
+      if (unitCat === 'temp') {
+        const toC = f => f === 'c' ? v : f === 'f' ? (v - 32) * 5 / 9 : v - 273.15;
+        const c = toC(units[unitFrom.value]);
+        const t = units[unitTo.value];
+        out = t === 'c' ? c : t === 'f' ? c * 9 / 5 + 32 : c + 273.15;
+      } else {
+        out = v * units[unitFrom.value] / units[unitTo.value];
+      }
+      const suffix = (unitTo.value.match(/\(([^)]+)\)/) || [, unitTo.value])[1];
+      document.getElementById('unitResult').textContent = (Math.round(out * 1e6) / 1e6).toLocaleString('es-AR') + ' ' + suffix;
+    }
+    document.querySelectorAll('.unit-cat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        unitCat = btn.dataset.unitcat;
+        document.querySelectorAll('.unit-cat').forEach(b => {
+          b.className = b === btn
+            ? 'unit-cat px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition'
+            : 'unit-cat px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 transition';
+        });
+        fillUnits();
+      });
     });
-    document.getElementById('copyMdBtn').addEventListener('click', () => copyText(mdInput.value, 'Markdown copiado'));
-    renderNotes();
+    ['unitValue', 'unitFrom', 'unitTo'].forEach(id => document.getElementById(id).addEventListener('input', convertUnits));
+    unitFrom.addEventListener('change', convertUnits);
+    unitTo.addEventListener('change', convertUnits);
+    fillUnits();
+
+    // ==========================
+    // APP 4: CRM PRO
+    // ==========================
+    const CRM_STAGES = {
+      nuevo: { label: 'Nuevo', cls: 'bg-slate-500/10 text-slate-400 border-slate-500/30' },
+      contactado: { label: 'Contactado', cls: 'bg-cyan-500/10 text-cyan-500 border-cyan-500/30' },
+      negociacion: { label: 'Negociación', cls: 'bg-amber-500/10 text-amber-500 border-amber-500/30' },
+      ganado: { label: 'Ganado', cls: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30' },
+      perdido: { label: 'Perdido', cls: 'bg-rose-500/10 text-rose-500 border-rose-500/30' }
+    };
+    let crmContacts = loadLocal('ds_crm', [
+      { id: 1, name: 'Lucía Fernández', company: 'Estudio Norte', email: 'lucia@estudionorte.com', phone: '', value: 850000, stage: 'negociacion', notes: 'Pidió propuesta de landing' },
+      { id: 2, name: 'Martín Sosa', company: 'Constructora Andina', email: 'martin@andina.com', phone: '', value: 420000, stage: 'contactado', notes: 'Reunión el jueves' },
+      { id: 3, name: 'Carla Méndez', company: 'Tech Sur', email: 'carla@techsur.com', phone: '', value: 1500000, stage: 'ganado', notes: 'Proyecto entregado' }
+    ]);
+    let crmFilter = 'all';
+    const crmList = document.getElementById('crmList');
+    const crmSearch = document.getElementById('crmSearch');
+    const fmtMoney = n => '$' + (Number(n) || 0).toLocaleString('es-AR');
+
+    function renderCrm() {
+      const q = crmSearch.value.trim().toLowerCase();
+      const shown = crmContacts.filter(c =>
+        (crmFilter === 'all' || c.stage === crmFilter) &&
+        (c.name + ' ' + (c.company || '') + ' ' + (c.email || '')).toLowerCase().includes(q)
+      );
+      crmList.innerHTML = '';
+      if (!shown.length) {
+        crmList.innerHTML = '<div class="p-8 text-center text-sm text-slate-400 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">Sin contactos para mostrar. Agregá uno con el formulario de arriba.</div>';
+      }
+      shown.forEach(c => {
+        const row = document.createElement('div');
+        row.className = 'flex flex-wrap items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800';
+        const initials = (c.name.split(' ').map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase();
+        row.innerHTML = `
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-white text-xs font-black flex items-center justify-center shrink-0">${esc(initials)}</div>
+          <div class="min-w-[160px] flex-1">
+            <div class="text-sm font-bold truncate">${esc(c.name)}</div>
+            <div class="text-[11px] text-slate-500 truncate">${esc([c.company, c.email, c.phone].filter(Boolean).join(' · ')) || 'Sin datos de contacto'}</div>
+            ${c.notes ? `<div class="text-[11px] text-slate-400 truncate">📝 ${esc(c.notes)}</div>` : ''}
+          </div>
+          <div class="font-mono text-sm font-bold text-slate-600 dark:text-slate-300">${fmtMoney(c.value)}</div>
+          <select data-stage="${c.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border ${(CRM_STAGES[c.stage] || CRM_STAGES.nuevo).cls} bg-transparent">
+            ${Object.entries(CRM_STAGES).map(([k, v]) => `<option value="${k}" ${k === c.stage ? 'selected' : ''}>${v.label}</option>`).join('')}
+          </select>
+          <button data-crmdel="${c.id}" class="text-slate-400 hover:text-rose-500 text-sm px-1.5" title="Eliminar">✕</button>
+        `;
+        row.querySelector('[data-stage]').addEventListener('change', e => {
+          c.stage = e.target.value;
+          saveLocal('ds_crm', crmContacts);
+          renderCrm();
+        });
+        row.querySelector('[data-crmdel]').addEventListener('click', () => {
+          crmContacts = crmContacts.filter(x => x.id !== c.id);
+          saveLocal('ds_crm', crmContacts);
+          renderCrm();
+          showToast('Contacto eliminado');
+        });
+        crmList.appendChild(row);
+      });
+      const pipeline = crmContacts.filter(c => !['ganado', 'perdido'].includes(c.stage)).reduce((a, c) => a + (Number(c.value) || 0), 0);
+      const won = crmContacts.filter(c => c.stage === 'ganado').reduce((a, c) => a + (Number(c.value) || 0), 0);
+      const wonCount = crmContacts.filter(c => c.stage === 'ganado').length;
+      const lostCount = crmContacts.filter(c => c.stage === 'perdido').length;
+      document.getElementById('crmCount').textContent = crmContacts.length;
+      document.getElementById('crmPipeline').textContent = fmtMoney(pipeline);
+      document.getElementById('crmWon').textContent = fmtMoney(won);
+      document.getElementById('crmRate').textContent = (wonCount + lostCount ? Math.round((wonCount / (wonCount + lostCount)) * 100) : 0) + '%';
+    }
+
+    document.getElementById('crmForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('crmName').value.trim();
+      if (!name) return;
+      crmContacts.unshift({
+        id: Date.now(),
+        name,
+        company: document.getElementById('crmCompany').value.trim(),
+        email: document.getElementById('crmEmail').value.trim(),
+        phone: document.getElementById('crmPhone').value.trim(),
+        value: Number(document.getElementById('crmValue').value) || 0,
+        stage: document.getElementById('crmStage').value,
+        notes: document.getElementById('crmNotes').value.trim()
+      });
+      e.target.reset();
+      saveLocal('ds_crm', crmContacts);
+      renderCrm();
+      showToast('Contacto agregado al CRM');
+    });
+
+    crmSearch.addEventListener('input', renderCrm);
+    document.querySelectorAll('.crm-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        crmFilter = btn.dataset.crmfilter;
+        document.querySelectorAll('.crm-filter').forEach(b => {
+          b.className = b === btn
+            ? 'crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition'
+            : 'crm-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition';
+        });
+        renderCrm();
+      });
+    });
+
+    document.getElementById('crmExport').addEventListener('click', () => {
+      const head = 'nombre,empresa,email,telefono,etapa,valor,notas';
+      const rows = crmContacts.map(c => [c.name, c.company, c.email, c.phone, c.stage, c.value, c.notes].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+      const blob = new Blob([head + String.fromCharCode(10) + rows.join(String.fromCharCode(10))], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'crm-contactos.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('CSV exportado');
+    });
+
+    document.getElementById('crmClear').addEventListener('click', () => {
+      if (!confirm('¿Borrar todos los contactos del CRM?')) return;
+      crmContacts = [];
+      saveLocal('ds_crm', crmContacts);
+      renderCrm();
+      showToast('CRM vaciado');
+    });
+
+    renderCrm();
+
+    // ==========================
+    // CRM AI (IFM · K2 Horizon)
+    // ==========================
+    const IFM_ENDPOINT = 'https://api.ifm.ai/v1/chat/completions';
+    const IFM_MODEL = 'IFM/K2-Horizon-375B-A23B';
+    const NL = String.fromCharCode(10);
+    const crmApiKey = document.getElementById('crmApiKey');
+    crmApiKey.value = loadLocal('ds_ifm_key', '');
+    crmApiKey.addEventListener('change', () => saveLocal('ds_ifm_key', crmApiKey.value.trim()));
+    document.getElementById('crmAiBtn').addEventListener('click', async () => {
+      const key = crmApiKey.value.trim();
+      const out = document.getElementById('crmAiOut');
+      const status = document.getElementById('crmAiStatus');
+      if (!key) { showToast('Pegá tu API key primero'); return; }
+      saveLocal('ds_ifm_key', key);
+      const summary = crmContacts.map(c =>
+        `- ${c.name} (${c.company || 'sin empresa'}), etapa: ${c.stage}, valor: $${Number(c.value) || 0}, notas: ${c.notes || 'sin notas'}`
+      ).join(NL) || 'Sin contactos cargados.';
+      out.classList.remove('hidden');
+      out.textContent = 'Analizando cartera...';
+      status.textContent = 'Consultando K2 Horizon...';
+      try {
+        const res = await fetch(IFM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: IFM_MODEL,
+            messages: [
+              { role: 'system', content: 'Sos un analista comercial experto en CRM. Respondé en español, breve y accionable: prioridades, riesgos y próximos pasos. No repitas la lista de contactos.' },
+              { role: 'user', content: 'Analizá esta cartera de contactos del CRM y decime qué oportunidades priorizar y qué acciones tomar:' + NL + summary }
+            ]
+          })
+        });
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        if (!res.ok) throw new Error((data.error && data.error.message) || data.detail || ('HTTP ' + res.status));
+        out.textContent = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || 'Sin respuesta.';
+        status.textContent = 'Respuesta generada ✓';
+      } catch (err) {
+        out.textContent = 'Error: ' + err.message;
+        status.textContent = 'Error de conexión';
+      }
+    });
 
     // ==========================
     // PROJECTS SHOWCASE
@@ -1299,9 +1595,10 @@
       { id: 1, cat: 'web', tag: 'Web Studio', title: 'Landing DevStudios v3', desc: 'Rediseño completo con paleta de comandos Ctrl+K, animaciones fluidas, diseño Bento y modo oscuro/claro persistente.', stack: ['HTML5', 'Tailwind', 'Vanilla JS'] },
       { id: 2, cat: 'app', tag: 'Productividad', title: 'Pomodoro Pro + Audio', desc: 'Temporizador de enfoque con anillo SVG, síntesis de lluvia/ruido blanco en tiempo real y registro de metas diarias.', stack: ['Web Audio API', 'SVG', 'LocalStorage'] },
       { id: 3, cat: 'tool', tag: 'Seguridad', title: 'Password Vault', desc: 'Generador criptográfico de contraseñas y frases de paso en español con estimación real de tiempo de crackeo.', stack: ['Crypto API', 'Entropía', 'Zero-Server'] },
-      { id: 4, cat: 'app', tag: 'Organización', title: 'Workspace Markdown', desc: 'Editor dividido con vista previa instantánea y tablero Kanban de 3 columnas con prioridades configurables.', stack: ['Markdown', 'Kanban', 'Auto-Save'] },
+      { id: 4, cat: 'tool', tag: 'Utilidades', title: 'Dev Toolbox', desc: 'Formateador JSON con validación, conversor Base64/URL y de unidades, todo client-side.', stack: ['JSON', 'Base64', 'Convertidor'] },
       { id: 5, cat: 'tool', tag: 'Android TV', title: 'TV Dimmer UltraLite', desc: 'Utilidad liviana en Kotlin para controlar brillo por overlay en smart TVs con poca memoria RAM.', stack: ['Kotlin', 'XML', 'ADB'] },
-      { id: 6, cat: 'web', tag: 'Performance', title: 'Deploy GitHub Pages', desc: 'Arquitectura de un solo archivo lista para publicar gratis con tiempos de carga inferiores al segundo.', stack: ['Git', 'CI/CD', 'SEO'] }
+      { id: 6, cat: 'web', tag: 'Performance', title: 'Deploy GitHub Pages', desc: 'Arquitectura de un solo archivo lista para publicar gratis con tiempos de carga inferiores al segundo.', stack: ['Git', 'CI/CD', 'SEO'] },
+      { id: 7, cat: 'app', tag: 'Ventas', title: 'CRM Pro con IA', desc: 'Mini CRM client-side con pipeline de 5 etapas, métricas en vivo, export CSV y análisis de cartera con K2 Horizon.', stack: ['Vanilla JS', 'LocalStorage', 'IFM API'] }
     ];
 
     const projModal = document.getElementById('projModal');
@@ -1354,10 +1651,15 @@
     });
     renderProjects();
 
-    // Contact form demo
+    // Contact form -> WhatsApp
     document.getElementById('contactForm').addEventListener('submit', e => {
       e.preventDefault();
-      showToast('Consulta registrada (modo demo local)');
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const msg = document.getElementById('cMsg').value.trim();
+      const text = `Hola Dario! Soy ${name}${email ? ` (${email})` : ''}. ${msg}`;
+      window.open(`https://wa.me/5493705266693?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      showToast('Abriendo WhatsApp con tu consulta...');
       e.target.reset();
     });
 

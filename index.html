@@ -406,6 +406,14 @@
                 <button id="cotPrint" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">Imprimir / PDF</button>
                 <button id="cotCopy" type="button" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold hover:border-indigo-400 transition">Copiar resumen</button>
               </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="cotSave" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold hover:opacity-90 transition">Guardar cotización</button>
+                <button id="cotNew" type="button" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold hover:border-indigo-400 transition">Nueva</button>
+              </div>
+              <div class="space-y-2">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Guardadas</div>
+                <ul id="cotHistory" class="space-y-2 max-h-48 overflow-y-auto text-xs"></ul>
+              </div>
             </div>
           </div>
         </div>
@@ -545,6 +553,7 @@
               <button type="button" data-tbmode="json" class="tb-subtab px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition">JSON</button>
               <button type="button" data-tbmode="text" class="tb-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">Texto &amp; Encoding</button>
               <button type="button" data-tbmode="units" class="tb-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">Unidades</button>
+              <button type="button" data-tbmode="extras" class="tb-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">Dev extras</button>
             </div>
             <span class="text-xs text-slate-500 dark:text-slate-400">Todo se procesa local, sin servidores</span>
           </div>
@@ -622,6 +631,40 @@
               <div class="p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-between gap-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">Resultado</span>
                 <span id="unitResult" class="text-2xl font-black font-mono text-indigo-500">1</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="tbExtras" class="tb-subpanel hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Decodificar JWT</span>
+                  <button id="jwtDecodeBtn" type="button" class="text-[11px] text-indigo-500 hover:underline font-semibold">Decodificar</button>
+                </div>
+                <textarea id="jwtInput" rows="3" placeholder="Pegá el token (eyJhbGciOi...)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs resize-none focus:outline-none focus:border-indigo-500"></textarea>
+                <pre id="jwtOut" class="min-h-[80px] p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] overflow-auto max-h-56 text-slate-400"></pre>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Timestamp ↔ Fecha</span>
+                  <button id="tsNowBtn" type="button" class="text-[11px] text-indigo-500 hover:underline font-semibold">Ahora</button>
+                </div>
+                <input id="tsInput" type="number" placeholder="Epoch (segundos o ms)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs focus:outline-none focus:border-indigo-500" />
+                <div id="tsOut" class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-400">Escribí un epoch para convertirlo</div>
+                <input id="tsDate" type="datetime-local" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs" />
+                <div id="tsOut2" class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-400">…o elegí una fecha para obtener el epoch</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Hash SHA-256</span>
+                <button id="hashBtn" type="button" class="text-[11px] text-indigo-500 hover:underline font-semibold">Calcular</button>
+              </div>
+              <textarea id="hashInput" rows="2" placeholder="Texto a hashear..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs resize-none focus:outline-none focus:border-indigo-500"></textarea>
+              <div class="flex gap-2 items-center">
+                <code id="hashOut" class="flex-1 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] break-all text-slate-400">—</code>
+                <button id="hashCopy" type="button" class="text-[11px] text-indigo-500 hover:underline font-semibold shrink-0">Copiar</button>
               </div>
             </div>
           </div>
@@ -801,6 +844,9 @@
                 <button type="button" data-qrpreset="menu" class="qr-preset px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition">Menú / folleto</button>
                 <button type="button" data-qrpreset="vcard" class="qr-preset px-3 py-1.5 rounded-full bg-cyan-500/10 text-cyan-500 hover:bg-cyan-500/20 transition">Tarjeta personal</button>
                 <button type="button" data-qrpreset="pay" class="qr-preset px-3 py-1.5 rounded-full bg-violet-500/10 text-violet-500 hover:bg-violet-500/20 transition">Pago</button>
+                <button type="button" data-qrpreset="wifi" class="qr-preset px-3 py-1.5 rounded-full bg-sky-500/10 text-sky-500 hover:bg-sky-500/20 transition">WiFi</button>
+                <button type="button" data-qrpreset="tel" class="qr-preset px-3 py-1.5 rounded-full bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition">Teléfono</button>
+                <button type="button" data-qrpreset="mail" class="qr-preset px-3 py-1.5 rounded-full bg-teal-500/10 text-teal-500 hover:bg-teal-500/20 transition">Email</button>
               </div>
               <textarea id="qrInput" rows="4" placeholder="Texto, URL, mensaje de WhatsApp, datos de pago..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm resize-none focus:outline-none focus:border-indigo-500"></textarea>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -823,8 +869,9 @@
                 <label class="text-xs font-semibold text-slate-500">Color
                   <input id="qrColor" type="color" value="#000000" class="mt-1 w-full h-[38px] rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
                 </label>
-                <div class="flex items-end">
-                  <button id="qrDownload" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">Descargar PNG</button>
+                <div class="flex items-end gap-2">
+                  <button id="qrDownload" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">PNG</button>
+                  <button id="qrDownloadSvg" type="button" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-400 transition">SVG</button>
                 </div>
               </div>
               <p class="text-[11px] text-slate-400">Se genera en tu navegador, sin enviar datos a ningún servidor.</p>
@@ -866,6 +913,9 @@
                 <label class="text-xs font-semibold text-slate-500">Cuotas
                   <input id="prCuotas" type="number" min="1" value="1" class="mt-1 w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold" />
                 </label>
+                <label class="text-xs font-semibold text-slate-500">Margen objetivo %
+                  <input id="prMargenObj" type="number" min="0" max="99" value="40" class="mt-1 w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold" />
+                </label>
               </div>
             </div>
             <div class="lg:col-span-7 grid grid-cols-2 gap-3">
@@ -892,6 +942,10 @@
               <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
                 <div class="text-[10px] font-bold uppercase text-indigo-500">Margen / Markup</div>
                 <div id="prOutMargen" class="text-2xl font-black mt-1">0%</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-fuchsia-500/10 border border-fuchsia-500/20">
+                <div class="text-[10px] font-bold uppercase text-fuchsia-500">Precio sugerido (margen objetivo)</div>
+                <div id="prOutSugerido" class="text-2xl font-black mt-1">$0</div>
               </div>
             </div>
           </div>
@@ -3764,6 +3818,66 @@ var qrcode = function() {
     });
     renderCot();
 
+    // Historial de cotizaciones
+    let cotHistory = loadLocal('ds_cot_history', []);
+    function renderCotHistory() {
+      const ul = document.getElementById('cotHistory');
+      ul.innerHTML = '';
+      if (!cotHistory.length) { ul.innerHTML = '<li class="text-slate-400">Todavía no guardaste ninguna.</li>'; return; }
+      cotHistory.forEach(h => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800';
+        li.innerHTML = '<div class="min-w-0"><div class="font-bold truncate">' + esc(h.number) + ' · ' + esc(h.client || 'Sin cliente') + '</div><div class="text-[10px] text-slate-400">' + esc(h.savedAt) + ' · ' + esc(h.totalFmt || '') + '</div></div><div class="flex gap-1 shrink-0"><button data-load="' + h.id + '" class="px-2 py-1 rounded bg-indigo-500/10 text-indigo-500 font-bold">Cargar</button><button data-hdel="' + h.id + '" class="px-2 py-1 rounded bg-rose-500/10 text-rose-500 font-bold">✕</button></div>';
+        ul.appendChild(li);
+      });
+    }
+    document.getElementById('cotSave').addEventListener('click', () => {
+      const t = cotTotals();
+      cotHistory.unshift({
+        id: Date.now(),
+        number: cotNumber,
+        client: cotEl('cotClient').value.trim(),
+        company: cotEl('cotCompany').value.trim(),
+        email: cotEl('cotEmail').value.trim(),
+        phone: cotEl('cotPhone').value.trim(),
+        items: JSON.parse(JSON.stringify(cotItemsData)),
+        iva: cotEl('cotIva').value,
+        disc: cotEl('cotDiscount').value,
+        cur: cotEl('cotCurrency').value,
+        notes: cotEl('cotNotes').value,
+        totalFmt: cotNumFmt(t.total, cotEl('cotCurrency').value),
+        savedAt: new Date().toLocaleString('es-AR')
+      });
+      cotHistory = cotHistory.slice(0, 15);
+      saveLocal('ds_cot_history', cotHistory);
+      renderCotHistory();
+      showToast('Cotización guardada');
+    });
+    document.getElementById('cotHistory').addEventListener('click', e => {
+      const hdel = e.target.dataset.hdel, load = e.target.dataset.load;
+      if (hdel) { cotHistory = cotHistory.filter(h => h.id !== +hdel); saveLocal('ds_cot_history', cotHistory); renderCotHistory(); return; }
+      if (!load) return;
+      const h = cotHistory.find(x => x.id === +load);
+      if (!h) return;
+      cotNumber = h.number; saveLocal('ds_cot_number', cotNumber);
+      cotEl('cotClient').value = h.client; cotEl('cotCompany').value = h.company; cotEl('cotEmail').value = h.email; cotEl('cotPhone').value = h.phone;
+      cotItemsData = JSON.parse(JSON.stringify(h.items || []));
+      cotEl('cotIva').value = h.iva; cotEl('cotDiscount').value = h.disc; cotEl('cotCurrency').value = h.cur; cotEl('cotNotes').value = h.notes;
+      renderCot();
+      showToast('Cotización cargada');
+    });
+    document.getElementById('cotNew').addEventListener('click', () => {
+      const seq = (loadLocal('ds_cot_seq', 0) || 0) + 1;
+      saveLocal('ds_cot_seq', seq);
+      cotNumber = 'COT-' + new Date().getFullYear() + '-' + String(seq).padStart(3, '0');
+      saveLocal('ds_cot_number', cotNumber);
+      cotEl('cotClient').value = ''; cotEl('cotCompany').value = ''; cotEl('cotEmail').value = ''; cotEl('cotPhone').value = '';
+      cotEl('cotNotes').value = '';
+      cotItemsData = [{ desc: '', qty: 1, price: 0 }];
+      renderCot();
+    });
+    renderCotHistory();
+
     // ==========================
     // APP 2: PASSWORD VAULT
     // ==========================
@@ -3917,7 +4031,7 @@ var qrcode = function() {
             ? 'tb-subtab px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-500 shadow-sm transition'
             : 'tb-subtab px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition';
         });
-        ['json', 'text', 'units'].forEach(k => document.getElementById('tb' + k[0].toUpperCase() + k.slice(1)).classList.toggle('hidden', k !== m));
+        ['json', 'text', 'units', 'extras'].forEach(k => document.getElementById('tb' + k[0].toUpperCase() + k.slice(1)).classList.toggle('hidden', k !== m));
       });
     });
 
@@ -4021,6 +4135,61 @@ var qrcode = function() {
     unitFrom.addEventListener('change', convertUnits);
     unitTo.addEventListener('change', convertUnits);
     fillUnits();
+
+    // Dev extras: JWT, timestamp y hash
+    const BR = String.fromCharCode(10);
+    document.getElementById('jwtDecodeBtn').addEventListener('click', () => {
+      const out = document.getElementById('jwtOut');
+      const okCls = 'min-h-[80px] p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] overflow-auto max-h-56 text-emerald-500';
+      const errCls = 'min-h-[80px] p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] overflow-auto max-h-56 text-rose-500';
+      try {
+        const parts = document.getElementById('jwtInput').value.trim().split('.');
+        if (parts.length < 2) throw new Error('No parece un JWT');
+        const dec = p => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+        const header = dec(parts[0]);
+        const payload = dec(parts[1]);
+        let extra = '';
+        if (payload.exp) {
+          extra = BR + BR + 'exp: ' + new Date(payload.exp * 1000).toLocaleString('es-AR') + (payload.exp * 1000 < Date.now() ? '  → VENCIDO' : '  → vigente');
+        }
+        out.textContent = 'HEADER' + BR + JSON.stringify(header, null, 2) + BR + BR + 'PAYLOAD' + BR + JSON.stringify(payload, null, 2) + extra;
+        out.className = okCls;
+      } catch (e) {
+        out.textContent = 'Error: ' + e.message;
+        out.className = errCls;
+      }
+    });
+    const tsInput = document.getElementById('tsInput');
+    function renderTs() {
+      const out = document.getElementById('tsOut');
+      const v = tsInput.value.trim();
+      if (!v) { out.textContent = 'Escribí un epoch para convertirlo'; return; }
+      const n = Number(v);
+      if (!isFinite(n)) { out.textContent = 'Epoch inválido'; return; }
+      const d = new Date(String(Math.trunc(Math.abs(n))).length <= 10 ? n * 1000 : n);
+      out.textContent = d.toLocaleString('es-AR') + ' · ISO ' + d.toISOString();
+      out.className = 'p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-emerald-500';
+    }
+    tsInput.addEventListener('input', renderTs);
+    document.getElementById('tsNowBtn').addEventListener('click', () => { tsInput.value = Math.floor(Date.now() / 1000); renderTs(); });
+    document.getElementById('tsDate').addEventListener('input', e => {
+      const out = document.getElementById('tsOut2');
+      if (!e.target.value) { out.textContent = '…o elegí una fecha para obtener el epoch'; return; }
+      const ms = new Date(e.target.value).getTime();
+      out.textContent = 'epoch (s): ' + Math.floor(ms / 1000) + ' · epoch (ms): ' + ms;
+      out.className = 'p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-emerald-500';
+    });
+    document.getElementById('hashBtn').addEventListener('click', async () => {
+      const out = document.getElementById('hashOut');
+      try {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(document.getElementById('hashInput').value));
+        out.textContent = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+        out.className = 'flex-1 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px] break-all text-emerald-500';
+      } catch (e) {
+        out.textContent = 'Error: ' + e.message;
+      }
+    });
+    document.getElementById('hashCopy').addEventListener('click', () => copyText(document.getElementById('hashOut').textContent, 'Hash copiado'));
 
     // ==========================
     // APP 4: CRM EMPRESARIAL
@@ -4633,7 +4802,10 @@ var qrcode = function() {
       wa: 'https://wa.me/5493705266693?text=' + encodeURIComponent('Hola Dario! Quiero consultar por...'),
       menu: ['MENÚ DIGITAL - DevStudios', 'Editá este texto con tu menú o el link a tu folleto'].join(NL),
       vcard: ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Dario Rial', 'ORG:DevStudios', 'TEL:+5493705266693', 'EMAIL:dar.riall@gmail.com', 'URL:https://dartxxx.github.io/devstudios-web/', 'END:VCARD'].join(NL),
-      pay: ['Pago a: Dario Rial', 'Alias: TU.ALIAS.MP', 'CUIT: XX-XXXXXXXX-X'].join(NL)
+      pay: ['Pago a: Dario Rial', 'Alias: TU.ALIAS.MP', 'CUIT: XX-XXXXXXXX-X'].join(NL),
+      wifi: 'WIFI:T:WPA;S:MI-RED;P:TU-CLAVE;H:false;;',
+      tel: 'tel:+5493705266693',
+      mail: 'mailto:dar.riall@gmail.com'
     };
     function renderQr() {
       const text = qrInput.value.trim();
@@ -4668,6 +4840,18 @@ var qrcode = function() {
         a.click();
       } catch (e) { showToast('No se pudo descargar'); }
     });
+    document.getElementById('qrDownloadSvg').addEventListener('click', () => {
+      const text = qrInput.value.trim();
+      if (!text) { showToast('Escribí algo primero'); return; }
+      const qr = qrcode(0, document.getElementById('qrEcc').value);
+      qr.addData(text); qr.make();
+      const n = qr.getModuleCount(), m = 4, size = n + m * 2;
+      let pathd = '';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) pathd += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges"><rect width="' + size + '" height="' + size + '" fill="#ffffff"/><path d="' + pathd + '" fill="' + document.getElementById('qrColor').value + '"/></svg>';
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), 'codigo-qr.svg');
+      showToast('SVG descargado');
+    });
     renderQr();
 
     // ==========================
@@ -4694,8 +4878,10 @@ var qrcode = function() {
       document.getElementById('prOutCuota').textContent = cuotas > 1 ? money(finalBruto / cuotas) + ' x' + cuotas : money(finalBruto);
       document.getElementById('prOutGanancia').textContent = money(ganancia);
       document.getElementById('prOutMargen').textContent = Math.round(margen) + '% · ' + Math.round(markup) + '% markup';
+      const mObj = Math.min(99, Math.max(0, parseFloat(document.getElementById('prMargenObj').value) || 0));
+      document.getElementById('prOutSugerido').textContent = money(costo / (1 - mObj / 100));
     }
-    ['prCosto', 'prPrecio', 'prDesc', 'prRecargo', 'prCuotas'].forEach(id => document.getElementById(id).addEventListener('input', renderPrecios));
+    ['prCosto', 'prPrecio', 'prDesc', 'prRecargo', 'prCuotas', 'prMargenObj'].forEach(id => document.getElementById(id).addEventListener('input', renderPrecios));
     document.getElementById('prIva').addEventListener('change', renderPrecios);
     renderPrecios();
 

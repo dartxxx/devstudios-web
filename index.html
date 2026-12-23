@@ -784,7 +784,7 @@
                   <input id="crmNext" type="date" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm" />
                 </label>
                 <textarea id="crmNotes" rows="2" placeholder="Notas" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500 resize-none"></textarea>
-                <button id="crmFormSubmit" type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">Guardar cliente</button>
+                <button id="crmFormSubmit" type="button" class="sm:col-span-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">Guardar cliente</button>
               </form>
             </div>
           </div>
@@ -1217,7 +1217,7 @@
           <input id="cName" type="text" required placeholder="Tu nombre" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
           <input id="cEmail" type="email" required placeholder="Tu email" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
           <textarea id="cMsg" rows="4" required placeholder="Contame brevemente sobre tu proyecto..." class="sm:col-span-2 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-indigo-500 resize-none"></textarea>
-          <button type="submit" class="sm:col-span-2 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white font-bold shadow-lg shadow-indigo-500/25 transition">
+          <button id="contactSubmit" type="button" class="sm:col-span-2 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white font-bold shadow-lg shadow-indigo-500/25 transition">
             Enviar por WhatsApp
           </button>
         </form>
@@ -4404,10 +4404,9 @@ var qrcode = function() {
     }
     document.getElementById('crmNewBtn').addEventListener('click', () => openForm());
     document.getElementById('crmFormClose').addEventListener('click', () => crmFormModal.classList.add('hidden'));
-    document.getElementById('crmForm').addEventListener('submit', e => {
-      e.preventDefault();
+    function crmSubmitForm() {
       const name = document.getElementById('crmName').value.trim();
-      if (!name) return;
+      if (!name) { showToast('El nombre es obligatorio'); return; }
       const fields = {
         name,
         company: document.getElementById('crmCompany').value.trim(),
@@ -4428,9 +4427,11 @@ var qrcode = function() {
         showToast('Cliente agregado');
       }
       crmEditingId = null;
-      crmFormModal.classList.add('hidden');
+      document.getElementById('crmFormModal').classList.add('hidden');
       crmSave(); renderCrm();
-    });
+    }
+    document.getElementById('crmForm').addEventListener('submit', e => { e.preventDefault(); crmSubmitForm(); });
+    document.getElementById('crmFormSubmit').addEventListener('click', crmSubmitForm);
 
     // Ficha + actividades (modal propio)
     const crmDetailModal = document.getElementById('crmDetailModal');
@@ -4681,16 +4682,17 @@ var qrcode = function() {
     renderProjects();
 
     // Contact form -> WhatsApp
-    document.getElementById('contactForm').addEventListener('submit', e => {
-      e.preventDefault();
+    function contactSubmit() {
       const name = document.getElementById('cName').value.trim();
       const email = document.getElementById('cEmail').value.trim();
       const msg = document.getElementById('cMsg').value.trim();
       const text = `Hola Dario! Soy ${name}${email ? ` (${email})` : ''}. ${msg}`;
       window.open(`https://wa.me/5493705266693?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
       showToast('Abriendo WhatsApp con tu consulta...');
-      e.target.reset();
-    });
+      document.getElementById('contactForm').reset();
+    }
+    document.getElementById('contactForm').addEventListener('submit', e => { e.preventDefault(); contactSubmit(); });
+    document.getElementById('contactSubmit').addEventListener('click', contactSubmit);
 
     // ==========================
     // NEURAL NETWORK ANIMATION

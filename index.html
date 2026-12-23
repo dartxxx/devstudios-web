@@ -643,20 +643,21 @@
             <button type="submit" class="sm:col-span-2 lg:col-span-1 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">+ Agregar</button>
           </form>
 
-          <div class="p-4 rounded-2xl border border-violet-500/30 bg-violet-500/5 space-y-3 mb-5">
+          <div id="crmAiBox" class="p-4 rounded-2xl border border-violet-500/30 bg-violet-500/5 space-y-3 mb-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-violet-500">Asistente IA · K2 Horizon</span>
-              <span id="crmAiStatus" class="text-[11px] font-mono text-slate-400">La key se guarda solo en tu navegador</span>
+              <span id="crmAiStatus" class="text-[11px] font-mono text-slate-400">Preguntale lo que quieras del CRM</span>
             </div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <div id="crmKeyRow" class="flex flex-1 gap-2">
-                <input id="crmApiKey" type="password" autocomplete="off" placeholder="Pegá tu API key (IFM-v1_...)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-violet-500" />
-                <button id="crmKeySave" type="button" class="px-4 py-2.5 rounded-xl border border-violet-500/40 text-violet-500 text-sm font-bold hover:bg-violet-500/10 transition shrink-0">Guardar</button>
-              </div>
-              <button id="crmAiBtn" type="button" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold transition shrink-0">Analizar cartera</button>
-              <button id="crmKeyEdit" type="button" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-violet-400 transition shrink-0">Cambiar key</button>
+            <div id="crmChatLog" class="hidden space-y-2 max-h-72 overflow-y-auto text-sm"></div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-suggest="Analizá mi cartera y decime qué oportunidades priorizar" class="crm-suggest px-3 py-1.5 rounded-full bg-violet-500/10 text-violet-500 text-[11px] font-semibold hover:bg-violet-500/20 transition">Priorizar oportunidades</button>
+              <button type="button" data-suggest="Resumí el estado del pipeline: contactos por etapa y montos" class="crm-suggest px-3 py-1.5 rounded-full bg-violet-500/10 text-violet-500 text-[11px] font-semibold hover:bg-violet-500/20 transition">Resumen del pipeline</button>
+              <button type="button" data-suggest="Redactá un mensaje de seguimiento para el contacto en negociación de mayor valor" class="crm-suggest px-3 py-1.5 rounded-full bg-violet-500/10 text-violet-500 text-[11px] font-semibold hover:bg-violet-500/20 transition">Redactar seguimiento</button>
             </div>
-            <div id="crmAiOut" class="hidden p-4 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-sm leading-relaxed whitespace-pre-wrap"></div>
+            <div class="flex gap-2">
+              <input id="crmAskInput" placeholder="Preguntale algo al CRM... (ej: ¿a quién le escribo primero?)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-violet-500" />
+              <button id="crmAiBtn" type="button" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold transition shrink-0">Preguntar</button>
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 mb-4">
@@ -1445,67 +1446,73 @@
     // ==========================
     // CRM AI (IFM · K2 Horizon)
     // ==========================
+    // La key NUNCA va en este archivo. Dos formas de habilitar la IA:
+    //  1) Proxy server-side (recomendado, anda para todos): IFM_PROXY = 'https://tu-worker.workers.dev'
+    //  2) Key guardada en este navegador (localStorage 'ds_ifm_key'), para uso propio.
     const IFM_ENDPOINT = 'https://api.ifm.ai/v1/chat/completions';
+    const IFM_PROXY = '';
     const IFM_MODEL = 'IFM/K2-Horizon-375B-A23B';
     const NL = String.fromCharCode(10);
-    const crmApiKey = document.getElementById('crmApiKey');
-    crmApiKey.value = loadLocal('ds_ifm_key', '');
-    function crmKeyState() {
-      const has = !!loadLocal('ds_ifm_key', '');
-      document.getElementById('crmKeyRow').classList.toggle('hidden', has);
-      document.getElementById('crmKeyEdit').classList.toggle('hidden', !has);
-      document.getElementById('crmAiStatus').textContent = has ? 'IA conectada ✓ (key guardada en este navegador)' : 'La key se guarda solo en tu navegador';
-    }
-    function crmSaveKey() {
-      const v = crmApiKey.value.trim();
-      if (!v) { showToast('Pegá una key primero'); return; }
-      saveLocal('ds_ifm_key', v);
-      crmKeyState();
-      showToast('Key guardada en este navegador');
-    }
-    document.getElementById('crmKeySave').addEventListener('click', crmSaveKey);
-    crmApiKey.addEventListener('change', crmSaveKey);
-    document.getElementById('crmKeyEdit').addEventListener('click', () => {
-      document.getElementById('crmKeyRow').classList.remove('hidden');
-      document.getElementById('crmKeyEdit').classList.add('hidden');
-      crmApiKey.focus();
-    });
-    crmKeyState();
-    document.getElementById('crmAiBtn').addEventListener('click', async () => {
-      const key = crmApiKey.value.trim() || loadLocal('ds_ifm_key', '');
-      const out = document.getElementById('crmAiOut');
-      const status = document.getElementById('crmAiStatus');
-      if (!key) { showToast('Pegá tu API key primero'); return; }
-      saveLocal('ds_ifm_key', key);
-      const summary = crmContacts.map(c =>
-        `- ${c.name} (${c.company || 'sin empresa'}), etapa: ${c.stage}, valor: $${Number(c.value) || 0}, notas: ${c.notes || 'sin notas'}`
+    const crmChat = [];
+    function crmAiContext() {
+      return crmContacts.map(c =>
+        '- ' + c.name + ' (' + (c.company || 'sin empresa') + '), etapa: ' + c.stage + ', valor: $' + (Number(c.value) || 0) + ', email: ' + (c.email || '-') + ', tel: ' + (c.phone || '-') + ', notas: ' + (c.notes || 'sin notas')
       ).join(NL) || 'Sin contactos cargados.';
-      out.classList.remove('hidden');
-      out.textContent = 'Analizando cartera...';
-      status.textContent = 'Consultando K2 Horizon...';
+    }
+    function appendChat(role, text) {
+      const log = document.getElementById('crmChatLog');
+      log.classList.remove('hidden');
+      const row = document.createElement('div');
+      row.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+      row.innerHTML = '<div class="max-w-[85%] px-3.5 py-2 rounded-2xl whitespace-pre-wrap ' + (role === 'user' ? 'bg-violet-600 text-white rounded-br-sm' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-bl-sm') + '">' + esc(text) + '</div>';
+      log.appendChild(row);
+      log.scrollTop = log.scrollHeight;
+    }
+    async function askCrm(question) {
+      const key = loadLocal('ds_ifm_key', '');
+      const status = document.getElementById('crmAiStatus');
+      if (!IFM_PROXY && !key) { showToast('IA no configurada'); status.textContent = 'IA no configurada'; return; }
+      appendChat('user', question);
+      crmChat.push({ role: 'user', content: question });
+      status.textContent = 'Pensando...';
       try {
-        const res = await fetch(IFM_ENDPOINT, {
+        const url = IFM_PROXY ? IFM_PROXY.replace(/\/$/, '') + '/chat' : IFM_ENDPOINT;
+        const headers = { 'Content-Type': 'application/json' };
+        if (!IFM_PROXY) headers['Authorization'] = 'Bearer ' + key;
+        const res = await fetch(url, {
           method: 'POST',
-          headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+          headers,
           body: JSON.stringify({
             model: IFM_MODEL,
             messages: [
-              { role: 'system', content: 'Sos un analista comercial experto en CRM. Respondé en español, breve y accionable: prioridades, riesgos y próximos pasos. No repitas la lista de contactos.' },
-              { role: 'user', content: 'Analizá esta cartera de contactos del CRM y decime qué oportunidades priorizar y qué acciones tomar:' + NL + summary }
+              { role: 'system', content: 'Sos el asistente del CRM de DevStudios (estudio de software en Argentina). Respondé en español, breve y accionable. Abajo tenés los datos actuales del CRM. Si te piden redactar mensajes, escribilos listos para enviar.' + NL + 'Datos del CRM:' + NL + crmAiContext() },
+              ...crmChat.slice(-8)
             ]
           })
         });
         let data = {};
         try { data = await res.json(); } catch (e) {}
         if (!res.ok) throw new Error((data.error && data.error.message) || data.detail || ('HTTP ' + res.status));
-        out.textContent = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || 'Sin respuesta.';
+        const answer = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || 'Sin respuesta.';
+        appendChat('ai', answer);
+        crmChat.push({ role: 'assistant', content: answer });
         status.textContent = 'Respuesta generada ✓';
       } catch (err) {
-        out.textContent = 'Error: ' + err.message;
-        status.textContent = 'Revisá la key o la conexión';
-        document.getElementById('crmKeyRow').classList.remove('hidden');
+        appendChat('ai', 'Error: ' + err.message);
+        status.textContent = 'Error de conexión';
       }
+    }
+    document.getElementById('crmAiBtn').addEventListener('click', () => {
+      const inp = document.getElementById('crmAskInput');
+      const q = inp.value.trim();
+      if (!q) { showToast('Escribí una pregunta'); return; }
+      inp.value = '';
+      askCrm(q);
     });
+    document.getElementById('crmAskInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); document.getElementById('crmAiBtn').click(); }
+    });
+    document.querySelectorAll('.crm-suggest').forEach(b => b.addEventListener('click', () => askCrm(b.dataset.suggest)));
 
     // ==========================
     // PROJECTS SHOWCASE

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /setup.html
 
 Sitemap: https://dartxxx.github.io/devstudios-web/sitemap.xml
